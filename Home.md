@@ -21,5 +21,5 @@
 * 如何测试
 
 # 参与贡献
-* Licence
+* [Licence](https://github.com/XiaoMi/pegasus/wiki/Licence)
 * Code Style
