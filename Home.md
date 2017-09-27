@@ -1,7 +1,7 @@
 欢迎来到Pegasus中文维基!
 
 # 介绍
-* 系统介绍
+* [系统介绍](https://github.com/XiaoMi/pegasus/wiki/%E7%B3%BB%E7%BB%9F%E4%BB%8B%E7%BB%8D)
 * 数据模型
 * 版本更新
 * 性能比较
