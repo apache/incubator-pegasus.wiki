@@ -1,4 +1,4 @@
-欢迎来到Pegasus中文维基!
+欢迎来到Pegasus中文维基。该文档还在不断完善中。
 
 # 介绍
 * [系统介绍](https://github.com/XiaoMi/pegasus/wiki/%E7%B3%BB%E7%BB%9F%E4%BB%8B%E7%BB%8D)
