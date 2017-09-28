@@ -8,10 +8,10 @@
 
 # 使用与运维
 * 编译构建
-* 体验onebox集群
+* [体验onebox集群](https://github.com/XiaoMi/pegasus/wiki/%E4%BD%93%E9%AA%8Conebox%E9%9B%86%E7%BE%A4)
 * 配置说明
 * 集群部署
-* Shell工具
+* [Shell工具](https://github.com/XiaoMi/pegasus/wiki/Shell%E5%B7%A5%E5%85%B7)
 * C++客户端文档
 * [Java客户端文档](https://github.com/XiaoMi/pegasus/wiki/Java%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%96%87%E6%A1%A3)
 
