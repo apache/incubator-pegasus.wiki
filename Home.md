@@ -23,3 +23,4 @@
 # 参与贡献
 * [Licence](https://github.com/XiaoMi/pegasus/wiki/Licence)
 * Code Style
+* 联系我们
