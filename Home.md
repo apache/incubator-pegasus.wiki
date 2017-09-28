@@ -18,7 +18,7 @@
 # 设计与实现
 * [整体架构](https://github.com/XiaoMi/pegasus/wiki/%E6%95%B4%E4%BD%93%E6%9E%B6%E6%9E%84)
 * 一致性协议
-* 如何测试
+* 关于测试
 
 # 参与贡献
 * [Licence](https://github.com/XiaoMi/pegasus/wiki/Licence)
