@@ -44,4 +44,4 @@
 ```
 ./run.sh shell
 ```
-关于shell工具的用法，参考[Shell工具]()。
+关于shell工具的用法，参考[Shell工具](https://github.com/XiaoMi/pegasus/wiki/Shell%E5%B7%A5%E5%85%B7)。
