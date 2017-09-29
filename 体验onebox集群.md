@@ -44,4 +44,4 @@ onebox集群在启动时实际上做了这些事情：
 ```
 ./run.sh shell
 ```
-关于shell工具的用法，请参考[Shell工具](https://github.com/XiaoMi/pegasus/wiki/Shell%E5%B7%A5%E5%85%B7)。
+关于shell工具的用法，请参考[Shell工具](Shell%E5%B7%A5%E5%85%B7)。
