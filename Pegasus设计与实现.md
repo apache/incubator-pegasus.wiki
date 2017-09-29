@@ -5,7 +5,7 @@ Pegasus集群主要由两个部分组成：
 * MetaServer: 集群的协调者，类似于[HBase](https://hbase.apache.org/)的HMaster或者[HDFS](https://hortonworks.com/apache/hdfs/)的NameNode。
 * ReplicaServer：集群的数据节点，类似于HBase的RegionServer或者HDFS的DataNode。主要负责数据的读写请求。
 
-下面分别对Pegasus的各个部分进行介绍。
+下面分别从Pegasus设计与实现的各个方面对Pegasus进行介绍。
 
 ## 数据的分片方式
 Pegasus的数据采用Hash分片的方式。在Pegasus中建表时，必须指定每张表要分割成多少个分片。在MetaServer节点收到建表请求后，会根据当前的节点数，把分片数量均匀地分配到不同的机器进行服务。客户端在进行读写请求时，先要从MetaServer查询表中每个分片的位置，然后自己会把自己的key映射到一个具体的分片上，并和对应的ReplicaServer做通信。
