@@ -51,7 +51,7 @@ MetaServer的主要功能如下：
 3. replica server的管理
 4. 集群负载的均衡
 
-#### table的管理
+### table的管理
 在Pegasus里，table相当于一个namespace的概念，不同的table下可以有相同的(hashKey, sortKey)序对。在使用Table前，需要在向MetaServer先发起建表的申请。
 
 MetaServer在建表的时候，会首先对表名以及选项做一些合法性的检查。如果检查通过，MetaServer会把表的元信息做持久化存储。在持久化完成后，MetaServer会为表中的每个分片都创建一条记录，叫做**partition_configuration**。该记录里最主要的内容就是当前分片的版本号以及分片的组成部分(primary、secondary所位于的replica server)。
@@ -60,7 +60,7 @@ MetaServer在建表的时候，会首先对表名以及选项做一些合法性�
 
 如果用户不再需要使用一张表，可以调用删除接口对Pegasus的表进行删除。删除的信息也是先做持久化，然后再异步的将删除信息通知到各个replica server上。等所有相关replica server都得知表已经删除后，该表就变得不可访问。注意，此时数据并未作物理删除。真正的物理删除，要在一定的时间周期后发生。在此期间，假如用户想返回，也是可以调用相关接口将表召回。
 
-#### replica group的管理
+### replica group的管理
 replica group的管理就是上文说的对**partition_configuration**的管理。MetaServer会对空的分片分配primary和secondary。随着系统中replica server的加入和移除，partition_configuration中的组成部分也可能发生变化。其中这些变化，有可能是主动的，也可能是被动的，如：
 * primary向secondary发送prepare消息超时，而要求踢出某个secondary
 * 因为一些负载均衡的需求，primary可能会主动发生降级。
@@ -71,7 +71,7 @@ replica group的管理就是上文说的对**partition_configuration**的管理�
 
 而在Pegasus中，group的状态变化都是先在MetaServer上发生的，然后再在group的成员之间得以体现。哪怕是一个primary想要踢出一个secondary, 也要先向MetaServer发起申请；等MetaServer“登记在案”后，这个变更才会在primary这边生效。
 
-#### replica server的管理
+### replica server的管理
 当一台replica server上线时，它会首先向MetaServer进行注册。注册成功后，MetaServer会指定一些Replica让该Server进行服务。
 
 在replica server和meta server都正常运行时，replica server会定期向meta server发送心跳消息，来确保在MetaServer端自己“活着”。当meta server检测到replica server的心跳断掉后，会把这台机器标记为下线并尝试对受影响的replica group做调整。这一过程，我们叫做**failure detector**。
@@ -93,7 +93,7 @@ replica group的管理就是上文说的对**partition_configuration**的管理�
 
    当MetaServer声称一个replica server不可用时，该replica server一定要处于不可服务的状态。这一点是由算法本生来保障的。之所以要有这一要求，是为了防止系统中某个replica group可能会出现双主的局面。
 
-#### 集群的负载均衡
+### 集群的负载均衡
 在pegasus里，集群的负载均衡主要由两方面组成：
 1. cure: 如果某个replica group不满足主备条件了，该如何处理
 
@@ -112,7 +112,7 @@ replica group的管理就是上文说的对**partition_configuration**的管理�
 
 具体的balancer算法，我们会用专门的章节来进行介绍。
 
-#### MetaServer的高可用
+### MetaServer的高可用
 为了保证meta server本身不会成为系统的单点，meta server依赖zookeeper做了高可用。在具体的实现上，我们主要使用了zookeeper节点的empheral和sequence特性来封装了一个分布式锁。该锁可以保证同一时刻只有一个meta server作为leader而提供服务；如果leader不可用，某个follower会收到通知而成为新的leader。
 
 为了保证meta server的leader和follower能拥有一致的集群元数据，元数据的持久化我们也是通过zookeeper来完成的。
@@ -122,7 +122,7 @@ replica group的管理就是上文说的对**partition_configuration**的管理�
 ## ReplicaServer
 replica server负责数据的读写请求。
 
-#### 读写流程
+### 读写流程
 replica server由一个个的replica的组成，每个replica表示一个数据分片的primary或者secondary。真正的读写流程，则是由这些replica来完成的。
 
 前面说过，当客户端有一个写请求时，会根据MetaServer的记录查询到分片对应的replica server。具体来说，客户端需要的其实是分片primary所在的replica server。当获取到这一信息后，客户端会构造一条请求发送给replica server。请求除数据本身外，最主要的就包含了分片的编号，在pegasus里，这个编号叫gpid(global partition id)。
@@ -151,7 +151,7 @@ replica server在收到写请求时，会检查自己是不是能对请求做响
 * HashScan: 可以对同一个HashKey下的所有SorkKey, value序对进行扫描，扫描结果按sortkey排序输出。该操作在对应primary上完成。
 * table全局scan: 可以对一个表中的所有数据进行遍历。该操作在实现上会获取一个表中所有的partition，然后逐个对primary进行hash scan。
 
-#### 读写一致性模型
+### 读写一致性模型
 1. read-your-write consistency
 
    假如一个写请求已经成功返回，那么后续的读一定可以读出来。
@@ -164,7 +164,7 @@ replica server在收到写请求时，会检查自己是不是能对请求做响
 
    scan请求到的数据是不遵守因果律的，有可能后写进去的数据先扫描出来。之所以这样，是因为pegasus在实现scan的时候并没有打snapshot。pegasus在后续上可以跟进。
 
-#### shared log和private log
+### shared log和private log
 前面介绍过，Pegasus在实现上追随了RSM(replicated state machine)的模板：所有的写请求先写入到WAL(write ahead log)，然后再提交到存储引擎。在多replica并存的存储系统中，WAL的处理是一个比较棘手的问题，因为每一个primary replica都需要写WAL。如果replica较多的话，这意味着对磁盘的随机写。一般来讲，我们是希望避免磁盘的随机写的。
 
 对于这类问题，一般的解决办法是多个replica合写一个WAL，例如HBase就采取了这种做法。但这种做法所带来的劣势是对replica的迁移重建工作非常的不友好。就Pegasus的架构来看，合写WAL意味着添加potential secondary的时候会有易错且速度慢的log split操作。
@@ -177,7 +177,7 @@ Pegasus在这里采取了另外一种做法：
 3. 在进程重启的时候，private log缺失的部分可以在重放shared log时补全；
 4. 添加potential secondary时，直接使用private log。
 
-#### 要不要立即落盘
+### 要不要立即落盘
 要不要立即落盘也是个很有趣的问题，需要纠结的点如下：
 * 对于多副本的系统而言，只写OS缓存并不特别糟糕，因为单机断电的数据丢失并不会造成数据的真正丢失
 * 对于单机房部署的集群，整机房的断电+不立即落盘可能会导致部分数据的丢失。为了应对这种问题，可以立即落盘或者加备用电池。
@@ -185,7 +185,7 @@ Pegasus在这里采取了另外一种做法：
 
 Pegasus当前在写WAL上并没有采用即时落盘的方式，主要是性能和安全上的一种权衡。后续这一点可以作为一个配置项供用户选择。
 
-#### 存储引擎
+### 存储引擎
 Pegasus选择[rocksdb](https://github.com/facebook/rocksdb)作为了单个replica的存储引擎。在rocksdb的使用上，有三点需要说明一下：
 * 我们关闭掉了rocksdb的WAL。
 * PacificA对每条写请求都编了sequenceID, rocksdb对写请求也有内部的sequenceID。我们对二者做了融合，来支持我们自定义的checkpoint的生成。
