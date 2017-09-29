@@ -2,7 +2,7 @@ Pegasus提供了Shell工具，用于查看集群相关信息，创建/删除表�
 目录：
 * [工具获取](#%E5%B7%A5%E5%85%B7%E8%8E%B7%E5%8F%96)
   * [Java客户端工具](#java%E5%AE%A2%E6%88%B7%E7%AB%AF%E5%B7%A5%E5%85%B7)
-  * [C++ Shell工具](c-shell%E5%B7%A5%E5%85%B7)
+  * [C++ Shell工具](#c-shell%E5%B7%A5%E5%85%B7)
 * [工具使用](#%E5%B7%A5%E5%85%B7%E4%BD%BF%E7%94%A8)
   * [集群信息](#%E9%9B%86%E7%BE%A4%E4%BF%A1%E6%81%AF)
   * [节点信息](#%E8%8A%82%E7%82%B9%E4%BF%A1%E6%81%AF)
