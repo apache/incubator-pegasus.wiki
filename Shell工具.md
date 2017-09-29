@@ -65,6 +65,7 @@ Usage:
 	recover:            recover [-f|--node_list_file file_name] [-s|--node_list_str node_str] [-w|--wait_seconds seconds] [-b|--skip_bad_nodes] [-l|--skip_lost_partitions] [-o|--output FILE_NAME]
 	exit:               exit 
 ```
+
 支持的命令列表：
 
 | 子命令 | 功能                          |  是否需要先调用 use table | 是否支持结果重定向
@@ -76,6 +77,7 @@ Usage:
 |app | 获取某个app的基本信息，包括：1，app_name、app_id、partition_count、max_replica_count；2，各partition的健康状况和备份分布（需使用 -d 选项） | 否 | 是
 |app_disk| 获取某个app的存储统计信息，包括：1,单备份的存储用量; 2,所有备份的存储用量; 3,各partition的存储用量（需使用 -d 选项）| 否 | 是
 |app_stat |获取所有表或者单个表的读写统计信息，包括：1，各操作的QPS：GET、MULTI_GET、PUT、MULTI_PUT、REMOVE、MULTI_REMOVE、SCAN； 2，如果指定app，则获取各partition以上操作的QPS | 否 | 是
+
 ## 集群信息
 ```
 >>>cluster_info
