@@ -1,29 +1,9 @@
 Pegasus提供了Shell工具，用于查看集群相关信息，创建/删除表，操作数据等。
 # 工具获取
 ## Java客户端工具
-```
-wget http://nexus.d.xiaomi.net/nexus/service/local/repositories/releases/content/com/xiaomi/infra/pegasus-client/1.5.2-for-thrift-0.5/pegasus-client-1.5.2-for-thrift-0.5-bin.tar.gz
-tar xfz pegasus-client-1.5.2-for-thrift-0.5-bin.tar.gz
-cd pegasus-client-1.5.2-for-thrift-0.5-bin
- 
-## 修改 pegasus.properties 文件，以设置合适的 meta_servers 地址列表，然后运行：
-./PegasusCli
-```
+
 ## C++ Shell工具
-```
-wget http://tank.d.xiaomi.net/packages/pegasus/5058b785ea33a34ff1d22a03abe4e2e724ce5134-20170516-113724/pegasus-tools-1.5.5-5058b78-centos-release.tar.gz
-tar xfz pegasus-tools-1.5.5-5058b78-centos-release.tar.gz
-cd pegasus-tools-1.5.5-5058b78-centos-release
- 
-## 运行以下命令进入shell命令行，需指定cluster的meta地址列表。
-## 譬如  ./run.sh shell --cluster "10.118.48.28:31601,10.118.48.29:31601"
-./run.sh shell --cluster ${cluster-meta-list}
- 
-## 或者利用-n参数传入集群名字，也可以访问指定的cluster
-## 如 ./run.sh shell -n c3tst-push.
-./run.sh shell -n ${cluster-name}
-## 如果服务器上安装并配置了minos, shell会根据${MINOS_CONFIG_FILE}这一环境变量去寻找对应的集群配置。如果查找失败，shell会从配置文件的[uri-resolver://${cluster-name}]的配置项下解析cluster的meta列表
-```
+
 # 工具使用
 Shell工具采用子命令模式，进入子命令模式后会显示帮助文档：
 ```
