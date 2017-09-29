@@ -48,13 +48,181 @@ Usage:
         recover:            recover [-f|--node_list_file file_name] [-s|--node_list_str node_str] [-w|--wait_seconds seconds] [-b|--skip_bad_nodes] [-l|--skip_lost_partitions]
         exit:               exit
 ```
+支持的命令列表：
 
+| 子命令 | 功能                          |  是否需要先调用 use table | 是否支持结果重定向
+| ----- | ----------------------------  | ---------------------- | --------------- | 
+| help  | 获取帮助信息                    | 否                      | 否
+| version | 获取Shell工具的版本信息 | 否 | 否
+| cluster_info | 获取集群信息，包括： 1，meta_servers地址； 2，zookeeper地址和路径； 3，meta的function level | 否 | 否
+|ls  | 获取app列表及健康状况，包括：1，获取所有app的基本信息；2，获取所有app的健康状况（需使用 -d 选项） | 否 | 是
+|app | 获取某个app的基本信息，包括：1，app_name、app_id、partition_count、max_replica_count；2，各partition的健康状况和备份分布（需使用 -d 选项） | 否 | 是
+|app_disk| 获取某个app的存储统计信息，包括：1,单备份的存储用量; 2,所有备份的存储用量; 3,各partition的存储用量（需使用 -d 选项）| 否 | 是
+|app_stat |获取所有表或者单个表的读写统计信息，包括：1，各操作的QPS：GET、MULTI_GET、PUT、MULTI_PUT、REMOVE、MULTI_REMOVE、SCAN； 2，如果指定app，则获取各partition以上操作的QPS | 否 | 是
 ## 集群信息
+```
+>>>cluster_info
+meta_servers                : 10.235.114.26:34601, 10.235.114.26:34602, 10.235.114.26:34603
+primary_meta_server         : 10.235.114.26:34601
+remote_storage_cluster_root : /pegasus/onebox/10.235.114.26
+get cluster info succeed
+```
+查询结果包括：
+ * meta_servers列表，可用于client端定位cluster
+ * 当前primary meta server
+ * zookeeper根目录
 ## 节点信息
+```
+>>>nodes
+address                  status             
+10.235.114.26:34801      ALIVE              
+10.235.114.26:34802      ALIVE              
+10.235.114.26:34803      ALIVE
+```
+
 ## 列举表
+ls命令可以列举所有表：
+```
+>>>ls
+app_id    status              app_name            app_type            partition_count     is_stateful        
+1         AVAILABLE           temp                pegasus             8                   true               
+2         DROPPED             test_table          pegasus             8                   true               
+list apps succeed
+```
+
 ## 创建表
+```
+>>>create
+USAGE:
+        create <app_name> <app_type> [-pc partition_count] [-rc replication_count]
+>>>create test_table pegasus -pc 8 -rc 3
+[Parameters]
+app_name: test_table
+app_type: pegasus
+partition_count: 8
+replica_count: 3
+[Result]
+create app test_table succeed, waiting for app ready
+test_table not ready yet, still waiting... (0/8)
+test_table not ready yet, still waiting... (8/8)
+test_table is ready now!
+create app test_table succeed
+```
+参数意义：
+ * app_name指表名
+ * app_type指表类型，总是pegasus
+ * partition_count指partition个数，需要为2的指数倍
+ * replication_count指每个partition的副本数，一般指定为3即可
+
 ## 删除表
+```
+>>>drop
+USAGE:
+        drop <app_name>
+>>>drop test_table
+drop app test_table succeed
+```
 ## 查询表
+```
+>>>app
+USAGE:
+        app <app_name> [-detailed] [-o <out_file>]
+ 
+>>>app test_table -detailed
+[Parameters]
+app_name: test_table
+detailed: true
+[Result]
+app_name        : test_table
+app_id          : 2
+partition_count : 8
+details         :
+pidx      ballot    replica_count       primary                  secondaries                            
+0         3         3/3                 10.235.114.26:34802      2:[10.235.114.26:34801,10.235.114.26:34803]
+1         3         3/3                 10.235.114.26:34801      2:[10.235.114.26:34803,10.235.114.26:34802]
+2         3         3/3                 10.235.114.26:34801      2:[10.235.114.26:34802,10.235.114.26:34803]
+3         3         3/3                 10.235.114.26:34803      2:[10.235.114.26:34801,10.235.114.26:34802]
+4         3         3/3                 10.235.114.26:34802      2:[10.235.114.26:34803,10.235.114.26:34801]
+5         3         3/3                 10.235.114.26:34801      2:[10.235.114.26:34802,10.235.114.26:34803]
+6         3         3/3                 10.235.114.26:34801      2:[10.235.114.26:34803,10.235.114.26:34802]
+7         3         3/3                 10.235.114.26:34803      2:[10.235.114.26:34801,10.235.114.26:34802]
+node                     primary   secondary total    
+10.235.114.26:34801      4         4         8        
+10.235.114.26:34802      2         6         8        
+10.235.114.26:34803      2         6         8        
+list app test_table succeed
+```
+查询结果包括：
+ * 表的基本信息，包括app_name, app_id, partition_count
+ * 表的详细信息，包括每个partition的configuration
+ * 表的replication在各节点的分布情况
 ## 操作数据
+用于Get/Set/Del单条数据。在操作数据之前，需要使用use命令指定表名。
+```
+>>>use test_table
+OK
+ 
+>>>set
+USAGE: set <hash_key> <sort_key> <value> [ttl_in_seconds]
+ 
+>>>set a b c
+OK
+app_id          : 2
+partition_index : 4
+decree          : 5
+server          : 10.235.114.26:34802
+  
+>>>get
+USAGE: get <hash_key> <sort_key>
+ 
+>>>get a b
+c
+app_id          : 2
+partition_index : 4
+server          : 10.235.114.26:34802
+  
+>>>del
+USAGE: del <hash_key> <sort_key>
+ 
+>>>del a b
+OK
+app_id          : 2
+partition_index : 4
+decree          : 6
+server          : 10.235.114.26:34802
+ 
+>>>get a b
+Not found
+app_id          : 2
+partition_index : 4
+server          : 10.235.114.26:34802
+```
+返回结果包括：
+ * 如果成功，返回OK。同时会返回数据对应的app_id/partition_id和操作发生的server。对于set操作，还可以返回decree，可用于trace。
+
 ## Replica迁移
+用于手动对replica进行迁移，包括将primary或者secondary从一个节点移动到另一个节点。
+```
+>>>balancer -gpid 1.0 -type move_pri -from 10.235.114.26:34802 -to 10.235.114.26:34801
+send balancer proposal result: ERR_OK
+```
 ## 表统计
+获取所有表的实时QPS和存储使用信息：
+```
+>>>app_stat
+```
+获取某个表更详细的存储使用情况：
+```
+>>>use temp
+>>>app_disk -d
+```
+获取某个表的数据总条数：
+```
+>>>use temp
+>>>count_data
+```
+获取某个表的所有数据，并将结果输出到result.txt文件：
+```
+>>>use temp
+>>>scan_all -o result.txt
+```
