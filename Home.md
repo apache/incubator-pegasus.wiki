@@ -19,5 +19,5 @@
 
 # 参与贡献
 * [Licence](Licence)
-* Code Style
+* [代码风格](%E4%BB%A3%E7%A0%81%E9%A3%8E%E6%A0%BC)
 * [联系我们](%E8%81%94%E7%B3%BB%E6%88%91%E4%BB%AC)
