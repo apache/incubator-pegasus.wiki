@@ -97,13 +97,10 @@ arguments = @LOCAL_IP@:34601,@LOCAL_IP@:34602,@LOCAL_IP@:34603
     ///
     static bool initialize(const char *config_file);
 ```
-参数：
- * config_file 见 配置文件 的介绍
-返回值：
- * bool值，true代表初始化成功，false初始化失败
-
-注意：
- 该函数只需在一个进程生命周期内调用一次即可，并且非线程安全的
+注：
+ * 参数：config_file 见 配置文件 的介绍
+ * 返回值：bool值，true代表初始化成功，false初始化失败
+ * 该函数只需在一个进程生命周期内调用一次即可，并且非线程安全的
 
 譬如：
 ```
@@ -161,7 +158,31 @@ Cpp客户端提供两种接口，异步API 和 同步API，同步API是基于异
                     int ttl_seconds = 0,
                     internal_info *info = NULL) = 0;
 ```
-
+注：
+ * internal_info 结构如下，主要是记录在写入成功之后，该条数据的一些信息，在使用之前需要判断info是否为空
+```
+    struct internal_info
+    {
+        int32_t app_id;
+        int32_t partition_index;
+        int64_t decree;
+        std::string server;
+        internal_info() : app_id(-1), partition_index(-1), decree(-1) {}
+     }
+```
+ * 返回值：int值来表示是否成功，通过get_error_string() 函数来判断返回值的意义（下面的所有同步接口的返回值，都可以通过该函数判断返回值意义）
+```
+    ///
+    /// \brief get_error_string
+    /// get error string
+    /// all the function above return an int value that indicates an error can be converted into a
+    /// string for human reading.
+    /// \param error_code
+    /// all the error code are defined in "error_def.h"
+    /// \return
+    ///
+    virtual const char *get_error_string(int error_code) const = 0;
+```
 ### async_set
 异步写单行数据
 ```
