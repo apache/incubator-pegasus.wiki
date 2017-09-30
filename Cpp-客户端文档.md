@@ -213,3 +213,490 @@ Cpp客户端提供两种接口，异步API 和 同步API，同步API是基于异
                            int timeout_milliseconds = 5000,
                            int ttl_seconds = 0) = 0;
 ```
+
+### multi_set
+写多条数据（同一hashkey下面）
+```
+    ///
+    /// \brief multi_set (guarantee atomicity)
+    ///     store multiple k-v of the same hashkey to the cluster.
+    /// \param hashkey
+    /// used to decide which partition to put this k-v
+    /// \param kvs
+    /// all <sortkey,value> pairs to be set. should not be empty
+    /// \param timeout_milliseconds
+    /// if wait longer than this value, will return time out error
+    /// \param ttl_seconds
+    /// time to live of this value, if expired, will return not found; 0 means no ttl
+    /// \return
+    /// int, the error indicates whether or not the operation is succeeded.
+    /// this error can be converted to a string using get_error_string().
+    /// return PERR_INVALID_ARGUMENT if param kvs is empty.
+    ///
+    virtual int multi_set(const std::string &hashkey,
+                          const std::map<std::string, std::string> &kvs,
+                          int timeout_milliseconds = 5000,
+                          int ttl_seconds = 0,
+                          internal_info *info = NULL) = 0;
+```
+
+### async_multi_set
+异步写多条数据
+```
+    ///
+    /// \brief asynchronous multi_set (guarantee atomicity)
+    ///     store multiple k-v of the same hashkey to the cluster.
+    ///     will not be blocked, return immediately.
+    /// \param hashkey
+    /// used to decide which partition to put this k-v
+    /// \param kvs
+    /// all <sortkey,value> pairs to be set. should not be empty
+    /// \param callback
+    /// the callback function will be invoked after operation finished or error occurred.
+    /// \param timeout_milliseconds
+    /// if wait longer than this value, will return time out error
+    /// \param ttl_seconds
+    /// time to live of this value, if expired, will return not found; 0 means no ttl
+    /// \return
+    /// void.
+    ///
+    virtual void async_multi_set(const std::string &hashkey,
+                                 const std::map<std::string, std::string> &kvs,
+                                 async_multi_set_callback_t &&callback = nullptr,
+                                 int timeout_milliseconds = 5000,
+                                 int ttl_seconds = 0) = 0;
+```
+
+### get
+读取一条数据
+```
+    ///
+    /// \brief get
+    ///     get value by key from the cluster.
+    /// \param hashkey
+    /// used to decide which partition to get this k-v
+    /// \param sortkey
+    /// all the k-v under hashkey will be sorted by sortkey.
+    /// \param value
+    /// the returned value will be put into it.
+    /// \param timeout_milliseconds
+    /// if wait longer than this value, will return time out error
+    /// \return
+    /// int, the error indicates whether or not the operation is succeeded.
+    /// this error can be converted to a string using get_error_string().
+    /// returns PERR_NOT_FOUND if no value is found under the <hashkey,sortkey>.
+    ///
+    virtual int get(const std::string &hashkey,
+                    const std::string &sortkey,
+                    std::string &value,
+                    int timeout_milliseconds = 5000,
+                    internal_info *info = NULL) = 0;
+```
+
+### async_get
+异步读取一条数据
+```
+    ///
+    /// \brief asynchronous get
+    ///     get value by key from the cluster.
+    ///     will not be blocked, return immediately.
+    /// \param hashkey
+    /// used to decide which partition to get this k-v
+    /// \param sortkey
+    /// all the k-v under hashkey will be sorted by sortkey.
+    /// \param callback
+    /// the callback function will be invoked after operation finished or error occurred.
+    /// \param timeout_milliseconds
+    /// if wait longer than this value, will return time out error
+    /// \return
+    /// void.
+    ///
+    virtual void async_get(const std::string &hashkey,
+                           const std::string &sortkey,
+                           async_get_callback_t &&callback = nullptr,
+                           int timeout_milliseconds = 5000) = 0;
+```
+
+### multi_get
+读取多条数据
+```
+    ///
+    /// \brief multi_get
+    ///     get multiple value by key from the cluster.
+    /// \param hashkey
+    /// used to decide which partition to get this k-v
+    /// \param sortkeys
+    /// all the k-v under hashkey will be sorted by sortkey.
+    /// if empty, means fetch all sortkeys under the hashkey.
+    /// \param values
+    /// the returned <sortkey,value> pairs will be put into it.
+    /// if data is not found for some <hashkey,sortkey>, then it will not appear in the map.
+    /// \param max_fetch_count
+    /// max count of k-v pairs to be fetched. max_fetch_count <= 0 means no limit.
+    /// \param max_fetch_size
+    /// max size of k-v pairs to be fetched. max_fetch_size <= 0 means no limit.
+    /// \param timeout_milliseconds
+    /// if wait longer than this value, will return time out error
+    /// \return
+    /// int, the error indicates whether or not the operation is succeeded.
+    /// this error can be converted to a string using get_error_string().
+    /// returns PERR_OK if fetch done, even no data is returned.
+    /// returns PERR_INCOMPLETE is only partial data is fetched.
+    ///
+    virtual int multi_get(const std::string &hashkey,
+                          const std::set<std::string> &sortkeys,
+                          std::map<std::string, std::string> &values,
+                          int max_fetch_count = 100,
+                          int max_fetch_size = 1000000,
+                          int timeout_milliseconds = 5000,
+                          internal_info *info = NULL) = 0;
+```
+注：max_fetch_count 和 max_fetch_size 分别从kv-pair的条数 和 总的大小来限制multi_get的返回值
+
+### async_multi_get
+异步读取多条数据
+```
+    ///
+    /// \brief asynchronous multi_get
+    ///     get multiple value by key from the cluster.
+    ///     will not be blocked, return immediately.
+    /// \param hashkey
+    /// used to decide which partition to get this k-v
+    /// \param sortkeys
+    /// all the k-v under hashkey will be sorted by sortkey.
+    /// if empty, means fetch all sortkeys under the hashkey.
+    /// \param callback
+    /// the callback function will be invoked after operation finished or error occurred.
+    /// \param max_fetch_count
+    /// max count of k-v pairs to be fetched. max_fetch_count <= 0 means no limit.
+    /// \param max_fetch_size
+    /// max size of k-v pairs to be fetched. max_fetch_size <= 0 means no limit.
+    /// \param timeout_milliseconds
+    /// if wait longer than this value, will return time out error
+    /// \return
+    /// void.
+    ///
+    virtual void async_multi_get(const std::string &hashkey,
+                                 const std::set<std::string> &sortkeys,
+                                 async_multi_get_callback_t &&callback = nullptr,
+                                 int max_fetch_count = 100,
+                                 int max_fetch_size = 1000000,
+                                 int timeout_milliseconds = 5000) = 0;
+```
+
+### multi_get_sortkeys
+获取hashkey下面的多个sortkey，不返回value
+```
+    ///
+    /// \brief multi_get_sortkeys
+    ///     get multiple sort keys by hash key from the cluster.
+    ///     only fetch sort keys, but not fetch values.
+    /// \param hashkey
+    /// used to decide which partition to get this k-v
+    /// \param sortkeys
+    /// the returned sort keys will be put into it.
+    /// \param max_fetch_count
+    /// max count of sort keys to be fetched. max_fetch_count <= 0 means no limit.
+    /// \param max_fetch_size
+    /// max size of sort keys to be fetched. max_fetch_size <= 0 means no limit.
+    /// \param timeout_milliseconds
+    /// if wait longer than this value, will return time out error
+    /// \return
+    /// int, the error indicates whether or not the operation is succeeded.
+    /// this error can be converted to a string using get_error_string().
+    /// returns PERR_OK if fetch done, even no data is returned.
+    /// returns PERR_INCOMPLETE is only partial data is fetched.
+    ///
+    virtual int multi_get_sortkeys(const std::string &hashkey,
+                                   std::set<std::string> &sortkeys,
+                                   int max_fetch_count = 100,
+                                   int max_fetch_size = 1000000,
+                                   int timeout_milliseconds = 5000,
+                                   internal_info *info = NULL) = 0;
+```
+注：max_fetch_count 和 max_fetch_size 分别限制返回的sortkey的个数与总大小（计算大小的时候，为每条sortkey都计算一次hashkey的大小）
+
+### async_multi_get_sortkeys
+异步获取hashkey下面的多个sortkey（不包含value）
+```
+    ///
+    /// \brief asynchronous multi_get_sortkeys
+    ///     get multiple sort keys by hash key from the cluster.
+    ///     only fetch sort keys, but not fetch values.
+    ///     will not be blocked, return immediately.
+    /// \param hashkey
+    /// used to decide which partition to get this k-v
+    /// \param callback
+    /// the callback function will be invoked after operation finished or error occurred.
+    /// \param max_fetch_count
+    /// max count of sort keys to be fetched. max_fetch_count <= 0 means no limit.
+    /// \param max_fetch_size
+    /// max size of sort keys to be fetched. max_fetch_size <= 0 means no limit.
+    /// \param timeout_milliseconds
+    /// if wait longer than this value, will return time out error
+    /// \return
+    /// void.
+    ///
+    virtual void async_multi_get_sortkeys(const std::string &hashkey,
+                                          async_multi_get_sortkeys_callback_t &&callback = nullptr,
+                                          int max_fetch_count = 100,
+                                          int max_fetch_size = 1000000,
+                                          int timeout_milliseconds = 5000) = 0;
+```
+
+### exist
+判断单条数据是否存在
+```
+    ///
+    /// \brief exist
+    ///     check value exist by key from the cluster.
+    /// \param hashkey
+    /// used to decide which partition to get this k-v
+    /// \param sortkey
+    /// all the k-v under hashkey will be sorted by sortkey.
+    /// \param timeout_milliseconds
+    /// if wait longer than this value, will return time out error
+    /// \return
+    /// int, the error indicates whether or not the operation is succeeded.
+    /// this error can be converted to a string using get_error_string().
+    /// returns PERR_OK if exist.
+    /// returns PERR_NOT_FOUND if not exist.
+    ///
+    virtual int exist(const std::string &hashkey,
+                      const std::string &sortkey,
+                      int timeout_milliseconds = 5000,
+                      internal_info *info = NULL) = 0;
+```
+
+### async_exist
+异步判断单条数据是否存在
+```
+    ///
+    /// \brief sortkey_count
+    ///     get sortkey count by hashkey from the cluster.
+    /// \param hashkey
+    /// used to decide which partition to get this k-v
+    /// \param count
+    /// the returned sortkey count
+    /// \param timeout_milliseconds
+    /// if wait longer than this value, will return time out error
+    /// \return
+    /// int, the error indicates whether or not the operation is succeeded.
+    /// this error can be converted to a string using get_error_string().
+    ///
+    virtual int sortkey_count(const std::string &hashkey,
+                              int64_t &count,
+                              int timeout_milliseconds = 5000,
+                              internal_info *info = NULL) = 0;
+```
+
+### del
+删除单条数据
+```
+    ///
+    /// \brief del
+    ///     del stored k-v by key from cluster
+    ///     key is composed of hashkey and sortkey. must provide both to get the value.
+    /// \param hashkey
+    /// used to decide from which partition to del this k-v
+    /// \param sortkey
+    /// all the k-v under hashkey will be sorted by sortkey.
+    /// \param timeout_milliseconds
+    /// if wait longer than this value, will return time out error
+    /// \return
+    /// int, the error indicates whether or not the operation is succeeded.
+    /// this error can be converted to a string using get_error_string()
+    ///
+    virtual int del(const std::string &hashkey,
+                    const std::string &sortkey,
+                    int timeout_milliseconds = 5000,
+                    internal_info *info = NULL) = 0;
+```
+
+### async_del
+异步删除单条数据
+```
+    ///
+    /// \brief asynchronous del
+    ///     del stored k-v by key from cluster
+    ///     key is composed of hashkey and sortkey. must provide both to get the value.
+    ///     will not be blocked, return immediately.
+    /// \param hashkey
+    /// used to decide from which partition to del this k-v
+    /// \param sortkey
+    /// all the k-v under hashkey will be sorted by sortkey.
+    /// \param callback
+    /// the callback function will be invoked after operation finished or error occurred.
+    /// \param timeout_milliseconds
+    /// if wait longer than this value, will return time out error
+    /// \return
+    /// void.
+    ///
+    virtual void async_del(const std::string &hashkey,
+                           const std::string &sortkey,
+                           async_del_callback_t &&callback = nullptr,
+                           int timeout_milliseconds = 5000) = 0;
+```
+
+### multi_del
+删除多条数据
+```
+    ///
+    /// \brief multi_del
+    ///     delete multiple value by key from the cluster.
+    /// \param hashkey
+    /// used to decide which partition to get this k-v
+    /// \param sortkeys
+    /// all the k-v under hashkey will be sorted by sortkey. should not be empty.
+    /// \param deleted_count
+    /// return count of deleted k-v pairs.
+    /// \param timeout_milliseconds
+    /// if wait longer than this value, will return time out error
+    /// \return
+    /// int, the error indicates whether or not the operation is succeeded.
+    /// this error can be converted to a string using get_error_string().
+    ///
+    virtual int multi_del(const std::string &hashkey,
+                          const std::set<std::string> &sortkeys,
+                          int64_t &deleted_count,
+                          int timeout_milliseconds = 5000,
+                          internal_info *info = NULL) = 0;
+```
+
+### async_multi_del
+异步的删除多条数据
+```
+    ///
+    /// \brief asynchronous multi_del
+    ///     delete multiple value by key from the cluster.
+    ///     will not be blocked, return immediately.
+    /// \param hashkey
+    /// used to decide which partition to get this k-v
+    /// \param sortkeys
+    /// all the k-v under hashkey will be sorted by sortkey.
+    /// if empty, means delete all sortkeys under the hashkey.
+    /// \param callback
+    /// the callback function will be invoked after operation finished or error occurred.
+    /// \param timeout_milliseconds
+    /// if wait longer than this value, will return time out error
+    /// \return
+    /// void.
+    ///
+    virtual void async_multi_del(const std::string &hashkey,
+                                 const std::set<std::string> &sortkeys,
+                                 async_multi_del_callback_t &&callback = nullptr,
+                                 int timeout_milliseconds = 5000) = 0;
+```
+
+### ttl
+获取单行数据的TTL时间。TTL表示Time To Live，表示该数据还能存活多久。如果超过存活时间，数据就读不到了
+```
+    ///
+    /// \brief ttl (time to live)
+    ///     get ttl in seconds of this k-v.
+    ///     key is composed of hashkey and sortkey. must provide both to get the value.
+    /// \param hashkey
+    /// used to decide which partition to get this k-v
+    /// \param sortkey
+    /// all the k-v under hashkey will be sorted by sortkey.
+    /// \param ttl_seconds
+    /// the returned ttl value in seconds.
+    /// \param timeout_milliseconds
+    /// if wait longer than this value, will return time out error
+    /// \return
+    /// int, the error indicates whether or not the operation is succeeded.
+    /// this error can be converted to a string using get_error_string()
+    ///
+    virtual int ttl(const std::string &hashkey,
+                    const std::string &sortkey,
+                    int &ttl_seconds,
+                    int timeout_milliseconds = 5000,
+                    internal_info *info = NULL) = 0;
+```
+
+### get_scanner
+获取针对某个hashkey下的sortkey区间 [sortkeyA ~ sortkeyB)的一个scanner
+```
+    ///
+    /// \brief get hash scanner
+    ///     get scanner for [start_sortkey, stop_sortkey) of hashkey
+    /// \param hashkey
+    /// cannot be empty
+    /// \param start_sortkey
+    /// sortkey to start with
+    /// \param stop_sortkey
+    /// sortkey to stop. ""(empty string) represents the max key
+    /// \param options
+    /// which used to indicate scan options, like which bound is inclusive
+    /// \param scanner
+    /// out param, used to get k-v
+    /// this pointer should be deleted when scan complete
+    /// \return
+    /// int, the error indicates whether or not the operation is succeeded.
+    /// this error can be converted to a string using get_error_string()
+    ///
+    virtual int get_scanner(const std::string &hashkey,
+                            const std::string &start_sortkey, // start from beginning if this set ""
+                            const std::string &stop_sortkey,  // to the last item if this set ""
+                            const scan_options &options,
+                            pegasus_scanner *&scanner) = 0;
+```
+
+### async_get_scanner
+异步获取针对某个hashkey下的sortkey区间 [sortkeyA ~ sortkeyB)的一个scanner
+```
+    ///
+    /// \brief async get hash scanner
+    ///     get scanner for [start_sortkey, stop_sortkey) of hashkey
+    ///     will not be blocked, return immediately.
+    /// \param hashkey
+    /// cannot be empty
+    /// \param start_sortkey
+    /// sortkey to start with
+    /// \param stop_sortkey
+    /// sortkey to stop. ""(empty string) represents the max key
+    /// \param options
+    /// which used to indicate scan options, like which bound is inclusive
+    /// \param callback
+    /// return status and scanner in callback, and the latter should be deleted when scan complete
+    ///
+    virtual void
+    async_get_scanner(const std::string &hashkey,
+                      const std::string &start_sortkey, // start from beginning if this set ""
+                      const std::string &stop_sortkey,  // to the last item if this set ""
+                      const scan_options &options,
+                      async_get_scanner_callback_t &&callback) = 0;
+```
+
+### get_unordered_scanners
+获取一个遍历所有数据的scanner
+```
+    ///
+    /// \brief async get a bundle of scanners to iterate all k-v in table
+    ///        scannners return by callback should be deleted when all scan complete
+    /// \param max_split_count
+    /// the number of scanners returned will always <= max_split_count
+    /// \param options
+    /// which used to indicate scan options, like timeout_milliseconds
+    /// \param callback; return status and scanner in this callback
+    ///
+    virtual void
+    async_get_unordered_scanners(int max_split_count,
+                                 const scan_options &options,
+                                 async_get_unordered_scanners_callback_t &&callback) = 0;
+```
+
+### async_get_unordered_scanners
+异步获取一个遍历所有数据的scanner
+```
+    ///
+    /// \brief get_error_string
+    /// get error string
+    /// all the function above return an int value that indicates an error can be converted into a
+    /// string for human reading.
+    /// \param error_code
+    /// all the error code are defined in "error_def.h"
+    /// \return
+    ///
+    virtual const char *get_error_string(int error_code) const = 0;
+```
