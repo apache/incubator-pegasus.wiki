@@ -12,7 +12,7 @@
 * 配置说明
 * 集群部署
 * [Shell工具](Shell%E5%B7%A5%E5%85%B7)
-* Cpp 客户端文档
+* [Cpp 客户端文档](Cpp-%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%96%87%E6%A1%A3)
 * [Java客户端文档](Java%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%96%87%E6%A1%A3)
 
 # [设计与实现](%E8%AE%BE%E8%AE%A1%E4%B8%8E%E5%AE%9E%E7%8E%B0)
