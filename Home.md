@@ -9,7 +9,7 @@
 # 使用与运维
 * [编译构建](%E7%BC%96%E8%AF%91%E6%9E%84%E5%BB%BA)
 * [体验onebox集群](%E4%BD%93%E9%AA%8Conebox%E9%9B%86%E7%BE%A4)
-* 配置说明
+* [配置说明]
 * 集群部署
 * [Shell工具](Shell%E5%B7%A5%E5%85%B7)
 * [Cpp 客户端文档](Cpp-%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%96%87%E6%A1%A3)
