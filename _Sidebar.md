@@ -10,7 +10,7 @@
 * [配置说明](%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E)
 * [集群部署](%E9%9B%86%E7%BE%A4%E9%83%A8%E7%BD%B2)
 * [Shell工具](Shell%E5%B7%A5%E5%85%B7)
-* [Cpp 客户端文档](Cpp-%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%96%87%E6%A1%A3)
+* [Cpp客户端文档](Cpp%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%96%87%E6%A1%A3)
 * [Java客户端文档](Java%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%96%87%E6%A1%A3)
 
 # 设计与实现
