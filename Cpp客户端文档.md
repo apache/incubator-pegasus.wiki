@@ -1,4 +1,9 @@
 # 获取Cpp客户端
+首先需要编译[Pegasus](%E7%BC%96%E8%AF%91%E6%9E%84%E5%BB%BA)，编译完成后运行以下命令可以打包生产Cpp客户端库：
+```
+./run.sh pack_client
+```
+运行成功后，会在本地文件夹下生产pegasus-client-{version}-{platform}-{buildType}的文件夹以及tar.gz文件。在文件夹里面有个sample/文件夹，进去后可以运行make编译示例程序。
 
 # 配置文件
 Cpp客户端由于使用了rdsn框架，所以配置文件较为复杂，如下：
