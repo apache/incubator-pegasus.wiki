@@ -1,5 +1,5 @@
 # 获取Cpp客户端
-首先需要编译[Pegasus](%E7%BC%96%E8%AF%91%E6%9E%84%E5%BB%BA)，编译完成后运行以下命令可以打包生产Cpp客户端库：
+首先需要[编译Pegasus](%E7%BC%96%E8%AF%91%E6%9E%84%E5%BB%BA)，编译完成后运行以下命令可以打包生产Cpp客户端库：
 ```
 ./run.sh pack_client
 ```
