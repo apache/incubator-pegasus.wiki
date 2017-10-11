@@ -2,8 +2,6 @@ Pegasus提供了Shell工具，用于查看集群相关信息，创建/删除表�
 
 目录：
 * [工具获取](#%E5%B7%A5%E5%85%B7%E8%8E%B7%E5%8F%96)
-  * [Java客户端工具](#java%E5%AE%A2%E6%88%B7%E7%AB%AF%E5%B7%A5%E5%85%B7)
-  * [C++ Shell工具](#c-shell%E5%B7%A5%E5%85%B7)
 * [工具使用](#%E5%B7%A5%E5%85%B7%E4%BD%BF%E7%94%A8)
   * [集群信息](#%E9%9B%86%E7%BE%A4%E4%BF%A1%E6%81%AF)
   * [节点信息](#%E8%8A%82%E7%82%B9%E4%BF%A1%E6%81%AF)
@@ -17,9 +15,16 @@ Pegasus提供了Shell工具，用于查看集群相关信息，创建/删除表�
 ***
 
 # 工具获取
-## Java客户端工具
+首先需要[编译Pegasus](%E7%BC%96%E8%AF%91%E6%9E%84%E5%BB%BA)，编译完成后直接运行以下命令就可以启动Shell工具：
+```
+./run.sh shell
+```
 
-## C++ Shell工具
+也运行以下命令打包生成Shell工具，以方便在其他机器上使用：
+```
+./run.sh pack_tools
+```
+运行成功后，会在本地文件夹下生产pegasus-tools-{version}-{platform}-{buildType}的文件夹以及tar.gz文件。进入该文件夹，运行./run.sh shell就可以使用Shell工具。
 
 # 工具使用
 Shell工具采用子命令模式，进入子命令模式后会显示帮助文档：
