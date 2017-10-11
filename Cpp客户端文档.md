@@ -1,3 +1,31 @@
+目录：
+* [获取Cpp客户端](#%E8%8E%B7%E5%8F%96cpp%E5%AE%A2%E6%88%B7%E7%AB%AF)
+* [配置文件](#%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6)
+* [接口定义](#%E6%8E%A5%E5%8F%A3%E5%AE%9A%E4%B9%89)
+   * [创建Client实例](#%E5%88%9B%E5%BB%BAclient%E5%AE%9E%E4%BE%8B)
+   * [pegasus_client接口](#pegasus_client%E6%8E%A5%E5%8F%A3)
+     * [set](#set)
+     * [async_set](#async_set)
+     * [multi_set](#multi_set)
+     * [async_multi_set](#async_multi_set)
+     * [get](#get)
+     * [async_get](#async_get)
+     * [multi_get](#multi_get)
+     * [async_multi_get](#async_multi_get)
+     * [multi_get_sortkeys](#multi_get_sortkeys)
+     * [async_multi_get_sortkeys](#async_multi_get_sortkeys)
+     * [exist](#exist)
+     * [async_exist](#async_exist)
+     * [del](#del)
+     * [async_del](#async_del)
+     * [multi_del](#multi_del)
+     * [async_multi_del](#async_multi_del)
+     * [ttl](#ttl)
+     * [get_scanner](#get_scanner)
+     * [async_get_scanner](#async_get_scanner)
+     * [get_unordered_scanners](#get_unordered_scanners)
+     * [async_get_unordered_scanners](#async_get_unordered_scanners)
+***
 # 获取Cpp客户端
 首先需要[编译Pegasus](%E7%BC%96%E8%AF%91%E6%9E%84%E5%BB%BA)，编译完成后运行以下命令可以打包生产Cpp客户端库：
 ```
