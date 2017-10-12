@@ -718,6 +718,28 @@ Cpp客户端提供两种接口，异步API 和 同步API，同步API是基于异
 获取一个遍历所有数据的scanner
 ```
     ///
+    /// \brief get a bundle of scanners to iterate all k-v in table
+    ///        scanners should be deleted when scan complete
+    /// \param max_split_count
+    /// the number of scanners returned will always <= max_split_count
+    /// \param options
+    /// which used to indicate scan options, like timeout_milliseconds
+    /// \param scanners
+    /// out param, used to get k-v
+    /// these pointers should be deleted
+    /// \return
+    /// int, the error indicates whether or not the operation is succeeded.
+    /// this error can be converted to a string using get_error_string()
+    ///
+    virtual int get_unordered_scanners(int max_split_count,
+                                       const scan_options &options,
+                                       std::vector<pegasus_scanner *> &scanners) = 0;
+```
+
+### async_get_unordered_scanners
+异步获取一个遍历所有数据的scanner
+```
+    ///
     /// \brief async get a bundle of scanners to iterate all k-v in table
     ///        scannners return by callback should be deleted when all scan complete
     /// \param max_split_count
@@ -730,19 +752,4 @@ Cpp客户端提供两种接口，异步API 和 同步API，同步API是基于异
     async_get_unordered_scanners(int max_split_count,
                                  const scan_options &options,
                                  async_get_unordered_scanners_callback_t &&callback) = 0;
-```
-
-### async_get_unordered_scanners
-异步获取一个遍历所有数据的scanner
-```
-    ///
-    /// \brief get_error_string
-    /// get error string
-    /// all the function above return an int value that indicates an error can be converted into a
-    /// string for human reading.
-    /// \param error_code
-    /// all the error code are defined in "error_def.h"
-    /// \return
-    ///
-    virtual const char *get_error_string(int error_code) const = 0;
 ```
