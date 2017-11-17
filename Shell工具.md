@@ -20,7 +20,7 @@ Pegasus提供了Shell工具，用于查看集群相关信息，创建/删除表�
 ./run.sh shell
 ```
 
-也运行以下命令打包生成Shell工具，以方便在其他机器上使用：
+也可以运行以下命令打包生成Shell工具，以方便在其他机器上使用：
 ```
 ./run.sh pack_tools
 ```
@@ -118,9 +118,8 @@ list apps succeed
 ## 创建表
 ```
 >>>create
-USAGE:
-        create <app_name> <app_type> [-pc partition_count] [-rc replication_count]
->>>create test_table pegasus -pc 8 -rc 3
+USAGE: 	create:             create app_name [--partition_count|-p NUMBER] [--replica_count|-r NUMBER]
+>>>create test_table pegasus -p 8 -r 3
 [Parameters]
 app_name: test_table
 app_type: pegasus
@@ -154,13 +153,13 @@ drop app test_table succeed
 ## 查询表
 ```
 >>>app
-USAGE:
-        app <app_name> [-detailed] [-o <out_file>]
+USAGE: 	app:                app <app_name> [-d|--detailed] [-o|--output <out_file>]
  
->>>app test_table -detailed
+>>>app test_table -d
 [Parameters]
 app_name: test_table
 detailed: true
+
 [Result]
 app_name        : test_table
 app_id          : 2
@@ -175,10 +174,17 @@ pidx      ballot    replica_count       primary                  secondaries
 5         3         3/3                 10.235.114.26:34801      2:[10.235.114.26:34802,10.235.114.26:34803]
 6         3         3/3                 10.235.114.26:34801      2:[10.235.114.26:34803,10.235.114.26:34802]
 7         3         3/3                 10.235.114.26:34803      2:[10.235.114.26:34801,10.235.114.26:34802]
+
 node                     primary   secondary total    
 10.235.114.26:34801      4         4         8        
 10.235.114.26:34802      2         6         8        
-10.235.114.26:34803      2         6         8        
+10.235.114.26:34803      2         6         8
+                         8         16        24        
+
+fully_healthy_partition_count  : 8
+partly_healthy_partition_count : 0
+unhealthy_partition_count      : 0
+
 list app test_table succeed
 ```
 查询结果包括：
@@ -205,7 +211,7 @@ server          : 10.235.114.26:34802
 USAGE: get <hash_key> <sort_key>
  
 >>>get a b
-c
+"c"
 app_id          : 2
 partition_index : 4
 server          : 10.235.114.26:34802
@@ -232,7 +238,7 @@ server          : 10.235.114.26:34802
 ## Replica迁移
 用于手动对replica进行迁移，包括将primary或者secondary从一个节点移动到另一个节点。
 ```
->>>balancer -gpid 1.0 -type move_pri -from 10.235.114.26:34802 -to 10.235.114.26:34801
+>>>balance --gpid 1.0 --type move_pri --from 10.235.114.26:34802 --to 10.235.114.26:34801
 send balancer proposal result: ERR_OK
 ```
 ## 表统计
@@ -242,8 +248,7 @@ send balancer proposal result: ERR_OK
 ```
 获取某个表更详细的存储使用情况：
 ```
->>>use temp
->>>app_disk -d
+>>>app_disk temp -d
 ```
 获取某个表的数据总条数：
 ```
