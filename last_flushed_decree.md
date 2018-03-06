@@ -24,7 +24,7 @@
 但这通常不是什么问题，因为积累的心跳日志从存储量级上并不会造成困扰，即使长时间不删，应当也没有关系。
 真正让我们需要 **将心跳写入 rocksdb** 的理由，下面来阐述。
 
-每个 pegasus 的 replica server 上都有许多 rocksdb 实例，每个 rocksdb 维护一个 last_flushed_decree。所有的实例都会写入同一个日志，这被称为 shared log。每个实例自己会单独写一个 WAL，被称为 private log。显然 private log 可以用上述的方法完整地解决问题。而 shared log 并不这么简单。
+每个 pegasus 的 replica server 上都有许多 rocksdb 实例，每个 rocksdb 维护一个 last_flushed_decree。所有的实例都会写入同一个日志，这被称为 shared log。每个实例自己会单独写一个 WAL，被称为 private log。复杂点在 shared log。
 
 ```
 <r:1 d:1> 表示 replica id 为 1 的实例所写入的 decree = 1 的日志
@@ -37,7 +37,7 @@
 
 这时候问题来了：如果 <r:1 d:1> 是一个心跳请求，且不写 rocksdb 的话，那就意味着 r1 的 last_flushed_decree = 0，也就意味着 <r:1 d:1> 不可被删。这就给我们带来了困扰，因为日志只能 “前缀删除”，即只能删除 [0, 5]，不能删除 [1, 5]。所以
 
-1. 我们等待 r1 接收写请求，更新其 last_flushed_decree；
+1. 我们等待 r1 接收写请求，以更新其 last_flushed_decree；
 2. 我们就在每次心跳时，将其写入 rocksdb，这样就能及时更新 last_flushed_decree。
 
 方法 1 的长期等待会导致 shared log 过大。所以选择方法 2。
