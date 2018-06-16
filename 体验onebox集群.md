@@ -17,7 +17,7 @@ onebox集群在启动时实际上做了这些事情：
 
 启动onebox集群：
 ```bash
-./run.sh start_onebox -w
+./run.sh start_onebox
 ```
 
 查看onebox集群：
