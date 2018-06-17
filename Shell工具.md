@@ -15,74 +15,162 @@ Pegasus提供了Shell工具，用于查看集群相关信息，创建/删除表�
 ***
 
 # 工具获取
-首先需要[编译Pegasus](%E7%BC%96%E8%AF%91%E6%9E%84%E5%BB%BA)，编译完成后直接运行以下命令就可以启动Shell工具：
-```
+在成功[编译Pegasus](%E7%BC%96%E8%AF%91%E6%9E%84%E5%BB%BA)后，，在pegasus目录下启动Shell工具：
+```bash
 ./run.sh shell
 ```
 
-也可以运行以下命令打包生成Shell工具，以方便在其他机器上使用：
-```
+也可以用pack工具打包Shell工具，方便在其他机器上使用：
+```bash
 ./run.sh pack_tools
 ```
-运行成功后，会在本地文件夹下生产pegasus-tools-{version}-{platform}-{buildType}的文件夹以及tar.gz文件。进入该文件夹，运行./run.sh shell就可以使用Shell工具。
+pack成功后，会在本地文件夹下生成```pegasus-tools-{version}-{platform}-{buildType}.tar.gz```文件。将该文件拷贝到目标机器上，解压后进入该文件夹，运行```./run.sh shell```就可以使用Shell工具。
 
 # 工具使用
-Shell工具采用子命令模式，进入子命令模式后会显示帮助文档：
+
+Shell工具采用子命令模式，进入子命令模式执行```help```后会显示帮助文档。（注：根据版本不同命令会有区别，以下为1.9.0版本）。对于每个子命令，也可以通过```-h```选项获取该子命令的帮助信息。
+
 ```
 Usage:
-	version:            version 
-	cluster_info:       cluster_info 
-	app:                app <app_name> [-d|--detailed] [-o|--output <out_file>]
-	app_disk:           app_disk <app_name> [-d|--detailed] [-o|--output <out_file>]
-	ls:                 ls [-a|-all] [-d|--detailed] [-s|--status <all|available|creating|dropping|dropped>] [-o|--output FILE_PATH]
-	nodes:              nodes [-d|--detailed] [-s|--status <all|alive|unalive>] [-o|--output FILE_PATH]
-	create:             create app_name [--partition_count|-p NUMBER] [--replica_count|-r NUMBER]
-	drop:               drop app_name [--reserve_seconds|-r NUMBER]
-	recall:             recall <app_id> [new_app_name]
-	set_meta_level:     set_meta_level <stopped | blind | freezed | steady | lively>
-	get_meta_level:     get_meta_level 
-	balance:            balance -g|--gpid <appid.pidx> -p|--type <move_pri|copy_pri|copy_sec> -f|--from <from_address> -t|--to <to_address>
-	propose:            propose [-f|--force] -g|--gpid <appid.pidx> -p|--type <ASSIGN_PRIMARY|ADD_SECONDARY|DOWNGRADE_TO_INACTIVE...> -t|--target <node_exec_command> -n|--node <node_affected> 
-	use:                use [app_name]
-	hash:               hash <hash_key> <sort_key>
-	set:                set <hash_key> <sort_key> <value> [ttl_in_seconds]
-	multi_set:          multi_set <hash_key> <sort_key> <value> [sort_key value...]
-	get:                get <hash_key> <sort_key>
-	multi_get:          multi_get <hash_key> [sort_key...]
-	multi_get_sortkeys: multi_get_sortkeys <hash_key>
-	del:                del <hash_key> <sort_key>
-	multi_del:          multi_del <hash_key> <sort_key> [sort_key...]
-	exist:              exist <hash_key> <sort_key>
-	count:              count <hash_key>
-	ttl:                ttl <hash_key> <sort_key>
-	scan:               scan <hash_key> [start_sort_key] [stop_sort_key] [-d|--detailed] [-n|--count <max_kv_count>] [-t|--timeout_ms <num>]
-	scan_all:           scan_all -d|--detailed [-n|--count <max_kv_count>] [-o|--output <file_name>] [-t|--timeout_ms <num>]
-	copy_data:          copy_data -c|--target_cluster_name <str> -a|--target_app_name <str> [-s|--max_split_count <num>] [-b|--max_batch_count <num>] [-t|--timeout_ms <num>]
-	clear_data:         clear_data [-f|--force] [-s|--max_split_count <num>] [-b|--max_batch_count <num>] [-t|--timeout_ms <num>]
-	count_data:         count_data [-s|--max_split_count <num>] [-b|--max_batch_count <num>] [-t|--timeout_ms <num>] [-z|--stat_size]
-	remote_command:     remote_command [-t all|meta-server|replica-server] [-l ip:port,ip:port,...,ip:port] command [arguments...]
-	server_info:        server_info [-t all|meta-server|replica-server] [-l ip:port,ip:port,...,ip:port]
-	server_stat:        server_stat [-t all|meta-server|replica-server] [-l ip:port,ip:port,...,ip:port]
-	app_stat:           app_stat [-a|--app_name <str>] [-o|--output <out_file>]
-	flush_log:          flush_log [-t all|meta-server|replica-server] [-l ip:port,ip:port,...,ip:port]
-	local_get:          local_get <db_path> <hash_key> <sort_key>
-	sst_dump:           sst_dump [--command=check|scan|none|raw] --file=data_dir_OR_sst_file [--from=<user_key>] [--to=<user_key>] [--read_num=NUM] [--show_properties]
-	mlog_dump:          mlog_dump -i|--input log_dir [-o|--output file_name] [-d|--detailed]
-	recover:            recover [-f|--node_list_file file_name] [-s|--node_list_str node_str] [-w|--wait_seconds seconds] [-b|--skip_bad_nodes] [-l|--skip_lost_partitions] [-o|--output FILE_NAME]
-	exit:               exit 
+        help                   
+        version                
+        cluster_info           
+        app                    <app_name> [-d|--detailed] [-o|--output file_name]
+        app_disk               <app_name> [-d|--detailed] [-o|--output file_name]
+        ls                     [-a|-all] [-d|--detailed] [-o|--output file_name]
+                               [-s|--status all|available|creating|dropping|dropped]
+        nodes                  [-d|--detailed] [-o|--output file_name]
+                               [-s|--status all|alive|unalive]
+        create                 <app_name> [-p|--partition_count num] [-r|--replica_count num]
+                               [-e|--envs k1=v1,k2=v2...]
+        drop                   <app_name> [-r|--reserve_seconds num]
+        recall                 <app_id> [new_app_name]
+        set_meta_level         <stopped|blind|freezed|steady|lively>
+        get_meta_level         
+        balance                <-g|--gpid appid.pidx> <-p|--type move_pri|copy_pri|copy_sec>
+                               <-f|--from from_address> <-t|--to to_address>
+        propose                [-f|--force] <-g|--gpid appid.pidx>
+                               <-p|--type ASSIGN_PRIMARY|ADD_SECONDARY|DOWNGRADE_TO_INACTIVE...>
+                               <-t|--target node_to_exec_command> <-n|--node node_to_be_affected>
+        use                    [app_name]
+        escape_all             [true|false]
+        timeout                [time_in_ms]
+        hash                   <hash_key> <sort_key>
+        set                    <hash_key> <sort_key> <value> [ttl_in_seconds]
+        multi_set              <hash_key> <sort_key> <value> [sort_key value...]
+        get                    <hash_key> <sort_key>
+        multi_get              <hash_key> [sort_key...]
+        multi_get_range        <hash_key> <start_sort_key> <stop_sort_key>
+                               [-a|--start_inclusive true|false] [-b|--stop_inclusive true|false]
+                               [-s|--sort_key_filter_type anywhere|prefix|postfix]
+                               [-y|--sort_key_filter_pattern str] [-n|--max_count num]
+                               [-i|--no_value] [-r|--reverse]
+        multi_get_sortkeys     <hash_key>
+        del                    <hash_key> <sort_key>
+        multi_del              <hash_key> <sort_key> [sort_key...]
+        multi_del_range        <hash_key> <start_sort_key> <stop_sort_key>
+                               [-a|--start_inclusive true|false] [-b|--stop_inclusive true|false]
+                               [-s|--sort_key_filter_type anywhere|prefix|postfix]
+                               [-y|--sort_key_filter_pattern str] [-o|--output file_name]
+                               [-i|--silent]
+        exist                  <hash_key> <sort_key>
+        count                  <hash_key>
+        ttl                    <hash_key> <sort_key>
+        hash_scan              <hash_key> <start_sort_key> <stop_sort_key>
+                               [-a|--start_inclusive true|false] [-b|--stop_inclusive true|false]
+                               [-s|--sort_key_filter_type anywhere|prefix|postfix]
+                               [-y|--sort_key_filter_pattern str] [-o|--output file_name]
+                               [-n|--max_count num] [-t|--timeout_ms num] [-d|--detailed]
+                               [-i|--no_value]
+        full_scan              [-h|--hash_key_filter_type anywhere|prefix|postfix]
+                               [-x|--hash_key_filter_pattern str]
+                               [-s|--sort_key_filter_type anywhere|prefix|postfix]
+                               [-y|--sort_key_filter_pattern str] [-o|--output file_name]
+                               [-n|--max_count num] [-t|--timeout_ms num] [-d|--detailed]
+                               [-i|--no_value] [-p|--partition num]
+        copy_data              <-c|--target_cluster_name str> <-a|--target_app_name str>
+                               [-s|--max_split_count num] [-b|--max_batch_count num]
+                               [-t|--timeout_ms num]
+        clear_data             [-f|--force] [-s|--max_split_count num] [-b|--max_batch_count num]
+                               [-t|--timeout_ms num]
+        count_data             [-s|--max_split_count num] [-b|--max_batch_count num]
+                               [-t|--timeout_ms num] [-z|--stat_size] [-c|--top_count num]
+                               [-r|--run_seconds num]
+        remote_command         [-t all|meta-server|replica-server] [-l ip:port,ip:port...] <command>
+                               [arguments...]
+        server_info            [-t all|meta-server|replica-server] [-l ip:port,ip:port...]
+        server_stat            [-t all|meta-server|replica-server] [-l ip:port,ip:port...]
+        app_stat               [-a|--app_name str] [-o|--output file_name]
+        flush_log              [-t all|meta-server|replica-server] [-l ip:port,ip:port...]
+        local_get              <db_path> <hash_key> <sort_key>
+        sst_dump               [--command=check|scan|none|raw] <--file=data_dir_OR_sst_file>
+                               [--from=user_key] [--to=user_key] [--read_num=num] [--show_properties]
+        mlog_dump              <-i|--input log_dir> [-o|--output file_name] [-d|--detailed]
+        recover                [-f|--node_list_file file_name] [-s|--node_list_str str]
+                               [-w|--wait_seconds num] [-b|--skip_bad_nodes]
+                               [-l|--skip_lost_partitions] [-o|--output file_name]
+        add_backup_policy      <-p|--policy_name str> <-b|--backup_provider_type str>
+                               <-a|--app_ids 1,2...> <-i|--backup_interval_seconds num>
+                               <-s|--start_time hour:minute> <-c|--backup_history_cnt num>
+        ls_backup_policy       
+        query_backup_policy    <-p|--policy_name p1,p2...> [-b|--backup_info_cnt num]
+        modify_backup_policy   <-p|--policy_name str> [-a|--add_app 1,2...] [-r|--remove_app 1,2...]
+                               [-i|--backup_interval_seconds num] [-c|--backup_history_count num]
+                               [-s|--start_time hour:minute]
+        disable_backup_policy  <-p|--policy_name str>
+        enable_backup_policy   <-p|--policy_name str>
+        restore_app            <-c|--old_cluster_name str> <-p|--old_policy_name str>
+                               <-a|--old_app_name str> <-i|--old_app_id id>
+                               <-t|--timestamp/backup_id timestamp> <-b|--backup_provider_type str>
+                               [-n|--new_app_name str] [-s|--skip_bad_partition]
+        query_restore_status   <restore_app_id> [-d|--detailed]
+        get_app_envs           
+        set_app_envs           <key> <value> [key value...]
+        del_app_envs           <key> [key...]
+        clear_app_envs         <-a|--all> <-p|--prefix str>
+        exit                   
 ```
 
-支持的命令列表：
+由于子命令很多，为了方便使用，我们根据功能不同进行分类。
 
-| 子命令 | 功能                          |  是否需要先调用 use table | 是否支持结果重定向
-| ----- | ----------------------------  | ---------------------- | --------------- | 
-| help  | 获取帮助信息                    | 否                      | 否
-| version | 获取Shell工具的版本信息 | 否 | 否
-| cluster_info | 获取集群信息，包括： 1，meta_servers地址； 2，zookeeper地址和路径； 3，meta的function level | 否 | 否
-|ls  | 获取app列表及健康状况，包括：1，获取所有app的基本信息；2，获取所有app的健康状况（需使用 -d 选项） | 否 | 是
-|app | 获取某个app的基本信息，包括：1，app_name、app_id、partition_count、max_replica_count；2，各partition的健康状况和备份分布（需使用 -d 选项） | 否 | 是
-|app_disk| 获取某个app的存储统计信息，包括：1,单备份的存储用量; 2,所有备份的存储用量; 3,各partition的存储用量（需使用 -d 选项）| 否 | 是
-|app_stat |获取所有表或者单个表的读写统计信息，包括：1，各操作的QPS：GET、MULTI_GET、PUT、MULTI_PUT、REMOVE、MULTI_REMOVE、SCAN； 2，如果指定app，则获取各partition以上操作的QPS | 否 | 是
+## 基本命令
+| 子命令 | 功能 
+| ----- | ---- | 
+| help | 获取帮助信息
+| version | 获取版本信息
+| exit | 退出shell工具，等同于输入"Ctrl-D"
+
+## 全局属性
+| 子命令 | 功能 
+| ----- | ---- | 
+| use | 指定当前使用的表，有的子命令在使用前需要先指定表，譬如数据操作类命令
+| escape_all | 输出字节类数据时，选择是对"所有字符"还是"仅不可见字符"转换为十六进制编码的形式
+| timeout | 操作的默认超时时间
+
+## 节点管理
+| 子命令 | 功能 
+| ----- | ---- | 
+| cluster_info | 获取集群基本信息
+| nodes | 获取节点列表，可加```-d```选项获取各节点负载情况
+| server_info | 各节点的基本信息，主要是server版本、节点启动时间
+| server_stat | 各节点的统计信息，包含一些关键的统计数据
+| remote_command | 向节点发送远程命令，以执行某些特殊操作
+| flush_log | 向节点发送远程命令，以将最近缓冲区中的日志数据刷出到日志文件中
+
+## 表管理
+| 子命令 | 功能 
+| ----- | ---- | 
+| ls | 获取所有表的列表，可加```-d```选项获取各表的健康状况，可加```-a```选项包含已删除表的信息
+| app | 获取某个表的信息，可加```-d```选项获取各partition的详细信息
+| app_disk | 获取某个表的存储信息，可加```-d```选项获取各partition的存储信息
+| app_stat | 获取所有表的统计信息，包括读写统计、存储统计
+| create | 创建表，需指定partition_count和replica_count，要求partition_count是2的指数倍，推荐replica_count为3
+| drop | 删除表，不会立即执行物理删除，可在一定时间内找回，通过```-r```指定保留时间，默认7天
+| recall | 恢复已删除的表，前提是还没有被物理删除
+| get_app_envs | 获取表的环境变量
+| set_app_envs | 设置表的环境变量
+| del_app_envs | 删除表的环境变量
+| clear_app_envs | 清理表的环境变量，可通过前缀匹配删除
 
 ## 集群信息
 ```
