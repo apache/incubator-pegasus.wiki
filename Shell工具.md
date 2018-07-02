@@ -144,33 +144,77 @@ Usage:
 | 子命令 | 功能 
 | ----- | ---- | 
 | use | 指定当前使用的表，有的子命令在使用前需要先指定表，譬如数据操作类命令
-| escape_all | 输出字节类数据时，选择是对"所有字符"还是"仅不可见字符"转换为十六进制编码的形式
-| timeout | 操作的默认超时时间
+| escape_all | 输出字节类数据时，选择将"所有字符"转换为十六进制编码还是仅将"不可见字符"转换为十六进制编码，默认为后者
+| timeout | 数据操作的默认超时时间
 
 ## 节点管理
 | 子命令 | 功能 
 | ----- | ---- | 
 | cluster_info | 获取集群基本信息
-| nodes | 获取节点列表，可加```-d```选项获取各节点负载情况
+| nodes | 获取节点列表，可加```-d```选项获取各节点的负载情况
 | server_info | 各节点的基本信息，主要是server版本、节点启动时间
-| server_stat | 各节点的统计信息，包含一些关键的统计数据
-| remote_command | 向节点发送远程命令，以执行某些特殊操作
-| flush_log | 向节点发送远程命令，以将最近缓冲区中的日志数据刷出到日志文件中
+| server_stat | 各节点的统计信息，包含一些关键的统计数据，譬如get和put操作的QPS和延迟、内存和存储使用情况
+| remote_command | 向节点发送**远程命令**，以执行某些特殊操作
+| flush_log | 向节点发送**远程命令**，将最近缓冲区中的日志数据刷出到日志文件中
 
 ## 表管理
 | 子命令 | 功能 
 | ----- | ---- | 
 | ls | 获取所有表的列表，可加```-d```选项获取各表的健康状况，可加```-a```选项包含已删除表的信息
-| app | 获取某个表的信息，可加```-d```选项获取各partition的详细信息
-| app_disk | 获取某个表的存储信息，可加```-d```选项获取各partition的存储信息
-| app_stat | 获取所有表的统计信息，包括读写统计、存储统计
-| create | 创建表，需指定partition_count和replica_count，要求partition_count是2的指数倍，推荐replica_count为3
-| drop | 删除表，不会立即执行物理删除，可在一定时间内找回，通过```-r```指定保留时间，默认7天
-| recall | 恢复已删除的表，前提是还没有被物理删除
-| get_app_envs | 获取表的环境变量
+| app | 获取某个表的信息，可加```-d```选项获取详细信息，包括各partition的分布情况、健康状况
+| app_disk | 获取某个表的存储信息，可加```-d```选项获取各partition的详细存储信息
+| app_stat | 获取表的读写和存储统计信息，可加```-a```选项指定单个表，以获取该表各个partition的详细统计信息
+| create | 创建表，可加```-p```和```-r```选项指定分片数和副本数，要求分片数是2的指数倍，推荐副本数为3
+| drop | 删除表，但不会立即执行物理删除，可在一定时间内通过recall找回，可加```-r```选项指定数据保留时间，默认7天
+| recall | 恢复已删除的表，前提是表的数据还没有被物理删除
+| get_app_envs | 获取表的环境变量，以控制表的某些行为，譬如```rocksdb.usage_scenario```环境变量指定表的应用场景
 | set_app_envs | 设置表的环境变量
 | del_app_envs | 删除表的环境变量
-| clear_app_envs | 清理表的环境变量，可通过前缀匹配删除
+| clear_app_envs | 清理表的环境变量，可通过```-p```选项指定通过前缀匹配进行删除
+
+## 数据操作
+| 子命令 | 功能 
+| ----- | ---- | 
+| set | 设置单条数据
+| multi_set | 设置同一HashKey下的多条数据
+| get | 获取单条数据
+| multi_get | 通过指定多个SortKey，获取同一HashKey下的多条数据
+| multi_get_range | 通过指定SortKey的查询范围和过滤条件，获取同一HashKey下的多条数据
+| multi_get_sortkeys | 获取同一HashKey下的所有SortKey
+| del | 删除单条数据
+| multi_del | 通过指定多个SortKey，删除同一HashKey下的多条数据
+| multi_del_range | 通过指定SortKey的查询范围和过滤条件，删除同一HashKey下的多条数据
+| exist | 查询某条数据是否存在
+| count | 获取同一HashKey下的SortKey的个数
+| ttl | 查询某条数据的TTL（Time To Live）时间，返回剩余的live时间，单位为秒；返回Infinite表示没有TTL限制
+| hash_scan | 逐条扫描同一HashKey下的数据，可指定SortKey的查询范围和过滤条件，结果按照SortKey排序
+| full_scan | 对表进行全扫描，可指定HashKey和SortKey的查询范围和过滤条件，同一HashKey的结果按照SortKey排序，HashKey之间无顺序保证
+| copy_data | 将一个表的数据逐条插入到另外一个表，源表通过```use```命令指定，目标表通过```-c```和```-a```命令执行，目标表可以在另外一个集群
+| clear_data | 将一个表的数据逐条删除，实际上就是先扫描数据，然后对每一条数据执行删除操作
+| count_data | 统计一个表的数据条数，可加```-z```选项统计数据大小
+
+## 元数据恢复
+| 子命令 | 功能 
+| ----- | ---- | 
+| recover | 启动元数据恢复流程，通过向ReplicaServer收集和学习，重新构建Zookeeper上的元数据信息
+
+## 冷备份管理
+| 子命令 | 功能 
+| ----- | ---- | 
+| add_backup_policy | 增加冷备份策略
+| ls_backup_policy | 查询冷备份策略
+| modify_backup_policy | 修改冷备份策略
+| disable_backup_policy | 禁用冷备份策略
+| enable_backup_policy | 启用冷备份策略
+| restore_app | 从冷备份中恢复表
+| query_restore_status | 查询冷备份恢复进度
+
+## 调试工具
+| 子命令 | 功能 
+| ----- | ---- | 
+| sst_dump | 使用RocksDB的```sst_dump```工具，将rocksdb的原始sstable数据转换为可读的文本数据
+| mlog_dump | 将Pegasus的二进制commit log数据转换为可读的文本数据
+
 
 ## 集群信息
 ```
