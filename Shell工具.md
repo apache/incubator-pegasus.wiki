@@ -3,15 +3,15 @@ Pegasus提供了Shell工具，用于查看集群相关信息，创建/删除表�
 目录：
 * [工具获取](#%E5%B7%A5%E5%85%B7%E8%8E%B7%E5%8F%96)
 * [工具使用](#%E5%B7%A5%E5%85%B7%E4%BD%BF%E7%94%A8)
-  * [集群信息](#%E9%9B%86%E7%BE%A4%E4%BF%A1%E6%81%AF)
-  * [节点信息](#%E8%8A%82%E7%82%B9%E4%BF%A1%E6%81%AF)
-  * [列举表](#%E5%88%97%E4%B8%BE%E8%A1%A8)
-  * [创建表](#%E5%88%9B%E5%BB%BA%E8%A1%A8)
-  * [删除表](#%E5%88%A0%E9%99%A4%E8%A1%A8)
-  * [查询表](#%E6%9F%A5%E8%AF%A2%E8%A1%A8)
-  * [操作数据](#%E6%93%8D%E4%BD%9C%E6%95%B0%E6%8D%AE)
-  * [Replica迁移](#replica%E8%BF%81%E7%A7%BB)
-  * [表统计](#%E8%A1%A8%E7%BB%9F%E8%AE%A1)
+  * [基本命令](#%E5%9F%BA%E6%9C%AC%E5%91%BD%E4%BB%A4)
+  * [全局属性](#%E5%85%A8%E5%B1%80%E5%B1%9E%E6%80%A7)
+  * [节点管理](#%E8%8A%82%E7%82%B9%E7%AE%A1%E7%90%86)
+  * [表管理](#%E8%A1%A8%E7%AE%A1%E7%90%86)
+  * [数据操作](#%E6%95%B0%E6%8D%AE%E6%93%8D%E4%BD%9C)
+  * [负载均衡](#%E8%B4%9F%E8%BD%BD%E5%9D%87%E8%A1%A1)
+  * [元数据恢复](#%E5%85%83%E6%95%B0%E6%8D%AE%E6%81%A2%E5%A4%8D)
+  * [冷备份管理](#%E5%86%B7%E5%A4%87%E4%BB%BD%E7%AE%A1%E7%90%86)
+  * [调试工具](#%E8%B0%83%E8%AF%95%E5%B7%A5%E5%85%B7)
 ***
 
 # 工具获取
@@ -193,10 +193,22 @@ Usage:
 | clear_data | 将一个表的数据逐条删除，实际上就是先扫描数据，然后对每一条数据执行删除操作
 | count_data | 统计一个表的数据条数，可加```-z```选项统计数据大小
 
+## 负载均衡
+| 子命令 | 功能 
+| ----- | ---- | 
+| set_meta_level | 设置集群的负载均衡级别，包括stopped、blind、freezed、steady、lively。集群默认为steady，表示不进行自动负载均衡；设置为lively可以开启自动负载均衡。
+| get_meta_level | 获取集群的负载均衡级别
+| propose | 发送partition操作，包括ASSIGN_PRIMARY、ADD_SECONDARY、DOWNGRADE_TO_INACTIVE等
+| balance | 发送balance操作，包括move_pri、copy_pri、copy_sec等
+
+关于负载均衡的详细文档，请参考[负载均衡](#)。
+
 ## 元数据恢复
 | 子命令 | 功能 
 | ----- | ---- | 
 | recover | 启动元数据恢复流程，通过向ReplicaServer收集和学习，重新构建Zookeeper上的元数据信息
+
+关于元数据恢复的详细文档，请参考[元数据恢复](#)。
 
 ## 冷备份管理
 | 子命令 | 功能 
@@ -209,186 +221,10 @@ Usage:
 | restore_app | 从冷备份中恢复表
 | query_restore_status | 查询冷备份恢复进度
 
+关于冷备份的详细文档，请参考[冷备份](#)。
+
 ## 调试工具
 | 子命令 | 功能 
 | ----- | ---- | 
-| sst_dump | 使用RocksDB的```sst_dump```工具，将rocksdb的原始sstable数据转换为可读的文本数据
+| sst_dump | 使用RocksDB的```sst_dump```工具，将rocksdb的二进制sstable数据转换为可读的文本数据
 | mlog_dump | 将Pegasus的二进制commit log数据转换为可读的文本数据
-
-
-## 集群信息
-```
->>>cluster_info
-meta_servers                : 10.235.114.26:34601, 10.235.114.26:34602, 10.235.114.26:34603
-primary_meta_server         : 10.235.114.26:34601
-remote_storage_cluster_root : /pegasus/onebox/10.235.114.26
-get cluster info succeed
-```
-查询结果包括：
- * meta_servers列表，可用于client端定位cluster
- * 当前primary meta server
- * zookeeper根目录
-## 节点信息
-```
->>>nodes
-address                  status             
-10.235.114.26:34801      ALIVE              
-10.235.114.26:34802      ALIVE              
-10.235.114.26:34803      ALIVE
-```
-
-## 列举表
-ls命令可以列举所有表：
-```
->>>ls
-app_id    status              app_name            app_type            partition_count     is_stateful        
-1         AVAILABLE           temp                pegasus             8                   true               
-2         DROPPED             test_table          pegasus             8                   true               
-list apps succeed
-```
-
-## 创建表
-```
->>>create
-USAGE: 	create:             create app_name [--partition_count|-p NUMBER] [--replica_count|-r NUMBER]
->>>create test_table pegasus -p 8 -r 3
-[Parameters]
-app_name: test_table
-app_type: pegasus
-partition_count: 8
-replica_count: 3
-[Result]
-create app test_table succeed, waiting for app ready
-test_table not ready yet, still waiting... (0/8)
-test_table not ready yet, still waiting... (8/8)
-test_table is ready now!
-create app test_table succeed
-```
-参数意义：
- * app_name指表名
- * app_type指表类型，总是pegasus
- * partition_count指partition个数，需要为2的指数倍
- * replication_count指每个partition的副本数，一般指定为3即可
-
-## 删除表
-```
->>>drop
-USAGE: 	drop:               drop app_name [--reserve_seconds|-r NUMBER]
-
->>>drop test_table -r time_to_keep_before_truely_delete_table
-drop app test_table succeed
-```
-参数的意义：
- * app_name待删除的表名
- * reserve_seconds，删除表都是默认软删除，该参数是软删除表之后，保留多久进行物理删除；若不指定，系统默认保留七天
-
-## 查询表
-```
->>>app
-USAGE: 	app:                app <app_name> [-d|--detailed] [-o|--output <out_file>]
- 
->>>app test_table -d
-[Parameters]
-app_name: test_table
-detailed: true
-
-[Result]
-app_name        : test_table
-app_id          : 2
-partition_count : 8
-details         :
-pidx      ballot    replica_count       primary                  secondaries                            
-0         3         3/3                 10.235.114.26:34802      2:[10.235.114.26:34801,10.235.114.26:34803]
-1         3         3/3                 10.235.114.26:34801      2:[10.235.114.26:34803,10.235.114.26:34802]
-2         3         3/3                 10.235.114.26:34801      2:[10.235.114.26:34802,10.235.114.26:34803]
-3         3         3/3                 10.235.114.26:34803      2:[10.235.114.26:34801,10.235.114.26:34802]
-4         3         3/3                 10.235.114.26:34802      2:[10.235.114.26:34803,10.235.114.26:34801]
-5         3         3/3                 10.235.114.26:34801      2:[10.235.114.26:34802,10.235.114.26:34803]
-6         3         3/3                 10.235.114.26:34801      2:[10.235.114.26:34803,10.235.114.26:34802]
-7         3         3/3                 10.235.114.26:34803      2:[10.235.114.26:34801,10.235.114.26:34802]
-
-node                     primary   secondary total    
-10.235.114.26:34801      4         4         8        
-10.235.114.26:34802      2         6         8        
-10.235.114.26:34803      2         6         8
-                         8         16        24        
-
-fully_healthy_partition_count  : 8
-partly_healthy_partition_count : 0
-unhealthy_partition_count      : 0
-
-list app test_table succeed
-```
-查询结果包括：
- * 表的基本信息，包括app_name, app_id, partition_count
- * 表的详细信息，包括每个partition的configuration
- * 表的replication在各节点的分布情况
-## 操作数据
-用于Get/Set/Del单条数据。在操作数据之前，需要使用use命令指定表名。
-```
->>>use test_table
-OK
- 
->>>set
-USAGE: set <hash_key> <sort_key> <value> [ttl_in_seconds]
- 
->>>set a b c
-OK
-app_id          : 2
-partition_index : 4
-decree          : 5
-server          : 10.235.114.26:34802
-  
->>>get
-USAGE: get <hash_key> <sort_key>
- 
->>>get a b
-"c"
-app_id          : 2
-partition_index : 4
-server          : 10.235.114.26:34802
-  
->>>del
-USAGE: del <hash_key> <sort_key>
- 
->>>del a b
-OK
-app_id          : 2
-partition_index : 4
-decree          : 6
-server          : 10.235.114.26:34802
- 
->>>get a b
-Not found
-app_id          : 2
-partition_index : 4
-server          : 10.235.114.26:34802
-```
-返回结果包括：
- * 如果成功，返回OK。同时会返回数据对应的app_id/partition_id和操作发生的server。对于set操作，还可以返回decree，可用于trace。
-
-## Replica迁移
-用于手动对replica进行迁移，包括将primary或者secondary从一个节点移动到另一个节点。
-```
->>>balance --gpid 1.0 --type move_pri --from 10.235.114.26:34802 --to 10.235.114.26:34801
-send balancer proposal result: ERR_OK
-```
-## 表统计
-获取所有表的实时QPS和存储使用信息：
-```
->>>app_stat
-```
-获取某个表更详细的存储使用情况：
-```
->>>app_disk temp -d
-```
-获取某个表的数据总条数：
-```
->>>use temp
->>>count_data
-```
-获取某个表的所有数据，并将结果输出到result.txt文件：
-```
->>>use temp
->>>scan_all -o result.txt
-```
