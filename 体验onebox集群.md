@@ -24,7 +24,7 @@ onebox集群在启动时实际上做了这些事情：
 ```bash
 ./run.sh list_onebox
 ```
-如果你能看到3个MetaServer和3个ReplicaServer进程，那么恭喜你，启动成功了。否则就到onebox/文件夹下的查看对应的日志和core文件，然后给我们发pull request报告错误吧。譬如replica1进程不在了，那么就到onebox/replica1下面找core文件（前提是ulimit配置为允许产生core文件），到onebox/replica1/data/log/下面找日志文件。
+如果你能看到3个MetaServer和3个ReplicaServer进程，那么恭喜你，启动成功了。否则就到```./onebox```文件夹下查看日志和core文件，然后给我们发pull request报告错误吧。譬如replica1进程不在了，那么就到```onebox/replica1```下面找core文件（前提是ulimit配置为允许产生core文件），到```onebox/replica1/data/log```下面找日志文件。
 
 停止onebox集群：
 ```bash
