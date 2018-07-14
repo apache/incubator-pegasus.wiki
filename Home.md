@@ -1,4 +1,8 @@
-欢迎来到Pegasus中文维基。该文档还在不断完善中。
+欢迎来到Pegasus中文维基。
+
+相关链接：
+* 在[ArchSummit北京2016全球架构师峰会](http://bj2016.archsummit.com/presentation/3023)上的演讲：[《从Pegasus看分布式系统的设计》](http://www.sohu.com/a/133403216_683783) [【演讲视频】](https://v.qq.com/x/page/s03886w5d16.html) [【PPT下载】](#)
+* 在[ArchSummit深圳2017全球架构师峰会](https://sz2017.archsummit.com/presentation/969)上的演讲：[《分布式实现那些事儿——Pegasus背后的故事》](http://www.sohu.com/a/198828662_355140) [【演讲视频】](http://p.bokecc.com/playvideo.bo?vid=2BBEA348D0B369459C33DC5901307461&uid=0575C033D2012A28&playerid=&playertype=&mediatype=) [【PPT下载】](#)
 
 # 介绍
 * [系统介绍](%E7%B3%BB%E7%BB%9F%E4%BB%8B%E7%BB%8D)
