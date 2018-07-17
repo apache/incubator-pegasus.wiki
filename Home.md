@@ -5,7 +5,7 @@
   * [【PPT下载】](https://github.com/XiaoMi/pegasus-common/blob/master/docs/Pegasus-ArchSummit-2016-Beijing.pptx)  [【文字记录】](http://www.sohu.com/a/133403216_683783)  [【视频播放】](https://v.qq.com/x/page/s03886w5d16.html)
 * [ArchSummit深圳2017全球架构师峰会](https://sz2017.archsummit.com/presentation/969)：《分布式实现那些事儿——Pegasus背后的故事》
   * [【PPT下载】](https://github.com/XiaoMi/pegasus-common/raw/master/docs/Pegasus-ArchSummit-2017-Shenzhen.pptx)  [【文字记录】](http://www.sohu.com/a/198828662_355140)  [【视频播放】](http://p.bokecc.com/playvideo.bo?vid=2BBEA348D0B369459C33DC5901307461&uid=0575C033D2012A28&playerid=&playertype=&mediatype=)
-* 2018年3月小米公司内部技术分享：《Pegasus分布式KV系统——让用户专注于业务逻辑》
+* 2018年3月小米公司内部分享：《Pegasus分布式KV系统——让用户专注于业务逻辑》
   * [【PPT下载】](https://github.com/XiaoMi/pegasus-common/raw/master/docs/Pegasus-Intro-2018-03.pptx)
 
 # 介绍
