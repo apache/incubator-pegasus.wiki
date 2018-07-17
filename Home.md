@@ -1,10 +1,12 @@
 欢迎来到Pegasus中文维基。
 
 技术分享：
-* [ArchSummit北京2016全球架构师峰会](http://bj2016.archsummit.com/presentation/3023)上的技术分享：《从Pegasus看分布式系统的设计》 
- [【文字记录】](http://www.sohu.com/a/133403216_683783)  [【视频播放】](https://v.qq.com/x/page/s03886w5d16.html)  [【PPT下载】](https://github.com/XiaoMi/pegasus-common/blob/master/docs/Pegasus-ArchSummit-2016-Beijing.pptx)
-* [ArchSummit深圳2017全球架构师峰会](https://sz2017.archsummit.com/presentation/969)上的技术分享：《分布式实现那些事儿——Pegasus背后的故事》  [【文字记录】](http://www.sohu.com/a/198828662_355140)  [【视频播放】](http://p.bokecc.com/playvideo.bo?vid=2BBEA348D0B369459C33DC5901307461&uid=0575C033D2012A28&playerid=&playertype=&mediatype=)  [【PPT下载】](https://github.com/XiaoMi/pegasus-common/raw/master/docs/Pegasus-ArchSummit-2017-Shenzhen.pptx)
-* 2018年3月在小米公司内部的技术分享：《Pegasus分布式KV系统——让用户专注于业务逻辑》  [【PPT下载】](https://github.com/XiaoMi/pegasus-common/raw/master/docs/Pegasus-Intro-2018-03.pptx)
+* [ArchSummit北京2016全球架构师峰会](http://bj2016.archsummit.com/presentation/3023) 上的技术分享：《从Pegasus看分布式系统的设计》
+  * [【PPT下载】](https://github.com/XiaoMi/pegasus-common/blob/master/docs/Pegasus-ArchSummit-2016-Beijing.pptx)  [【文字记录】](http://www.sohu.com/a/133403216_683783)  [【视频播放】](https://v.qq.com/x/page/s03886w5d16.html)
+* [ArchSummit深圳2017全球架构师峰会](https://sz2017.archsummit.com/presentation/969) 上的技术分享：《分布式实现那些事儿——Pegasus背后的故事》
+  * [【PPT下载】](https://github.com/XiaoMi/pegasus-common/raw/master/docs/Pegasus-ArchSummit-2017-Shenzhen.pptx)  [【文字记录】](http://www.sohu.com/a/198828662_355140)  [【视频播放】](http://p.bokecc.com/playvideo.bo?vid=2BBEA348D0B369459C33DC5901307461&uid=0575C033D2012A28&playerid=&playertype=&mediatype=)
+* 2018年3月在小米公司内部的技术分享：《Pegasus分布式KV系统——让用户专注于业务逻辑》
+  * [【PPT下载】](https://github.com/XiaoMi/pegasus-common/raw/master/docs/Pegasus-Intro-2018-03.pptx)
 
 # 介绍
 * [系统介绍](%E7%B3%BB%E7%BB%9F%E4%BB%8B%E7%BB%8D)
