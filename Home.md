@@ -29,7 +29,7 @@
 # 高级使用
 * [单行原子操作](#)
 * [Redis适配](https://github.com/XiaoMi/pegasus/wiki/redis%E9%80%82%E9%85%8D)
-* [Geo支持](#)
+* [Geo支持](https://github.com/XiaoMi/pegasus/wiki/redis%E9%80%82%E9%85%8D#geo%E6%8E%A5%E5%8F%A3%E6%94%AF%E6%8C%81)
 
 # 高效运维
 * [集群部署](%E9%9B%86%E7%BE%A4%E9%83%A8%E7%BD%B2)
