@@ -1,0 +1,1 @@
+请参考[DataX Writer 插件文档](https://github.com/XiaoMi/pegasus-datax/blob/master/pegasuswriter/doc/pegasuswriter.md)。
