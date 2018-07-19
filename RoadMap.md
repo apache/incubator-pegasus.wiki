@@ -17,12 +17,13 @@
       * Server端流控
       * Quota限制 
   * 重构化简
-    * 重构[计划表](https://github.com/XiaoMi/rdsn/issues/141)
+    * 重构规划：[计划表](https://github.com/XiaoMi/rdsn/issues/141)
   * 文档建设
-    * Wiki建设
+    * Wiki建设：进行中
     * 技术文章
+    * 技术分享
   * 分布式部署与运维
-    * docker image
+    * docker support：[进行中](https://github.com/XiaoMi/pegasus/issues/140)
     * cloud deploy
   * 可视化监控
     * Web Monitor：[进行中](https://github.com/XiaoMi/rdsn/issues/130)
