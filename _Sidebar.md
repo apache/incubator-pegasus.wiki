@@ -36,7 +36,7 @@
 
 # ETL支持
 * [Table迁移](Table%E8%BF%81%E7%A7%BB)
-* [使用DataX导数据](#)
+* [使用DataX导数据]((%E4%BD%BF%E7%94%A8DataX%E5%AF%BC%E6%95%B0%E6%8D%AE))
 
 # 集群调优
 * [Manual-Compact功能](#)
