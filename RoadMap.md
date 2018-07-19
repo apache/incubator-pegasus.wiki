@@ -28,7 +28,7 @@
     * Web Monitor：[进行中](https://github.com/XiaoMi/rdsn/issues/130)
     * Falcon监控
   * ETL工具
-    * 数据批量快速导入
+    * 数据批量快速导入：[考虑中](https://github.com/XiaoMi/pegasus/issues/139)
   * 融合云
     * 去除HBase依赖
     * Staging集群接入融合云
