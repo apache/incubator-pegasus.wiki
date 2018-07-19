@@ -14,7 +14,7 @@
       * DDD（三备份Dead状态）诊断功能
       * 负载均衡改进
     * 多租户
-      * Server端流量控制
+      * Server端流控
       * Quota限制 
   * 重构化简
     * 重构[计划表](https://github.com/XiaoMi/rdsn/issues/141)
@@ -28,11 +28,11 @@
     * Web Monitor：[进行中](https://github.com/XiaoMi/rdsn/issues/130)
     * Falcon监控
   * ETL工具
-    * 数据批量快速导入：[考虑中](https://github.com/XiaoMi/pegasus/issues/139)
+    * 数据快速批量导入：[考虑中](https://github.com/XiaoMi/pegasus/issues/139)
   * 融合云
     * 去除HBase依赖
     * Staging集群接入融合云
-  * 申请Apache
+  * 申请Apache项目
   * 业务申请与运维的自动化
   * 参加会议与发表论文
   * 新硬件探索
