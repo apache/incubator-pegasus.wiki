@@ -5,7 +5,7 @@
       * incr：[已完成](https://github.com/XiaoMi/pegasus/pull/112)
       * check_and_set：[已完成](https://github.com/XiaoMi/pegasus/pull/122)
     * Partition Split：[进行中](https://github.com/XiaoMi/rdsn/issues/69)
-    * 集群热备份：[进行中](https://github.com/XiaoMi/rdsn/pull/118)
+    * 跨机房热备：[进行中](https://github.com/XiaoMi/rdsn/pull/118)
     * 安全认证
       * 身份认证：进行中
       * 权限控制
