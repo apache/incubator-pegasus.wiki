@@ -10,11 +10,14 @@
       * 身份认证：进行中
       * 权限控制
       * 操作审计
+    * 稳定性改进
+      * DDD（三备份Dead状态）诊断功能
+      * 负载均衡改进
     * 多租户
-      * 流量控制
+      * Server端流量控制
       * Quota限制 
   * 重构化简
-    * [计划表](https://github.com/XiaoMi/rdsn/issues/141)
+    * 重构[计划表](https://github.com/XiaoMi/rdsn/issues/141)
   * 文档建设
     * Wiki建设
     * 技术文章
@@ -24,9 +27,11 @@
   * 可视化监控
     * Web Monitor：[进行中](https://github.com/XiaoMi/rdsn/issues/130)
     * Falcon监控
+  * ETL工具
+    * 数据批量快速导入
   * 融合云
     * 去除HBase依赖
-    * 管理Staging集群
+    * Staging集群接入融合云
   * 申请Apache
   * 业务申请与运维的自动化
   * 参加会议与发表论文
