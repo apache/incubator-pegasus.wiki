@@ -1,5 +1,6 @@
 * Pegasus KV
   * 特性开发
+    * Geo功能支持：[已完成](https://github.com/XiaoMi/pegasus/issues/59)
     * 单行事务
       * incr：[已完成](https://github.com/XiaoMi/pegasus/pull/112)
       * check_and_set：[已完成](https://github.com/XiaoMi/pegasus/pull/122)
