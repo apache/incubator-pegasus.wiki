@@ -1,6 +1,29 @@
+#### Table of contents
+- [pegasus python client](#pegasus-python-client)
+    - [项目地址](#项目地址)
+    - [版本要求](#版本要求)
+    - [安装](#安装)
+    - [使用](#使用)
+        - [示例](#示例)
+        - [log配置文件](#log配置文件)
+        - [API说明](#API说明)
+            - [初始化](#初始化)
+            - [ttl](#ttl)
+            - [exist](#exist)
+            - [set](#set)
+            - [multi_set](#multi_set)
+            - [get](#get)
+            - [multi_get](#multi_get)
+            - [multi_get_opt](#multi_get_opt)
+            - [remove](#remove)
+            - [multi_del](#multi_del)
+            - [sort_key_count](#sort_key_count)
+            - [get_sort_keys](#get_sort_keys)
+            - [get_scanner](#get_scanner)
+            - [get_unordered_scanners](#get_unordered_scanners)
+            - [scanner对象](#scanner对象)
+            - [get_next](#get_next)
 # pegasus python client
-
-[TOC]
 
 ## 项目地址
 
@@ -461,3 +484,4 @@ def get_next(self):
              all the sort_keys returned by this API are in ascend order.
     """
 ```
+
