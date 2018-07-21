@@ -173,8 +173,8 @@ Usage:
 | app_disk | 获取某个表的存储信息，可加```-d```选项获取各partition的详细存储信息
 | app_stat | 获取表的读写和存储统计信息，可加```-a```选项指定单个表，以获取该表各个partition的详细统计信息
 | create | 创建表，可加```-p```和```-r```选项指定分片数和副本数，要求分片数是2的指数倍，推荐副本数为3
-| drop | 删除表，但不会立即执行物理删除，可在一定时间内通过recall找回，可加```-r```选项指定数据保留时间，默认7天
-| recall | 恢复已删除的表，前提是表的数据还没有被物理删除
+| drop | 删除表，参见[使用drop命令删除表](Table软删除#使用drop命令删除表)
+| recall | 恢复已删除的表，参见[使用recall命令恢复表](Table软删除#使用recall命令恢复表)
 | get_app_envs | 获取表的环境变量，以控制表的某些行为，包括[Manual-Compact功能](Manual-Compact功能)和[Usage-Scenario功能](Usage-Scenario功能)
 | set_app_envs | 设置表的环境变量
 | del_app_envs | 删除表的环境变量
