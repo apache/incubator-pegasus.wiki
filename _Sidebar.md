@@ -57,7 +57,6 @@
 
 # 设计与实现
 * [设计与实现](设计与实现)
-* [last_flushed_decree](last_flushed_decree)
 
 # 参与贡献
 * [Licence](Licence)
