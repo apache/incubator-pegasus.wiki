@@ -192,8 +192,8 @@ Usage:
 | del | 删除单条数据
 | multi_del | 通过指定多个SortKey，删除同一HashKey下的多条数据
 | multi_del_range | 通过指定SortKey的查询范围和过滤条件，删除同一HashKey下的多条数据
-| incr | 原子增(减)操作，参见[单行原子操作#原子增减]
-| check_and_set | 原子CAS操作，参见[单行原子操作#CAS操作]
+| incr | [原子增减操作](单行原子操作#原子增减)
+| check_and_set | [原子CAS操作](单行原子操作#CAS操作)
 | exist | 查询某条数据是否存在
 | count | 获取同一HashKey下的SortKey的个数
 | ttl | 查询某条数据的TTL（Time To Live）时间，返回剩余的live时间，单位为秒；返回Infinite表示没有TTL限制
