@@ -175,7 +175,7 @@ Usage:
 | create | 创建表，可加```-p```和```-r```选项指定分片数和副本数，要求分片数是2的指数倍，推荐副本数为3
 | drop | 删除表，但不会立即执行物理删除，可在一定时间内通过recall找回，可加```-r```选项指定数据保留时间，默认7天
 | recall | 恢复已删除的表，前提是表的数据还没有被物理删除
-| get_app_envs | 获取表的环境变量，以控制表的某些行为，譬如```rocksdb.usage_scenario```环境变量指定表的应用场景
+| get_app_envs | 获取表的环境变量，以控制表的某些行为，包括[Manual-Compact功能](Manual-Compact功能)和[Usage-Scenario功能](Usage-Scenario功能)
 | set_app_envs | 设置表的环境变量
 | del_app_envs | 删除表的环境变量
 | clear_app_envs | 清理表的环境变量，可通过```-p```选项指定通过前缀匹配进行删除
@@ -192,8 +192,8 @@ Usage:
 | del | 删除单条数据
 | multi_del | 通过指定多个SortKey，删除同一HashKey下的多条数据
 | multi_del_range | 通过指定SortKey的查询范围和过滤条件，删除同一HashKey下的多条数据
-| incr | 原子增(减)操作
-| check_and_set | 原子CAS操作，当check_sort_key对应的value满足check条件时，就将set_sort_key对应的value设置为set_value
+| incr | 原子增(减)操作，参见[单行原子操作#原子增减]
+| check_and_set | 原子CAS操作，参见[单行原子操作#CAS操作]
 | exist | 查询某条数据是否存在
 | count | 获取同一HashKey下的SortKey的个数
 | ttl | 查询某条数据的TTL（Time To Live）时间，返回剩余的live时间，单位为秒；返回Infinite表示没有TTL限制
@@ -211,14 +211,14 @@ Usage:
 | propose | 发送partition操作，包括ASSIGN_PRIMARY、ADD_SECONDARY、DOWNGRADE_TO_INACTIVE等
 | balance | 发送balance操作，包括move_pri、copy_pri、copy_sec等
 
-关于负载均衡的详细文档，请参考[负载均衡](#)。
+关于负载均衡的详细文档，请参考[负载均衡](负载均衡)。
 
 ## 元数据恢复
 | 子命令 | 功能 
 | ----- | ---- | 
 | recover | 启动元数据恢复流程，通过向ReplicaServer收集和学习，重新构建Zookeeper上的元数据信息
 
-关于元数据恢复的详细文档，请参考[元数据恢复](#)。
+关于元数据恢复的详细文档，请参考[元数据恢复](元数据恢复)。
 
 ## 冷备份管理
 | 子命令 | 功能 
@@ -231,7 +231,7 @@ Usage:
 | restore_app | 从冷备份中恢复表
 | query_restore_status | 查询冷备份恢复进度
 
-关于冷备份的详细文档，请参考[冷备份](%E5%86%B7%E5%A4%87%E4%BB%BD)。
+关于冷备份的详细文档，请参考[冷备份](冷备份)。
 
 ## 调试工具
 | 子命令 | 功能 
