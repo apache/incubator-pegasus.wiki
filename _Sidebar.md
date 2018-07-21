@@ -1,4 +1,4 @@
-* [首页](https://github.com/XiaoMi/pegasus/wiki)
+* [主页](https://github.com/XiaoMi/pegasus/wiki)
 
 # 介绍
 * [系统介绍](系统介绍)
@@ -34,6 +34,9 @@
 * [元数据恢复](元数据恢复)
 * [Zookeeper迁移](Zookeeper迁移)
 * [Table软删除](Table软删除)
+* [远程命令](远程命令)
+* [Partition-Split](Partition-Split)
+* [跨机房热备](跨机房热备)
 * [运维经验](运维经验)
 
 # ETL支持
