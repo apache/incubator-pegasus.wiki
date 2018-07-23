@@ -78,7 +78,7 @@ Pegasus提供了[元数据恢复](元数据恢复)功能，这个功能也可用
 
 2. 修改主meta server状态为blind
 
-   将主meta server的level设置为blind，以禁止任何对Zookeeper数据的更新操作，防止在copy过程中出现不一致：
+   将主meta server的level设置为blind（关于meta server的level介绍请参见[负载均衡](负载均衡#控制集群的负载均衡)），以禁止任何对Zookeeper数据的更新操作，防止在copy过程中出现不一致：
    ```
    >>> set_meta_level blind
    ```
