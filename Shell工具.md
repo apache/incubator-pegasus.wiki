@@ -175,10 +175,10 @@ Usage:
 | create | 创建表，可加```-p```和```-r```选项指定分片数和副本数，要求分片数是2的指数倍，推荐副本数为3
 | drop | 删除表，参见[使用drop命令删除表](Table软删除#使用drop命令删除表)
 | recall | 恢复已删除的表，参见[使用recall命令恢复表](Table软删除#使用recall命令恢复表)
-| get_app_envs | 获取表的环境变量，以控制表的某些行为，包括[Manual-Compact功能](Manual-Compact功能)和[Usage-Scenario功能](Usage-Scenario功能)
-| set_app_envs | 设置表的环境变量
-| del_app_envs | 删除表的环境变量
-| clear_app_envs | 清理表的环境变量，可通过```-p```选项指定通过前缀匹配进行删除
+| get_app_envs | 获取表的环境变量，参见[Table环境变量#get_app_envs](Table环境变量#get_app_envs)
+| set_app_envs | 设置表的环境变量，参见[Table环境变量#set_app_envs](Table环境变量#set_app_envs)
+| del_app_envs | 删除表的环境变量，参见[Table环境变量#del_app_envs](Table环境变量#del_app_envs)
+| clear_app_envs | 清理表的环境变量，参见[Table环境变量#clear_app_envs](Table环境变量#clear_app_envs)
 
 ## 数据操作
 | 子命令 | 功能 
