@@ -26,7 +26,7 @@
 * 网卡：1Gb
 
 集群配置：
-* 节点数：5个replica server节点 (使用1.8.0版本)
+* 节点数：5个replica server节点 (使用[v1.8.0](https://github.com/XiaoMi/pegasus/releases/tag/v1.8.0)版本)
 * 测试表的Partition数：64个
 * Load的数据总条数：3亿条
 * 单条数据大小：320字节
