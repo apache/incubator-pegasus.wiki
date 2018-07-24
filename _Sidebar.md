@@ -12,7 +12,7 @@
 * [体验onebox集群](体验onebox集群)
 * [Shell工具](Shell工具)
 * [Java客户端文档](Java客户端文档)
-* [Cpp客户端文档](Cpp客户端文档])
+* [Cpp客户端文档](Cpp客户端文档)
 * [Go客户端文档](Go客户端文档)
 * [Python客户端文档](Python客户端文档)
 * [Node.js客户端文档](Node.js客户端文档)
