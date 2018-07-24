@@ -1,28 +1,65 @@
 目录
-* [测试环境](#%E6%B5%8B%E8%AF%95%E7%8E%AF%E5%A2%83)
-* [Benchmark with YCSB](#benchmark-with-ycsb)
-   * [测试配置](#%E6%B5%8B%E8%AF%95%E9%85%8D%E7%BD%AE)
-   * [Write](#write)
-   * [Read](#read)
-* [Benchmark with pegasus_bench](#benchmark-with-pegasus_bench)
-   * [测试配置](#%E6%B5%8B%E8%AF%95%E9%85%8D%E7%BD%AE-1)
-   * [Write](#write-1)
-   * [Read](#read-1)
-* [Benchmark with redis proxy](#benchmark-with-redis-proxy)
-   * [测试配置](#%E6%B5%8B%E8%AF%95%E9%85%8D%E7%BD%AE-2)
-   * [测试结果](#%E6%B5%8B%E8%AF%95%E7%BB%93%E6%9E%9C)
+* [Benchmark on v1.8.0]()
+* [Benchmark on v1.0.1]()
+  * [测试环境](#%E6%B5%8B%E8%AF%95%E7%8E%AF%E5%A2%83)
+  * [Benchmark with YCSB](#benchmark-with-ycsb)
+     * [测试配置](#%E6%B5%8B%E8%AF%95%E9%85%8D%E7%BD%AE)
+     * [Write](#write)
+     * [Read](#read)
+  * [Benchmark with pegasus_bench](#benchmark-with-pegasus_bench)
+     * [测试配置](#%E6%B5%8B%E8%AF%95%E9%85%8D%E7%BD%AE-1)
+     * [Write](#write-1)
+     * [Read](#read-1)
+  * [Benchmark with redis proxy](#benchmark-with-redis-proxy)
+     * [测试配置](#%E6%B5%8B%E8%AF%95%E9%85%8D%E7%BD%AE-2)
+     * [测试结果](#%E6%B5%8B%E8%AF%95%E7%BB%93%E6%9E%9C)
 ***
 
-# 测试环境
+# Benchmark on v1.8.0
+## 测试环境
+机器配置：
+* CPU：E5-2620v3 *2
+* 内存​：128GB
+* 存储：480G SSD *8
+* 网卡：1Gb
+
+集群配置：
+* 节点数：5个replica server节点 (使用1.8.0版本)
+* 测试表的Partition数：64个
+* Load的数据总条数：3亿条
+* 单条数据大小：320字节
+
+## 测试结果
+
+测试工具：YCSB (使用Pegasus Java Client)
+
+读写请求的数据分布特征：zipfian，可以理解为遵守80/20原则的数据分布，即80%的访问都集中在20%的内容上。
+
+测试结果：
+
+| 测试Case | 读写比 | 运行时长 | 读QPS | 读Avg延迟 | 读P99延迟 | 写QPS | 写Avg延迟 | 写P99延迟  
+| -------- | ---- | ------------- | ----- | -------- | --------- | ----- | -------- | -------- |  
+| (1)数据加载: 3客户端*10线程 | 0 : 1 | 1.97 | - | - | - | 42332 | 707 | 2099
+| (2)​读写同时: 3客户端*15线程 | ​1 : 3 | 1.35 | 15392 | 409 | 1836 | 46177 | 835 | 3409
+|​ (3)读写同时: 3客户端*30线程 | ​30 : 1 | 0.27 | 289598 | 283 | 535 | 9653 | 647 | 1360
+| (4)数据只读: 6客户端*100线程 | 1 : 0​ | ​0.18 | ​979715 | 600 | ​1635 | - | - | -
+
+注：
+* 运行时长单位：小时。
+* QPS单位：条/秒。
+* 延迟时间单位：毫秒。
+
+# Benchmark on v1.0.1
+## 测试环境
 机器配置：
 * CPU：Intel(R) Xeon(R) CPU E5-2630 v2 @ 2.60GHz * 24
 * SSD * 8 / SSD * 4
 * Network ping 0.08 ms
 
-# Benchmark with YCSB
+## Benchmark with YCSB
 使用YCSB进行测试，使用5个replica-server。
 
-## 测试配置
+### 测试配置
 Server端：
  * 部署5个replica-server
 
@@ -34,7 +71,7 @@ Client端：
  * 测试结果中延迟的时间单位都是微秒
  * 测试中使用的usertable的partition_count = 128，各partition的replica在所有节点上均衡分布
 
-## Write
+### Write
 workloadw配置：
 ```
 workload=com.yahoo.ycsb.workloads.CoreWorkload
@@ -78,7 +115,7 @@ done
 
 ![ycsb write](https://github.com/XiaoMi/pegasus/blob/master/docs/benchmark/ycsb_write.png)
 
-## Read
+### Read
 workloadw配置：
 ```
 workload=com.yahoo.ycsb.workloads.CoreWorkload
@@ -122,10 +159,10 @@ done
 
 ![ycsb read](https://github.com/XiaoMi/pegasus/blob/master/docs/benchmark/ycsb_read.png)
 
-# Benchmark with pegasus_bench
+## Benchmark with pegasus_bench
 使用pegasus自带的程序pegasus_bench进行测试，使用5个replica-server。
 
-## 测试配置
+### 测试配置
 Server端：
  * 部署5个replica-server
 
@@ -140,7 +177,7 @@ Client端：
  * Write目前测到的最大总QPS约为7.2w，单server约为1.4w；当单server QPS不超过1w时，P99延迟基本在20ms以内；当超过1w时，P99延迟明显增加
  * Read目前测到的最大总QPS约为60w，单server约为12w；当单server QPS不超过10w时，P99延迟基本在10ms以内；当超过10w时，P99延迟明显增加
 
-## Write
+### Write
 QPS：
 
 |    | T1 | T2 | T3 | T4 | T5 | T8 | T10 | T20 | T50 | T100
@@ -186,7 +223,7 @@ P99 Latency：
 
 ![w3](https://github.com/XiaoMi/pegasus/blob/master/docs/benchmark/w3.png)
 
-## Read
+### Read
 QPS:
 
 |    | T1 | T2 | T3 | T4 | T5 | T8 | T10 | T20 | T50 | T100
@@ -232,16 +269,16 @@ P99 Latency：
 
 ![r3](https://github.com/XiaoMi/pegasus/blob/master/docs/benchmark/r3.png)
 
-# Benchmark with redis proxy
+## Benchmark with redis proxy
 对pegasus redis proxy进行测试。
 
-## 测试配置
+### 测试配置
 
  * Server端：3 replica server + 3 proxy（共用机器）
  * Client端：与Server不同的3台机器
  * 测试表的partition_count = 16，所有replica在3个replica server上均匀分布
 
-## 测试结果
+### 测试结果
 单replica server平均QPS（总QPS / 3）： 
  * set QPS 13000
  * get QPS 43814
