@@ -2,6 +2,7 @@
 * [功能目标](#功能目标)
 * [操作命令](#操作命令)
   * [使用drop命令删除表](#使用drop命令删除表)
+  * [过期表数据的物理删除](#过期表数据的物理删除)
   * [使用recall命令恢复表](#使用recall命令恢复表)
   * [示例](#示例)
 * [设计与实现](#设计与实现)
@@ -33,6 +34,7 @@ drop命令用于删除一个表，通过`-r`选项指定数据的保留时间，
 * 被删除的表的ID不会被重用，以防止恢复时出现ID冲突。
 * 表删除后，可以新建同名表，当客户端访问这个表名时，访问的是新表。
 
+## 过期表数据的物理删除
 过期表的数据在各个replica server上也未必能立即被物理删除，因为：
 * 表的保留时间过期后，只有通过shell设置了`set_meta_level lively`，使meta server进入[负载均衡模式](负载均衡#控制集群的负载均衡)，meta server才会通过`config_sync`RPC通知replica server删除相关的replica。而replica server在收到meta server的通知后，就会将需删除的replica文件夹通过添加`.gar`后缀进行重命名，表示这是可以被删除的垃圾数据。但此时数据仍未被真正物理删除。
 * replica server会定期（配置文件`disk_stat_interval_seconds`）扫描各个数据文件夹（配置文件`data_dirs`），统计文件夹的使用情况。对于标记为`.gar`后缀的replica文件夹，获取其最后修改时间，并和当前时间进行比较，只有当两者时间差超过了阈值（配置文件`gc_disk_garbage_replica_interval_seconds`）后，在会将文件夹删除掉。此时数据才算被真正物理删除。
