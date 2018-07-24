@@ -33,7 +33,7 @@
 
 ## 测试结果
 
-测试工具：YCSB (使用Pegasus Java Client)
+测试工具：[YCSB](https://github.com/xiaomi/pegasus-ycsb) (使用Pegasus Java Client)
 
 读写请求的数据分布特征：zipfian，可以理解为遵守80/20原则的数据分布，即80%的访问都集中在20%的内容上。
 
