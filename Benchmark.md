@@ -1,18 +1,20 @@
 目录
-* [Benchmark on v1.8.0]()
-* [Benchmark on v1.0.1]()
-  * [测试环境](#%E6%B5%8B%E8%AF%95%E7%8E%AF%E5%A2%83)
+* [Benchmark on v1.8.0](#benchmark-on-v180)
+  * [测试环境](#测试环境)
+  * [测试结果](#测试结果)
+* [Benchmark on v1.0.1](#benchmark-on-v101)
+  * [测试环境](#测试环境-1)
   * [Benchmark with YCSB](#benchmark-with-ycsb)
-     * [测试配置](#%E6%B5%8B%E8%AF%95%E9%85%8D%E7%BD%AE)
+     * [测试配置](#测试配置)
      * [Write](#write)
      * [Read](#read)
   * [Benchmark with pegasus_bench](#benchmark-with-pegasus_bench)
-     * [测试配置](#%E6%B5%8B%E8%AF%95%E9%85%8D%E7%BD%AE-1)
+     * [测试配置](#测试配置-1)
      * [Write](#write-1)
      * [Read](#read-1)
   * [Benchmark with redis proxy](#benchmark-with-redis-proxy)
-     * [测试配置](#%E6%B5%8B%E8%AF%95%E9%85%8D%E7%BD%AE-2)
-     * [测试结果](#%E6%B5%8B%E8%AF%95%E7%BB%93%E6%9E%9C)
+     * [测试配置](#测试配置-2)
+     * [测试结果](#测试结果-1)
 ***
 
 # Benchmark on v1.8.0
