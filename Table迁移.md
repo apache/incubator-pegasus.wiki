@@ -9,7 +9,7 @@
 
 # copy_data迁移
 
-Shell工具的[copy_data命令](https://github.com/xiaomi/pegasus/wiki/Shell%E5%B7%A5%E5%85%B7#%E6%95%B0%E6%8D%AE%E6%93%8D%E4%BD%9C)的原理：通过scan接口从源集群的表中逐条读入数据，然后通过set接口将数据逐条写入到目标集群的表中。
+Shell工具的[copy_data命令](https://github.com/xiaomi/pegasus/wiki/Shell%E5%B7%A5%E5%85%B7#%E6%95%B0%E6%8D%AE%E6%93%8D%E4%BD%9C)的原理：通过scan接口从源集群的表中逐条读入数据，然后通过set接口将数据逐条写入到目标集群的表中。如果set的数据在目标集群的表中已经存在，会直接覆盖写。
 
 copy_data命令：
 ```
