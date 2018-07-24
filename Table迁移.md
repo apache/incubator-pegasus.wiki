@@ -9,7 +9,7 @@
 
 # copy_data迁移
 
-Shell工具的[copy_data命令](https://github.com/xiaomi/pegasus/wiki/Shell%E5%B7%A5%E5%85%B7#%E6%95%B0%E6%8D%AE%E6%93%8D%E4%BD%9C)的原理：通过scan接口从源集群的表中逐条读入数据，然后通过set接口将数据逐条写入到目标集群的表中。如果set的数据在目标集群的表中已经存在，会直接覆盖写。
+Shell工具的[copy_data命令](https://github.com/xiaomi/pegasus/wiki/Shell%E5%B7%A5%E5%85%B7#%E6%95%B0%E6%8D%AE%E6%93%8D%E4%BD%9C)的原理：通过scan接口从源集群的表中逐条读入数据，然后通过set接口将数据逐条写入到目标集群的表中。如果set的数据在目标集群的表中已经存在，会直接覆盖。
 
 copy_data命令：
 ```
@@ -23,8 +23,8 @@ copy_data命令：
 * 在Shell工具的配置文件中添加目标集群的配置。因为copy_data命令需要通过```-c```参数指定目标集群，所以需要配置目标集群的MetaServer地址列表。在执行Shell所在文件夹，修改配置文件[src/shell/config.ini](https://github.com/XiaoMi/pegasus/blob/master/src/shell/config.ini)，在文件最后添加如下几行（将ClusterB替换为你自己的集群名）：
 ```
 [uri-resolver.dsn://ClusterB]
-factory = partition_resolver_simple
-arguments = {ClusterB的MetaServer地址}
+    factory = partition_resolver_simple
+    arguments = {ClusterB的MetaServer地址}
 ```
 * 在Shell中执行命令：
 ```
