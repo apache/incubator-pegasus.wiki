@@ -1,8 +1,8 @@
 目录：
 * [原理](#原理)
-* [如何启动](#如何启动)
-  * [通过shell启动](#通过shell启动)
-  * [通过脚本启动](#通过脚本启动)
+* [如何设置](#如何设置)
+  * [通过shell设置](#通过shell设置)
+  * [通过脚本设置](#通过脚本设置)
 ***
 
 # 原理
@@ -70,4 +70,56 @@ virtual Status CompactRange(const CompactRangeOptions& options,
   * Manual Compact总开关：
     * `manual_compact.disabled`：如果为true，则关闭Manual Compact功能，并且取消正在执行中的Manual Compact动作。如果不设置，默认为false。
     
+# 如何设置
 
+## 通过shell设置
+
+既然Manual Compact功能是利用[Table环境变量](Table环境变量)触发的，那么可以直接通过shell功能的[set_app_envs命令](Table环境变量#set_app_envs)来设置。需要设置的环境变量参照上面的描述，环境变量设置后不会立即生效，大约需要等几十秒后才能在所有replica上生效。
+
+由于需要设置的环境变量比较多，且对数据格式有要求，所以强烈建议不要自己直接设置，而是通过我们提供的脚本工具来设置，如下所示。
+
+## 通过脚本设置
+我们提供了一个脚本工具[scripts/pegasus_manual_compact.sh](https://github.com/XiaoMi/pegasus/blob/master/scripts/pegasus_manual_compact.sh)来方便地设置，用法：
+```
+$ ./scripts/pegasus_manual_compact.sh 
+This tool is for manual compact specified table(app).
+USAGE: ./scripts/pegasus_manual_compact.sh -c cluster -a app-name [-t periodic|once] [-w] [-g trigger_time] [...]
+Options:
+  -h|--help                   print help message
+
+  -c|--cluster <str>          cluster meta server list, default is "127.0.0.1:34601,127.0.0.1:34602"
+
+  -a|--app_name <str>         target table(app) name
+
+  -t|--type <str>             manual compact type, should be periodic or once, default is once
+
+  -w|--wait_only              this option is only used when the type is once!
+                              not trigger but only wait the last once compact to finish
+
+  -g|--trigger_time <str>     this option is only used when the type is periodic!
+                              specify trigger time of periodic compact in 24-hour format,
+                              e.g. "3:00,21:00" means 3:00 and 21:00 everyday
+
+  --target_level <num>        number in range of [-1,num_levels], -1 means automatically, default is -1
+
+  --bottommost_level_compaction <skip|force>
+                              skip or force, default is skip
+                              more details: https://github.com/facebook/rocksdb/wiki/Manual-Compaction
+
+for example:
+
+  1) Start once type manual compact with default options:
+
+      ./scripts/pegasus_manual_compact.sh -c 127.0.0.1:34601,127.0.0.1:34602 -a temp
+
+  2) Only wait last once type manual compact to finish:
+
+      ./scripts/pegasus_manual_compact.sh -c 127.0.0.1:34601,127.0.0.1:34602 -a temp -w
+
+  3) Config periodic type manual compact with specified options:
+
+      ./scripts/pegasus_manual_compact.sh -c 127.0.0.1:34601,127.0.0.1:34602 -a temp -t periodic -g 3:00,21:00 \
+           --target_level 2 --bottommost_level_compaction force
+```
+
+该工具不仅会调用shell命令设置Table环境变量，对于once类型还会等待所有的replica上的操作都执行完成，使用起来十分方便。
