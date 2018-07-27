@@ -7,7 +7,7 @@ Usage Scenario功能，是指对于Pegasus的表，可以指定其使用场景�
 
 我们知道，RocksDB的LSM-Tree设计具有明显的写放大效应。数据先是写入到memtable中，当memtable满了，就会flush到sstable中，并放在level-0层。当level-0层的文件个数达到预设的限制时，就会触发compaction操作，将level-0层的所有文件merge到level-1层。同理，当level-1层的数据量达到预设的限制时，也会触发level-1层的compaction，将挑选一些文件merge到level-2层。这样，数据会从低层往高层逐层上移。
 
-RocksDB是一个可配置性很强的引擎，上面的各种行为都可以通过配置参数来调节。这里涉及到几个比较关键的配置：
+RocksDB是一个可配置性很强的引擎，上面的各种行为都可以通过配置参数来调节，并且有很多参数都是可以动态修改的。这里给出几个比较关键的配置参数：
 * write_buffer_size：memtable的大小限制，配置得越小，写入同样数据量产生的sstable文件数就越多。
 * level0_file_num_compaction_trigger：level-0层的文件个数限制，当达到这个限制时，就会触发compaction。
 * level0_slowdown_writes_trigger：当level-0层的文件个数超过这个值的时候，就会触发slowdown-writes行为，通过主动提升写操作延迟，来降低写入速度。
@@ -18,10 +18,11 @@ RocksDB是一个可配置性很强的引擎，上面的各种行为都可以通�
 Pegasus在提供读写服务的时候，需要考虑这些因素：
 * 当写数据的速度较大时，memtable很快就会写满，就会不断flush memtable产生新的sstable文件；
 * 新sstable文件的产生就会触发compaction，并从低层向高层逐层蔓延；
-* compaction需要耗费大量的CPU和IO，造成机器的CPU和IO负载居高不下，影响读写操作的性能；
-* 如果compaction速度赶不上数据写入的速度，level-0的文件数就会越堆越多，最终达到`level0_slowdown_writes_trigger`的限制，使写操作的延迟陡增；甚至进一步达到`level0_stop_writes_trigger`的限制，使写操作失败，影响系统的稳定性和服务的可用性。
+* compaction需要耗费大量的CPU和IO，造成**机器的CPU和IO负载居高不下**，影响读写操作的性能；
+* 如果compaction速度赶不上数据写入的速度，level-0的文件数就会越堆越多，最终达到`level0_slowdown_writes_trigger`的限制，**使写操作的延迟陡增**；甚至进一步达到`level0_stop_writes_trigger`的限制，**使写操作失败**，影响系统的稳定性和服务的可用性。
+* 读写需求很难同时得到满足，需要权衡。compaction进行得越快，level-0的文件数维持得越少，读的时候需要读取的文件个数就越少，读性能就越高；但是compaction越快，带来的写放大效应就越大，CPU和IO的负载就越重，也会影响读写性能。
 
-另一方面，RocksDB针对这个问题也给出了一些解决方案，譬如在[RocksDB-FAQ](https://github.com/facebook/rocksdb/wiki/RocksDB-FAQ)中给出了这个方案：
+所幸的是，RocksDB针对这个问题也给出了一些解决方案，譬如在[RocksDB-FAQ](https://github.com/facebook/rocksdb/wiki/RocksDB-FAQ)中给出的方案：
 ```
 Q: What's the fastest way to load data into RocksDB?
 
@@ -38,13 +39,13 @@ A: A fast way to direct insert data to the DB:
 ```
 
 而我们的思路正是：通过针对不同业务场景，设置不同的RocksDB参数，调节RocksDB的行为，以提供更好的读写性能。具体来说：
-* 在[Table环境变量](Table环境变量)设置`rocksdb.usage_scenario`
-* Replica在检测到该环境变量发生变化时，
+* 在[Table环境变量](Table环境变量)设置`rocksdb.usage_scenario`来指定当前的业务场景。
+* Replica在检测到该环境变量发生变化时，就会根据业务场景，动态修改RocksDB的配置参数。
 
 目前支持三种场景：
 * Normal：正常场景，读写兼顾。这也是表的默认场景，该场景不会对写进行特别的优化，适合大部分读多写少或者读写均衡的应用。
-* Prefer write：偏向写。
-* Bulk load： 
+* Prefer write：写较多的场景。主要是增大`write_buffer_size`以降低sstable的产生速度。
+* Bulk load：灌数据场景。会应用上面RocksDB-FAQ中提到的优化，尽量减少compaction。
 
 # 如何设置
 ## 直接通过shell设置
