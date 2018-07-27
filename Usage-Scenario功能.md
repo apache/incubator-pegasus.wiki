@@ -1,6 +1,8 @@
 目录：
 * [原理](#原理)
 * [如何设置](#如何设置)
+  * [通过shell设置](#通过shell设置)
+  * [通过脚本设置](#通过脚本设置)
 
 # 原理
 Usage Scenario功能，是指对于Pegasus的表，可以指定其使用场景。针对不同的场景，通过优化底层RocksDB的配置，以获得更好的读写性能。
@@ -48,7 +50,7 @@ A: A fast way to direct insert data to the DB:
 * Bulk load：灌数据场景。会应用上面RocksDB-FAQ中提到的优化，尽量减少compaction。
 
 # 如何设置
-## 直接通过shell设置
+## 通过shell设置
 通过shell的[set_app_envs命令](Table环境变量#set_app_envs)来设置，譬如设置temp表为bulk_load模式：
 ```
 >>> use temp
@@ -57,7 +59,7 @@ A: A fast way to direct insert data to the DB:
 
 Table环境变量不会立即生效，大约需要等几十秒后才能在所有replica上生效。
 
-## 使用脚本设置
+## 通过脚本设置
 我们提供了一个脚本工具[scripts/pegasus_set_usage_scenario.sh](https://github.com/XiaoMi/pegasus/blob/master/scripts/pegasus_set_usage_scenario.sh)来方便地设置，用法：
 ```bash
 $ ./scripts/pegasus_set_usage_scenario.sh   
@@ -65,4 +67,4 @@ This tool is for set usage scenario of specified table(app).
 USAGE: ./scripts/pegasus_set_usage_scenario.sh <cluster-meta-list> <app-name> <normal|prefer_write|bulk_load>
 ```
 
-该工具在设置完Table环境变量后，还会检测是否在所有replica上都已经生效，只有所有都生效了才算执行完成。
+该工具会调用shell命令设置Table环境变量，然后还会检测是否在所有replica上都已经生效，只有所有都生效了才算执行完成。
