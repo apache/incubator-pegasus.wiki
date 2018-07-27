@@ -157,7 +157,7 @@ Pegasus GEO特性的使用有两种方式，一是直接使用C++ geo client；�
 
 [C++ geo client代码](https://github.com/XiaoMi/pegasus/blob/master/src/geo/lib/geo_client.h)中有详细的API说明，这里不再赘述。
 
-redis proxy的使用请参考https://github.com/XiaoMi/pegasus/wiki/Redis%E9%80%82%E9%85%8D
+redis proxy的使用请参考[Redis适配](https://github.com/XiaoMi/pegasus/wiki/Redis%E9%80%82%E9%85%8D)
 
 ## 自定义extrator
 
