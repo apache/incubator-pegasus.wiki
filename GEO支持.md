@@ -114,13 +114,13 @@ S2CellUnion GetCovering(const S2Region& region);
 
 默认情况下，集合中总的cell数量尽可能少，但同时单个cell面积尽可能小。比如：
 
-![cap s2](/home/mi/文档/pegasus/cap s2.png)
+![cap s2](https://github.com/XiaoMi/pegasus/blob/master/docs/media-img/s2_cap_1.png)
 
 虽然这样的结果更精确，但在实际测试中发现当cell越小时，API返回越慢。同时，在真实的应用场景中，太小的cell意义不大，反而会增加cell的个数，这会带来RPC次数的增加。
 
 所以，在当前的Pegasus实现中，只联合使用两层cell,12层和16层。
 
-![cap s2 b](/home/mi/文档/pegasus/cap s2 b.png)
+![cap s2 b](https://github.com/XiaoMi/pegasus/blob/master/docs/media-img/s2_cap_2.png)
 
 对于这些跟目标区域有交集的cell，我们将scan他的key空间。
 
