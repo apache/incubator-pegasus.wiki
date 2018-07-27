@@ -53,8 +53,8 @@
 * [使用DataX导数据](使用DataX导数据)
 
 # 集群调优
-* [Manual-Compact功能](Manual-Compact功能)
 * [Usage-Scenario功能](Usage-Scenario功能)
+* [Manual-Compact功能](Manual-Compact功能)
 
 # 业务场景示例
 * [广告业务](广告业务)
