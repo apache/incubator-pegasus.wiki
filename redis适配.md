@@ -4,7 +4,7 @@
 
 在pegasus上添加了redis proxy后，用户可以通过redis协议直接访问proxy，从而间接访问pegasus服务。整体架构如下：
 
-![redis proxy](C:\Users\mi\Documents\pegasus\redis proxy.png)
+![redis proxy](https://github.com/acelyc111/pegasus/blob/a988aca5f525411fbc04f931e4a71e4207593ba2/docs/media-img/redis_proxy_arch.png)
 
 redis客户端与redis proxy之间使用[redis协议](https://redis.io/topics/protocol)，目前proxy已支持所有redis 数据类型（Simple Strings、Errors、Integers、Bulk Strings、Arrays）。
 
