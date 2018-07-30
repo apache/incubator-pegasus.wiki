@@ -7,10 +7,10 @@
   * [get](#get)
   * [set](#set)
   * [del](#del)
-  * [multiGet](#multiGet)
-  * [batchGet](#batchGet)
-  * [multiSet](#multiSet)
-  * [batchSet](#batchSet)
+  * [multiGet](#multiget)
+  * [batchGet](#batchget)
+  * [multiSet](#multiset)
+  * [batchSet](#batchset)
 
 # 安装NodeJs客户端
 项目地址：[Pegasus NodeJS Client](https://github.com/XiaoMi/Pegasus-nodejs-client)  
