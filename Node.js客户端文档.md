@@ -1,12 +1,23 @@
+目录：
+* [安装NodeJs客户端](#安装NodeJs客户端)
+* [创建/关闭客户端](#创建/关闭客户端)
+  * [create](#create)
+  * [close](#close)
+* [接口](#接口)
+  * [get](#get)
+  * [set](#set)
+  * [del](#del)
+  * [multiGet](#multiGet)
+  * [batchGet](#batchGet)
+  * [multiSet](#multiSet)
+  * [batchSet](#batchSet)
+
 # 安装NodeJs客户端
 项目地址：[Pegasus NodeJS Client](https://github.com/XiaoMi/Pegasus-nodejs-client)  
-
 下载并将客户端依赖添加到package.json中：  
-```
-npm install pegasus-nodejs-client --save
-```
+`npm install pegasus-nodejs-client --save`
 # 创建/关闭客户端
-## create(config)
+## create
 ```
 let pegasusClient = require('pegasus-nodejs-client');
 /**
@@ -50,14 +61,14 @@ let logConfig = {
  * 若不想使用默认配置，则需要重新定义如上的logConfig对象，作为创建客户端时的log对象
 * 当参数有误时，会抛出异常，停止后续操作
 
-## close()
+## close
 ```
 // close client when you do not need to use it
 client.close();
 ```
 
 # 接口
-## get(tableName, args, callback)
+## get
 读单行数据
 ```
 /**
@@ -87,7 +98,7 @@ client.close();
 * 当读操作失败时，callback的result为空
 * 客户端不认为读不到值时错误，因此当读不到值时，err仍为空，result.value为`Buffer('')`
 
-## set(tableName, args, callback)
+## set
 写单行数据
 ```
 /**
@@ -114,7 +125,7 @@ client.close();
 * set操作的必填参数有表名，hashKey，sortKey，value和callback
 * ttl的含义为过期时间，单位为秒，默认ttl为0，则表示该数据不过期，若用户设置ttl为86400s，则表示该数据将在1天之后过期，用户在1天之后将无法读取到该数据
 
-## del(tableName, args, callback)
+## del
 删除单行数据
 ```
 /**
@@ -138,7 +149,7 @@ client.close();
 ```
 * del操作的必填参数有表名，hashKey，sortKey和callback
 
-## multiGet(tableName, args, callback)
+## multiGet
 读同一个hashKey下的多行数据
 ```
 /**
@@ -169,7 +180,7 @@ client.close();
 * maxFetchCount为最多获取数据的条数，默认为100
 * maxFetchSize为最大获取数据的大小，默认为1000000字节
 
-## batchGet(tableName, argsArray, callback)
+## batchGet
 读取一批数据
 ```
 /**
@@ -199,7 +210,7 @@ client.close();
 * callback的err总是为null
 * callback的result是一个数组，result[i].error表示第i个get操作的出错情况，result[i].data表示第i个get操作的结果
 
-## multiSet(tableName, args, callback)
+## multiSet
 写同一个hashKey下的多行数据
 ```
 /**
@@ -225,7 +236,7 @@ client.close();
 ```
 * multiSet操作的必填参数为表名，hashKey，sortKey-value对象数组和callback
 
-## batchSet(tableName, argsArray, callback)
+## batchSet
 写入一批数据
 ```
 /**
