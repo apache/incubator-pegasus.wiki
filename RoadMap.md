@@ -4,6 +4,7 @@
     * 单行事务
       * incr：[已完成](https://github.com/XiaoMi/pegasus/pull/112)
       * check_and_set：[已完成](https://github.com/XiaoMi/pegasus/pull/122)
+      * check_and_mutate：[进行中](https://github.com/XiaoMi/pegasus/issues/159)
     * Partition Split：[进行中](https://github.com/XiaoMi/rdsn/issues/69)
     * 跨机房热备：[进行中](https://github.com/XiaoMi/rdsn/pull/118)
     * 安全认证
@@ -37,6 +38,7 @@
   * 申请Apache项目
   * 业务申请与运维的自动化
   * 参加会议与发表论文
+    * VLDB 2018：[准备参会中]
   * 新硬件探索
 
 * New SQL
