@@ -42,7 +42,7 @@ A: A fast way to direct insert data to the DB:
 ```
 
 而我们的思路正是：通过针对不同业务场景，设置不同的RocksDB参数，调节RocksDB的行为，以提供更好的读写性能。具体来说：
-* 在[Table环境变量](Table环境变量)设置`rocksdb.usage_scenario`来指定当前的业务场景。
+* 通过[Table环境变量](Table环境变量)设置`rocksdb.usage_scenario`来指定当前的业务场景。
 * Replica在检测到该环境变量发生变化时，就会根据业务场景，动态修改RocksDB的配置参数。具体设置了哪些参数，请参见[src/server/pegasus_server_impl.cpp](https://github.com/XiaoMi/pegasus/blob/master/src/server/pegasus_server_impl.cpp)中的`set_usage_scenario()`方法。
 
 目前支持三种场景：
