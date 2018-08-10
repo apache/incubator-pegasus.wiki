@@ -48,7 +48,11 @@ A: A fast way to direct insert data to the DB:
 目前支持三种场景：
 * Normal：正常场景，读写兼顾。这也是表的默认场景，该场景不会对写进行特别的优化，适合大部分读多写少或者读写均衡的应用。
 * Prefer write：写较多的场景。主要是增大`write_buffer_size`以降低sstable的产生速度。
-* Bulk load：灌数据场景。应用上面RocksDB-FAQ中提到的优化，避免compaction过程。因为Bulk load模式停止compaction，所以写入的数据都会堆放在level-0层，对读不友好。因此，Bulk load模式通常与[Manual Compact功能](Manual-Compact功能)配合使用，在数据加载完成后进行一次Manual Compact，以去除垃圾数据、提升读性能。另外，当不需要加载数据时，应当恢复为Normal模式。
+* Bulk load：灌数据场景。应用上面RocksDB-FAQ中提到的优化，避免compaction过程。因为Bulk load模式停止compaction，所以写入的数据都会堆放在level-0层，对读不友好。因此，Bulk load模式通常与[Manual Compact功能](Manual-Compact功能)配合使用，在数据加载完成后进行一次Manual Compact，以去除垃圾数据、提升读性能。另外，当不需要加载数据时，应当恢复为Normal模式。典型的灌数据流程：
+  * 设置表的Usage Scenario模式为bulk_load
+  * 灌数据：在bulk load模式下灌数据的QPS会更高，流量更稳定
+  * 执行Manual Compact：该过程消耗大量的CPU和IO，可能对集群读写性能有影响
+  * 恢复表的Usage Scenario模式为normal
 
 # 如何设置
 ## 通过shell设置
