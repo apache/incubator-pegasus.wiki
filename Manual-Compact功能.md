@@ -69,7 +69,19 @@ virtual Status CompactRange(const CompactRangeOptions& options,
     * `manual_compact.periodic.bottommost_level_compaction`：可设置为`skip`或者`force`。如果是`skip`，则不对最高层做compaction；如果是`force`，则强制对最高层做compaction。如果不设置，则默认为`skip`。
   * Manual Compact总开关：
     * `manual_compact.disabled`：如果为true，则关闭Manual Compact功能，并且取消正在执行中的Manual Compact动作。如果不设置，默认为false。
-    
+
+注意：
+* Manual Compact功能是分派到独立的Compact线程池中执行的，每个线程同一时刻只能处理一个replica的full compaction，因为并发处理量与Compact线程池的线程数量有关，可以通过配置文件的`worker_count`进行配置，如果使用Manual Compact比较频繁，建议调大，譬如与cpu core数量接近：
+  ```
+  [threadpool.THREAD_POOL_COMPACT]
+  name = compact
+  partitioned = false
+  max_input_queue_length = 128
+  worker_priority = THREAD_xPRIORITY_NORMAL
+  worker_count = 4
+  ```
+* Manual Compact属于CPU和IO密集型操作，处理过程中会使CPU使用率长期处于高位，容易对集群的读写性能造成影响，所以建议在流量低峰时段进行操作。如果启动后发现读写性能下降影响了业务，可以立即通过设置该表的环境变量`manual_compact.disabled=true`来中止。
+
 # 如何设置
 
 ## 通过shell设置
