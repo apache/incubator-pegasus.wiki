@@ -136,3 +136,8 @@ for example:
 ```
 
 该工具不仅会调用shell命令设置Table环境变量，对于once类型还会等待所有的replica上的操作都执行完成，使用起来十分方便。
+
+譬如，在[bulk load](Usage-Scenario功能#支持场景)完成后执行once manual compact如下：
+```
+$ ./scripts/pegasus_manual_compact.sh -c 127.0.0.1:34601,127.0.0.1:34602 -a temp
+```
