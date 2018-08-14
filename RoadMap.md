@@ -20,7 +20,7 @@
   * 重构化简
     * 重构规划：[计划表](https://github.com/XiaoMi/rdsn/issues/141)
   * 文档建设
-    * Wiki建设：进行中
+    * Wiki建设：[主要部分已完成](https://github.com/XiaoMi/pegasus/wiki)
     * 技术文章
     * 技术分享
   * 分布式部署与运维
