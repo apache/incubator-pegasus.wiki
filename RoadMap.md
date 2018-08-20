@@ -4,15 +4,15 @@
     * 单行事务
       * incr：[已完成](https://github.com/XiaoMi/pegasus/pull/112)
       * check_and_set：[已完成](https://github.com/XiaoMi/pegasus/pull/122)
-      * check_and_mutate：[进行中](https://github.com/XiaoMi/pegasus/issues/159)
+      * check_and_mutate：[已完成](https://github.com/XiaoMi/pegasus/issues/159)
     * Partition Split：[进行中](https://github.com/XiaoMi/rdsn/issues/69)
     * 跨机房热备：[进行中](https://github.com/XiaoMi/rdsn/pull/118)
     * 安全认证
-      * 身份认证：进行中
+      * 身份认证：[进行中](https://github.com/xiaomi/pegasus/issues/166)
       * 权限控制
       * 操作审计
     * 稳定性改进
-      * DDD（三备份Dead状态）诊断功能
+      * DDD（三备份Dead状态）诊断功能：[进行中](https://github.com/XiaoMi/rdsn/issues/80)
       * 负载均衡改进
     * 多租户
       * Server端流控
