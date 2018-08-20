@@ -18,7 +18,7 @@
       * Server端流控
       * Quota限制 
   * 重构化简
-    * 重构规划：[计划表](https://github.com/XiaoMi/rdsn/issues/141)
+    * [进行中](https://github.com/XiaoMi/rdsn/issues/141)
   * 文档建设
     * Wiki建设：[主要部分已完成](https://github.com/XiaoMi/pegasus/wiki)
     * 技术文章
