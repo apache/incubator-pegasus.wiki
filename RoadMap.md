@@ -23,6 +23,9 @@
     * Wiki建设：[主要部分已完成](https://github.com/XiaoMi/pegasus/wiki)
     * 技术文章
     * 技术分享
+      * 融合云技术分享：业务实践
+      * 字节跳动技术交流
+      * 滴滴技术交流
   * 分布式部署与运维
     * docker support：[进行中](https://github.com/XiaoMi/pegasus/issues/140)
     * cloud deploy
