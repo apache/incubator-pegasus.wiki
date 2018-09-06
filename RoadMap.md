@@ -12,7 +12,7 @@
       * 权限控制
       * 操作审计
     * 稳定性改进
-      * DDD（三备份Dead状态）诊断功能：[进行中](https://github.com/XiaoMi/rdsn/issues/80)
+      * DDD（三备份Dead状态）诊断功能：[已完成](https://github.com/XiaoMi/rdsn/issues/80)
       * 负载均衡改进
     * 多租户
       * Server端流控
