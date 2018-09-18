@@ -36,7 +36,7 @@ run = true
 
 ## APIs
 
-redis的原生命令请见https://redis.io/commands。
+redis的原生命令请见[这里](https://redis.io/commands) 
 
 以下接口说明都兼容redis原生命令，但支持的参数可能少于redis，以下接口说明中都给出了目前Pegasus代理所支持的所有参数，未给出的目前不支持。
 
