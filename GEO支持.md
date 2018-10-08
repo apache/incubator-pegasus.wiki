@@ -183,6 +183,25 @@ pegasus::geo::geo_client my_geo("config.ini",
                                 geo_app_name.c_str(),
                                 new pegasus::geo::latlng_extractor_for_lbs());
 ```
+## 数据导入
+
+有的使用场景是业务已经有普通的KV数据，需要根据这份已有的KV数据转换成如上述的数据格式，我们可以使用shell工具里的`copy_data`功能来实现。比如：
+
+```
+copy_data -c target_cluster -a temp -g
+```
+
+此时目标集群是`target_cluster`，目标表是`temp`，他存储上述的普通数据，目标GEO索引数据表是`temp_geo`，他存储上述的GEO索引数据。
+
+在进行`copy_data`操作之前，目标集群以及两个目标表都需要提前创建好。
+
+数据导入完成后就可以搭建`redis_proxy`了，具体的说明参考：[redis适配](https://github.com/XiaoMi/pegasus/wiki/Redis%E9%80%82%E9%85%8D)，需要注意的是配置项：
+
+```
+[apps.proxy]
+; if using GEO APIs, an extra table name which store geo index data should be appened, i.e.
+arguments = redis_cluster temp temp_geo
+```
 
 ## benchmark
 
