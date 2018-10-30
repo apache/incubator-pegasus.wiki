@@ -24,7 +24,18 @@ Pegasus提供了Shell工具，用于查看集群相关信息，创建/删除表�
 ```bash
 ./run.sh pack_tools
 ```
-pack成功后，会在本地文件夹下生成```pegasus-tools-{version}-{platform}-{buildType}.tar.gz```文件。将该文件拷贝到目标机器上，解压后进入该文件夹，运行```./run.sh shell```就可以使用Shell工具。
+pack成功后，会在本地文件夹下生成```pegasus-tools-{version}-{platform}-{buildType}.tar.gz```文件。将该文件拷贝到目标机器上，解压后进入该文件夹，运行```./run.sh shell```就可以使用Shell工具，可以使用`-h`选项获取帮助：
+```
+$ ./run.sh shell -h
+Options for subcommand 'shell':
+   -h|--help            print the help info
+   -c|--config <path>   config file path, default './config-shell.ini.{PID}'
+   --cluster <str>      cluster meta lists, default '127.0.0.1:34601,127.0.0.1:34602,127.0.0.1:34603'
+```
+譬如访问某个特定集群：
+```
+./run.sh shell --cluster 127.0.0.1:34601,127.0.0.1:34602
+```
 
 # 工具使用
 
