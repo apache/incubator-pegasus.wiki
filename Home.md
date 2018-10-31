@@ -1,6 +1,8 @@
 欢迎来到Pegasus中文维基。
 
 技术分享：
+* 2018年10月分享：《深入了解Pegasus》
+  * [【PPT下载】](https://github.com/XiaoMi/pegasus/raw/master/docs/ppt/Pegasus_Intro_2018_10.pptx)
 * 2018年7月分享：《Pegasus分布式KV系统——让用户专注于业务逻辑》
   * [【PPT下载】](https://github.com/XiaoMi/pegasus/raw/master/docs/ppt/Pegasus_Intro_2018_07.pptx)
 * [ArchSummit深圳2017全球架构师峰会](https://sz2017.archsummit.com/presentation/969)：《分布式实现那些事儿——Pegasus背后的故事》
