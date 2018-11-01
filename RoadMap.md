@@ -25,6 +25,8 @@
     * block queue优化
     * rocksdb调优
     * 写放大优化(WiscKey&HashKV)
+    * 锁使用分析与优化
+    * learn过程优化
   * 重构化简
     * [进行中](https://github.com/XiaoMi/rdsn/issues/141)
   * 文档建设
