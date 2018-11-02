@@ -41,7 +41,8 @@
     * cloud deploy
   * 可视化监控
     * Web Monitor：[进行中](https://github.com/XiaoMi/rdsn/issues/130)
-    * Falcon监控
+    * 支持open-falcon
+    * 支持prometheus
   * ETL工具
     * 完善DataX工具：[考虑中](https://github.com/XiaoMi/pegasus/issues/144)
     * 数据快速批量导入：[考虑中](https://github.com/XiaoMi/pegasus/issues/139)
