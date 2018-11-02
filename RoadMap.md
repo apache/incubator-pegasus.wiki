@@ -13,7 +13,7 @@
       * 操作审计
     * 稳定性改进
       * DDD（三备份Dead状态）诊断功能：[已完成](https://github.com/XiaoMi/rdsn/issues/80)
-      * 负载均衡改进
+      * 负载均衡改进：SSD盘分布均衡、机架感知、LoadBalance成功标记
     * 多租户
       * Server端流控
       * Quota限制 
