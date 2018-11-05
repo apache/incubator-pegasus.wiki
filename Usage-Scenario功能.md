@@ -51,7 +51,7 @@ A: A fast way to direct insert data to the DB:
 目前支持三种场景：
 * Normal：正常场景，读写兼顾。这也是表的默认场景，该场景不会对写进行特别的优化，适合大部分读多写少或者读写均衡的应用。
 * Prefer write：写较多的场景。主要是增大`write_buffer_size`以降低sstable的产生速度。
-* Bulk load：灌数据场景。应用上面RocksDB-FAQ中提到的优化，避免compaction过程。因为Bulk load模式停止compaction，所以写入的数据都会堆放在level-0层，对读不友好。因此，Bulk load模式通常与[Manual Compact功能](Manual-Compact功能)配合使用，在数据加载完成后进行一次Manual Compact，以去除垃圾数据、提升读性能。另外，当不需要加载数据时，应当恢复为Normal模式。典型的灌数据流程：
+* Bulk load：灌数据场景。应用上面RocksDB-FAQ中提到的优化，避免compaction过程。因为Bulk load模式停止compaction，所以写入的数据都会堆放在level-0层，对读不友好。因此，Bulk load模式通常与[Manual Compact功能](Manual-Compact功能)配合使用，在数据加载完成后进行一次Manual Compact，以去除垃圾数据、提升读性能（参见后面的[应用示例](#应用示例)）。另外，当不需要加载数据时，应当恢复为Normal模式。典型的灌数据流程：
   * 设置表的Usage Scenario模式为bulk_load
   * 灌数据：在bulk load模式下灌数据的QPS会更高，流量更稳定
   * 执行Manual Compact：该过程消耗大量的CPU和IO，可能对集群读写性能有影响
@@ -76,3 +76,13 @@ USAGE: ./scripts/pegasus_set_usage_scenario.sh <cluster-meta-list> <app-name> <n
 ```
 
 该工具会调用shell命令设置Table环境变量，然后还会检测是否在所有replica上都已经生效，只有所有都生效了才算执行完成。
+
+## 应用示例
+
+bulk_load模式通常用于灌数据，但是在灌数据过程中因为消耗大量的CPU和IO，对读性能会产生较大影响，造成读延迟陡增、超时率升高等。如果业务对读性能要求比较苛刻，可以考虑**读写分离的双集群方案**。
+
+假设两个集群分别为A和B，最初线上流量访问A集群，灌数据流程：
+* 第一步：​设置B模式为bulk_load -> 灌数据至B -> Manual Compact B -> 设置B模式为normal​​ -> 切线上流量至B
+* 第二步：设置A模式为bulk_load -> 灌数据至A -> Manual Compact A -> 设置A模式为normal -> 切线上流量至A
+
+关于如何Manual Compact，请参考[Manual-Compact功能]((Manual-Compact功能))。
