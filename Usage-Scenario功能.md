@@ -4,6 +4,7 @@
 * [如何设置](#如何设置)
   * [通过shell设置](#通过shell设置)
   * [通过脚本设置](#通过脚本设置)
+* [应用示例](#应用示例)
 ***
 
 # 原理
@@ -85,4 +86,4 @@ bulk_load模式通常用于灌数据，但是在灌数据过程中因为消耗�
 * 第一步：​设置B模式为bulk_load -> 灌数据至B -> Manual Compact B -> 设置B模式为normal​​ -> 切线上流量至B
 * 第二步：设置A模式为bulk_load -> 灌数据至A -> Manual Compact A -> 设置A模式为normal -> 切线上流量至A
 
-关于如何Manual Compact，请参考[Manual-Compact功能]((Manual-Compact功能))。
+关于如何Manual Compact，请参考[Manual-Compact功能](Manual-Compact功能)。
