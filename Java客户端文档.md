@@ -2004,3 +2004,4 @@ Pegasus的key和value都是原始的字节串（Java中就是byte[]），而用�
 
 ## Unable to access address of buffer
 解决办法：使用Java 1.8以上版本。
+
