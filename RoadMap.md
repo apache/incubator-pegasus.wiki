@@ -1,28 +1,38 @@
 * Pegasus KV
   * 特性开发
+    * 稳定性改进
+      * DDD（三备份Dead状态）诊断功能：[已完成](https://github.com/XiaoMi/rdsn/issues/80)
+      * 负载均衡改进：SSD盘分布均衡、机架感知、LoadBalance成功标记
     * Geo功能支持：[已完成](https://github.com/XiaoMi/pegasus/issues/59)
+    * 表级默认TTL：[已完成](https://github.com/XiaoMi/pegasus/pull/202)
+    * Redis适配：MGET、容器支持
     * 单行事务
       * incr：[已完成](https://github.com/XiaoMi/pegasus/pull/112)
       * check_and_set：[已完成](https://github.com/XiaoMi/pegasus/pull/122)
       * check_and_mutate：[已完成](https://github.com/XiaoMi/pegasus/issues/161)
     * Partition Split：[进行中](https://github.com/XiaoMi/rdsn/issues/69)
     * 跨机房热备：[进行中](https://github.com/XiaoMi/rdsn/pull/118)
-    * 安全认证
+    * 安全与多租户
       * 身份认证：[进行中](https://github.com/xiaomi/pegasus/issues/166)
       * 权限控制
       * 操作审计
-    * 稳定性改进
-      * DDD（三备份Dead状态）诊断功能：[已完成](https://github.com/XiaoMi/rdsn/issues/80)
-      * 负载均衡改进：SSD盘分布均衡、机架感知、LoadBalance成功标记
-    * 多租户
-      * Server端流控
-      * Quota限制 
+      * multi-tenant：[讨论中](https://github.com/XiaoMi/pegasus/issues/187)
+      * Server端流控：节点级流控、表级流控
+      * Quota管理
+      * 服务隔离
+    * 细粒度统计与成本分摊：读写次数、数据量、报表、服务质量、机器利用率
+      * RocksDB统计信息：[内存使用](https://github.com/XiaoMi/pegasus/pull/212)
+      * CPU与磁盘使用：[falcon收集](https://github.com/XiaoMi/pegasus/pull/211/files)
   * 性能优化
-    * 支持不同备份级别：[进行中](https://github.com/XiaoMi/pegasus/issues/207)
+    * 寻找性能瓶颈：perf+flamegraph工具
+    * 支持配置不同的备份数量：[进行中](https://github.com/XiaoMi/pegasus/issues/207)
+    * RocksDB支持更多的压缩：[进行中](https://github.com/XiaoMi/pegasus/pull/217)
+    * 客户端提供压缩工具：[zstd支持](https://github.com/XiaoMi/pegasus-java-client/pull/21)
+    * BlockingQueue优化：[进行中](https://github.com/XiaoMi/pegasus/issues/219)
+    * 优化aio写数据过程中的memory copy
     * 移除shared log
     * 替换PacificA协议为Raft
     * batch write优化
-    * block queue优化
     * rocksdb调优
     * 写放大优化(WiscKey&HashKV)
     * 锁使用分析与优化
@@ -42,7 +52,7 @@
   * 可视化监控
     * Web Monitor：[进行中](https://github.com/XiaoMi/rdsn/issues/130)
     * 支持open-falcon
-    * 支持prometheus
+    * 支持prometheus：调研中
   * ETL工具
     * 完善DataX工具：[考虑中](https://github.com/XiaoMi/pegasus/issues/144)
     * 数据快速批量导入：[考虑中](https://github.com/XiaoMi/pegasus/issues/139)
