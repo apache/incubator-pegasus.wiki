@@ -68,4 +68,4 @@
 * New SQL
   * 跨行事务
   * SQL支持
-    * MyPegasus(MySQL on Pegasus)
+    * MyPegasus(MySQL on Pegasus)：[Prototype进行中](https://github.com/XiaoMi/pegasus/wiki/MyPegasus-(MySQL-on-Pegasus)-Prototype)
