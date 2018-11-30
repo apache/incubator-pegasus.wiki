@@ -1,1 +1,135 @@
-TBD
+# 概要
+
+MySQL on Pegasus prototype是在Facebook的开源项目[MyRocks](https://github.com/facebook/mysql-5.6)的基础上，将Pegasus添加为MySQL的一个新的存储引擎，主要需要解决的问题有：数据存储格式，元数据管理方式，存储层接口，事务以及可用性。
+
+前期目标是完成ongoing + TBD:p1/p2。
+
+# 设计实现
+
+## 编译构建，pegasus storage engine plugin
+
+- 引入pegasus c++ client lib - DONE
+  - build pegasus - ?
+  - package from pegasus - ?
+- 注册dynamic plugin - DONE
+- 注册static plugin - TBD:p4
+
+## Init/start/stop db - TBD:p4
+
+- 目前依赖Myrocks
+
+## 数据存储，key-value format
+
+- ### Primary key - DONE
+
+  - 目前仅支持0-2个列作为主键
+
+| 定义                 | Hashkey                | Sortkey     | Value                  | Comments                                                     |
+| -------------------- | ---------------------- | ----------- | ---------------------- | :----------------------------------------------------------- |
+| primary key (c1)     | c1 - packed            | 空          | rest of cols - encoded | N/A                                                          |
+| primary key (c1, c2) | c1 - packed            | c2 - packed | rest of cols - encoded | c1 and c2 will be packed together, hashkey will be first part of it based on c1 packed length, sortkey will be the left part. |
+| primary key (n/a)    | hidden pk val - packed | 空          | all cols - encoded     | hidden pk val is safed in a 'system' app in pegasus, one entry for each hidden pk table, and the value is increased by each insert, which is implmented by pegasus incr interface. |
+
+- ### Secondary key - TBD:p3
+
+  - [sk]-[pk-sk]-[]
+  - 多列主键/二级索引
+
+## 元数据管理，data dict
+
+- ### V1 - DONE
+
+  - 表定义.frm文件由MySQL实例管理 (需要主从同步)
+  - Rdb_ddl_manager: array{Rdb_table_def: array{Rdb_key_def}} 存储在每个MyRocks实例的rocksdb引擎中 (需要主从同步)
+
+- ### V2 - TBD:p3
+
+  - 表定义.frm文件有MySQL实例管理 (需要主从同步)
+  - Rdb_ddl_manager: array{Rdb_table_def: array{Rdb_key_def}} 存储在每个MyPegasus实例的pegasus引擎中 (高可用由pegasus多副本保证，不需要主从同步)
+
+## 存储层接口，ha_pegasus interface
+
+- ### CREATE TABLE/DROP TABLE
+
+  - create/drop table in myrocks + create/drop app in pegasus manually - DONE
+    - create hidden_pk_val app in pegasus manually
+    - maintain hidden pk value
+  - create/drop app in pegasus by create/drop stmt - TBD:p2
+    - create hidden_pk_val app in pegasus during db init
+    - 引入pegasus ddl client lib
+    - 实现原子操作
+
+- ### INSERT
+
+  - write_row->update_write_row->update_apps->update_pk_app with a new row - DONE
+  - multi-insert - TBD:p3
+
+- ### UPDATE - TBD:p2
+
+  - write_row->update_write_row->update_apps->update_pk_app after fetching out a old row
+
+- ### DELETE - TBD:p2
+
+  - delete_all_rows
+  - delete_row
+
+- ### SELECT
+
+  - table scan
+    - rnd_* - DONE
+    - parallel scan - TBD:p2
+  - index access - ongoing
+    - pegasus interface support
+      - sorted_scanner - DONE
+      - unordered_hashrange_scanners - DONE
+      - uordered_multirange_scanners - ongoing
+
+  ```c++
+  enum ha_rkey_function {
+    HA_READ_KEY_EXACT,              /* Find first record else error */ - DONE
+    HA_READ_KEY_OR_NEXT,            /* Record or next record */ - ongoing
+    HA_READ_KEY_OR_PREV,            /* Record or previous */
+    HA_READ_AFTER_KEY,              /* Find next rec. after key-record */ - ongoing
+    HA_READ_BEFORE_KEY,             /* Find next rec. before key-record */ - ongoing
+    HA_READ_PREFIX,                 /* Key which as same prefix */
+    HA_READ_PREFIX_LAST,            /* Last key with the same prefix */
+    HA_READ_PREFIX_LAST_OR_PREV,    /* Last or prev key with the same prefix */
+    HA_READ_MBR_CONTAIN,            /* Minimum Bounding Rectangle contains */
+    HA_READ_MBR_INTERSECT,          /* Minimum Bounding Rectangle intersect */
+    HA_READ_MBR_WITHIN,             /* Minimum Bounding Rectangle within */
+    HA_READ_MBR_DISJOINT,           /* Minimum Bounding Rectangle disjoint */
+    HA_READ_MBR_EQUAL               /* Minimum Bounding Rectangle equal */
+  };
+  ```
+
+  - pegasus scanner cache - TBD:p1
+
+- ### Statistic collection - TBD:p3
+
+- ### Bulk load - TBD:p3
+
+## 主从同步，binlog & semi-sync - TBD:p4
+
+- 集群构建
+- ddl binlog半同步复制：.frm + data dict
+
+## 事务 - TBD:p5
+
+- ### 单机事务
+
+  - rocksdb::TransactionDB
+
+- ### 全局事务
+
+  - XA事务：全局时钟，基于时钟的MVCC
+
+## 运维诊断 - ongoing
+
+- error handling
+- logging
+
+## 测试 - TBD:p2
+
+- TPCH data
+  - function test query
+  - performance test query
