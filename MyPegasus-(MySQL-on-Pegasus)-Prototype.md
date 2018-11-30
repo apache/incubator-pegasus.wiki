@@ -28,7 +28,7 @@ MySQL on Pegasus prototype是在Facebook的开源项目[MyRocks](https://github.
 | -------------------- | ---------------------- | ----------- | ---------------------- | :----------------------------------------------------------- |
 | primary key (c1)     | c1 - packed            | 空          | rest of cols - encoded | N/A                                                          |
 | primary key (c1, c2) | c1 - packed            | c2 - packed | rest of cols - encoded | c1 and c2 will be packed together, hashkey will be first part of it based on c1 packed length, sortkey will be the left part. |
-| primary key (n/a)    | hidden pk val - packed | 空          | all cols - encoded     | hidden pk val is safed in a 'system' app in pegasus, one entry for each hidden pk table, and the value is increased by each insert, which is implmented by pegasus incr interface. |
+| primary key (n/a)    | hidden pk val - packed | 空          | all cols - encoded     | hidden pk val is stored in a 'system' app in pegasus, one entry for each hidden pk table, and the value is increased by each insert, which is implemented by pegasus incr interface. |
 
 - ### Secondary key - TBD:p3
 
