@@ -107,7 +107,7 @@ MySQL on Pegasus prototype是在Facebook的开源项目[MyRocks](https://github.
   ```c++
   /* bits in index_flags(index_number) for what you can do with index */
   #define HA_READ_NEXT            1       /* TODO really use this flag */
-  #define HA_READ_PREV            2       /* supports ::index_prev */ - ongoing
+  #define HA_READ_PREV            2       /* supports ::index_prev */ - TBD:p2
   #define HA_READ_ORDER           4       /* index_next/prev follow sort order */ - ongoing
   #define HA_READ_RANGE           8       /* can find all records in a range */ - ongoing
   #define HA_KEYREAD_ONLY         64	/* Support HA_EXTRA_KEYREAD */ - TBD:p3
@@ -142,6 +142,7 @@ MySQL on Pegasus prototype是在Facebook的开源项目[MyRocks](https://github.
 
 ## 测试 - TBD:p2
 
+- 测试环境
 - TPCH data
   - function test query
   - performance test query
