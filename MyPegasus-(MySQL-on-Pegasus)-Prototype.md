@@ -88,18 +88,28 @@ MySQL on Pegasus prototype是在Facebook的开源项目[MyRocks](https://github.
   enum ha_rkey_function {
     HA_READ_KEY_EXACT,              /* Find first record else error */ - DONE
     HA_READ_KEY_OR_NEXT,            /* Record or next record */ - ongoing
-    HA_READ_KEY_OR_PREV,            /* Record or previous */
+    HA_READ_KEY_OR_PREV,            /* Record or previous */ - TBD:p2
     HA_READ_AFTER_KEY,              /* Find next rec. after key-record */ - ongoing
     HA_READ_BEFORE_KEY,             /* Find next rec. before key-record */ - ongoing
-    HA_READ_PREFIX,                 /* Key which as same prefix */
-    HA_READ_PREFIX_LAST,            /* Last key with the same prefix */
-    HA_READ_PREFIX_LAST_OR_PREV,    /* Last or prev key with the same prefix */
+    HA_READ_PREFIX,                 /* Key which as same prefix */ - TBD:p3
+    HA_READ_PREFIX_LAST,            /* Last key with the same prefix */ - TBD:p3
+    HA_READ_PREFIX_LAST_OR_PREV,    /* Last or prev key with the same prefix */ - TBD:p3
     HA_READ_MBR_CONTAIN,            /* Minimum Bounding Rectangle contains */
     HA_READ_MBR_INTERSECT,          /* Minimum Bounding Rectangle intersect */
     HA_READ_MBR_WITHIN,             /* Minimum Bounding Rectangle within */
     HA_READ_MBR_DISJOINT,           /* Minimum Bounding Rectangle disjoint */
     HA_READ_MBR_EQUAL               /* Minimum Bounding Rectangle equal */
   };
+  ```
+
+  ```c++
+  /* bits in index_flags(index_number) for what you can do with index */
+  #define HA_READ_NEXT            1       /* TODO really use this flag */
+  #define HA_READ_PREV            2       /* supports ::index_prev */ - ongoing
+  #define HA_READ_ORDER           4       /* index_next/prev follow sort order */ - ongoing
+  #define HA_READ_RANGE           8       /* can find all records in a range */ - ongoing
+  #define HA_KEYREAD_ONLY         64	/* Support HA_EXTRA_KEYREAD */ - TBD:p3
+  #define HA_DO_INDEX_COND_PUSHDOWN  256 /* Supports Index Condition Pushdown */ - TBD:p3
   ```
 
   - pegasus scanner cache - TBD:p1
