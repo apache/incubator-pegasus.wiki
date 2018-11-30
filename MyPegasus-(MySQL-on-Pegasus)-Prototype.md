@@ -45,7 +45,7 @@ MySQL on Pegasus prototype是在Facebook的开源项目[MyRocks](https://github.
 - ### V2 - TBD:p3
 
   - 表定义.frm文件有MySQL实例管理 (需要主从同步)
-  - Rdb_ddl_manager: array{Rdb_table_def: array{Rdb_key_def}} 存储在每个MyPegasus实例的pegasus引擎中 (高可用由pegasus多副本保证，不需要主从同步)
+  - Rdb_ddl_manager: array{Rdb_table_def: array{Rdb_key_def}} 存储在MyPegasus的pegasus引擎中 (高可用由pegasus多副本保证，不需要主从同步)
 
 ## 存储层接口，ha_pegasus interface
 
