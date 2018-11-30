@@ -83,7 +83,7 @@ MySQL on Pegasus prototype是在Facebook的开源项目[MyRocks](https://github.
     - pegasus interface support
       - sorted_scanner - DONE
       - unordered_hashrange_scanners - DONE
-      - uordered_multirange_scanners - ongoing
+      - unordered_multirange_scanners - ongoing
       - prefix/postfix filter - TBD:p3
 
   ```c++
