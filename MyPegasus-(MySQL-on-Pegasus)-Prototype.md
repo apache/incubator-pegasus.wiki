@@ -104,7 +104,7 @@ MySQL on Pegasus prototype是在Facebook的开源项目[MyRocks](https://github.
 
   - pegasus scanner cache - TBD:p1
 
-- ### Statistic collection - TBD:p3
+- ### Stats collection - TBD:p3
 
 - ### Bulk load - TBD:p3
 
@@ -117,7 +117,7 @@ MySQL on Pegasus prototype是在Facebook的开源项目[MyRocks](https://github.
 
 - ### 单机事务
 
-  - rocksdb::TransactionDB
+  - 基于rocksdb::TransactionDB
 
 - ### 全局事务
 
