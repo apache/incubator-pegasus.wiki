@@ -33,7 +33,8 @@ MySQL on Pegasus prototype是在Facebook的开源项目[MyRocks](https://github.
 - ### Secondary key - TBD:p3
 
   - [sk]-[pk-sk]-[]
-  - 多列主键/二级索引
+
+- ### 多列主键/二级索引 - TBD:p3
 
 ## 元数据管理，data dict
 
@@ -83,6 +84,7 @@ MySQL on Pegasus prototype是在Facebook的开源项目[MyRocks](https://github.
       - sorted_scanner - DONE
       - unordered_hashrange_scanners - DONE
       - uordered_multirange_scanners - ongoing
+      - prefix/postfix filter - TBD:p3
 
   ```c++
   enum ha_rkey_function {
