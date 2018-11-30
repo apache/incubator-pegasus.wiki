@@ -66,7 +66,7 @@ MySQL on Pegasus prototype是在Facebook的开源项目[MyRocks](https://github.
 
 - ### UPDATE - TBD:p2
 
-  - write_row->update_write_row->update_apps->update_pk_app after fetching out a old row
+  - write_row->update_write_row->update_apps->update_pk_app after fetching out an old row
 
 - ### DELETE - TBD:p2
 
