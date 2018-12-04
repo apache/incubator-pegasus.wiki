@@ -29,7 +29,7 @@
     * RocksDB支持更多的压缩：[进行中](https://github.com/XiaoMi/pegasus/pull/217)
     * 客户端提供压缩工具：[zstd支持](https://github.com/XiaoMi/pegasus-java-client/pull/21)
     * BlockingQueue优化：[进行中](https://github.com/XiaoMi/pegasus/issues/219)
-    * 优化aio写数据过程中的memory copy
+    * 优化aio写数据过程中的memory copy：[已完成](https://github.com/XiaoMi/rdsn/pull/203)
     * 移除shared log
     * 替换PacificA协议为Raft
     * batch write优化
