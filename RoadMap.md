@@ -14,10 +14,10 @@
     * 跨机房热备：[进行中](https://github.com/XiaoMi/rdsn/pull/118)
     * 安全与多租户
       * 身份认证：[进行中](https://github.com/xiaomi/pegasus/issues/166)
-      * 权限控制
+      * 权限控制：进行中
       * 操作审计
       * multi-tenant：[讨论中](https://github.com/XiaoMi/pegasus/issues/187)
-      * Server端流控：节点级流控、表级流控
+      * Server端流控：[已完成](https://github.com/XiaoMi/rdsn/pull/204)
       * Quota管理
       * 服务隔离
     * 细粒度统计与成本分摊：读写次数、数据量、报表、服务质量、机器利用率
