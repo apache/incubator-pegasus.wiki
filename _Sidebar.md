@@ -40,6 +40,8 @@
 * [Partition-Split](Partition-Split)
 * [跨机房同步](跨机房同步)
 * [运维经验](运维经验)
+* [数据压缩](数据压缩)
+* [流量控制](流量控制)
 
 # ETL支持
 * [Table迁移](Table迁移)
