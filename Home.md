@@ -8,7 +8,7 @@
 * [ArchSummit深圳2017全球架构师峰会](https://sz2017.archsummit.com/presentation/969)：《分布式实现那些事儿——Pegasus背后的故事》
   * [【PPT下载】](https://github.com/XiaoMi/pegasus/raw/master/docs/ppt/ArchSummit_Shenzhen_2017.pptx)  [【文字记录】](http://www.sohu.com/a/198828662_355140)  [【视频播放】](http://p.bokecc.com/playvideo.bo?vid=2BBEA348D0B369459C33DC5901307461&uid=0575C033D2012A28&playerid=&playertype=&mediatype=)
 * [ArchSummit北京2016全球架构师峰会](http://bj2016.archsummit.com/presentation/3023)：《从Pegasus看分布式系统的设计》
-  * [【PPT下载】](https://github.com/XiaoMi/pegasus/raw/master/docs/ppt/ArchSummit_Beijing_2016.pptx)  [【文字记录】](http://www.sohu.com/a/133403216_683783)  [【视频播放】](https://v.qq.com/x/page/s03886w5d16.html)
+  * [【PPT下载】](https://github.com/XiaoMi/pegasus/raw/master/docs/ppt/ArchSummit_Beijing_2016.pptx)  [【文字记录】](http://www.sohu.com/a/133403216_683783)  [【视频播放】](https://v.qq.com/x/page/s03886w5d16.html).
 
 # 介绍
 * [系统介绍](系统介绍)
