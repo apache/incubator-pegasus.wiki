@@ -1902,7 +1902,9 @@ public Future<Pair<Pair<byte[], byte[]>, byte[]>> asyncNext();
 
 因此，强烈建议业务方在灌数据的时候对写QPS进行流量控制。
 
-为了方便业务方进行流量控制，我们提供了一个流控辅助类```com.xiaomi.infra.pegasus.tools.FlowController```，源代码参见[FlowController.java](https://github.com/XiaoMi/pegasus-java-client/blob/thrift-0.11.0-inlined/src/main/java/com/xiaomi/infra/pegasus/tools/FlowController.java)。
+客户端流控的思路就是：
+* 首先定好总的QPS限制是多少（譬如10000/s），有多少个并发客户端访问线程（譬如50个），计算出每个访问线程的QPS限制（譬如10000/50=200）。
+* 对于单个客户端，通过流控工具将QPS限制在期望的范围内。如果超过了QPS限制，就采用简单的sleep方式来等待。我们提供了一个流控工具类[com.xiaomi.infra.pegasus.tools.FlowController](https://github.com/XiaoMi/pegasus-java-client/blob/thrift-0.11.0-inlined/src/main/java/com/xiaomi/infra/pegasus/tools/FlowController.java)，将计算QPS和执行sleep的逻辑封装起来，方便用户使用。
 
 FlowController用法：
   * 构造函数接受一个QPS参数，用于指定流量限制；
