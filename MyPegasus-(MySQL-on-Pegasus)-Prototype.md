@@ -36,6 +36,8 @@ MySQL on Pegasus prototype是在Facebook的开源项目[MyRocks](https://github.
 
 - ### 多列主键/二级索引 - TBD:p3
 
+- ### 倒序索引 - TBD:p3
+
 ## 元数据管理，data dict
 
 - ### V1 - DONE
@@ -80,21 +82,22 @@ MySQL on Pegasus prototype是在Facebook的开源项目[MyRocks](https://github.
     - rnd_* - DONE
     - parallel scan - TBD:p2
   - index access - ongoing
-    - pegasus interface support
+    - pegasus interface support - [pegasus scanner behavior](https://github.com/mentoswang/pegasus/wiki/Pegasus-Scanner)
       - sorted_scanner - DONE
       - unordered_range_scanners - DONE
+      - reverse scanner - DONE
       - prefix/postfix filter - TBD:p3
 
   ```c++
   enum ha_rkey_function {
     HA_READ_KEY_EXACT,              /* Find first record else error */ - DONE
-    HA_READ_KEY_OR_NEXT,            /* Record or next record */ - ongoing
-    HA_READ_KEY_OR_PREV,            /* Record or previous */ - TBD:p2
-    HA_READ_AFTER_KEY,              /* Find next rec. after key-record */ - ongoing
+    HA_READ_KEY_OR_NEXT,            /* Record or next record */ - DONE
+    HA_READ_KEY_OR_PREV,            /* Record or previous */
+    HA_READ_AFTER_KEY,              /* Find next rec. after key-record */ - DONE
     HA_READ_BEFORE_KEY,             /* Find next rec. before key-record */ - ongoing
-    HA_READ_PREFIX,                 /* Key which as same prefix */ - TBD:p3
-    HA_READ_PREFIX_LAST,            /* Last key with the same prefix */ - TBD:p3
-    HA_READ_PREFIX_LAST_OR_PREV,    /* Last or prev key with the same prefix */ - TBD:p3
+    HA_READ_PREFIX,                 /* Key which as same prefix */
+    HA_READ_PREFIX_LAST,            /* Last key with the same prefix */ - TBD:p2
+    HA_READ_PREFIX_LAST_OR_PREV,    /* Last or prev key with the same prefix */ - TBD:p2
     HA_READ_MBR_CONTAIN,            /* Minimum Bounding Rectangle contains */
     HA_READ_MBR_INTERSECT,          /* Minimum Bounding Rectangle intersect */
     HA_READ_MBR_WITHIN,             /* Minimum Bounding Rectangle within */
@@ -122,7 +125,8 @@ MySQL on Pegasus prototype是在Facebook的开源项目[MyRocks](https://github.
 ## 主从同步，binlog & semi-sync - TBD:p4
 
 - 集群构建
-- ddl binlog半同步复制：.frm + data dict
+- ddl同步：.frm + data dict
+- stats同步
 
 ## 事务 - TBD:p5
 
@@ -139,9 +143,12 @@ MySQL on Pegasus prototype是在Facebook的开源项目[MyRocks](https://github.
 - error handling
 - logging
 
-## 测试 - TBD:p2
+## 测试
 
-- 测试环境
-- TPCH data
+- 测试环境 - TBD:p2
+- Pegasus interface UT - ongoing
+- MySQL/MyRocks UT - TBD:p1
+- TPCH - TBD:p2
+  - data
   - function test query
   - performance test query
