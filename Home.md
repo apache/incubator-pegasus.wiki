@@ -71,6 +71,7 @@
 
 # 设计与实现
 * [设计与实现](设计与实现)
+* [跨机房同步设计原理](https://github.com/XiaoMi/pegasus/wiki/跨机房同步设计原理)
 
 # 参与贡献
 * [Licence](Licence)
