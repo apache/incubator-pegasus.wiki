@@ -1905,14 +1905,15 @@ public Future<Pair<Pair<byte[], byte[]>, byte[]>> asyncNext();
 因此，强烈建议业务方在灌数据的时候对写QPS进行流量控制。
 
 客户端流控的思路就是：
-* 首先定好总的QPS限制是多少（譬如10000/s），有多少个并发客户端访问线程（譬如50个），计算出每个访问线程的QPS限制（譬如10000/50=200）。
-* 对于单个客户端，通过流控工具将QPS限制在期望的范围内。如果超过了QPS限制，就采用简单的sleep方式来等待。我们提供了一个流控工具类[com.xiaomi.infra.pegasus.tools.FlowController](https://github.com/XiaoMi/pegasus-java-client/blob/thrift-0.11.0-inlined/src/main/java/com/xiaomi/infra/pegasus/tools/FlowController.java)，将计算QPS和执行sleep的逻辑封装起来，方便用户使用。
+* 首先定好总的QPS限制是多少（譬如10000/s），有多少个并发的客户端访问线程（譬如50个），然后计算出每个线程的QPS限制（譬如10000/50=200）。
+* 对于单个客户端线程，通过流控工具将QPS限制在期望的范围内。如果超过了QPS限制，就采用简单的sleep方式来等待。我们提供了一个流控工具类[com.xiaomi.infra.pegasus.tools.FlowController](https://github.com/XiaoMi/pegasus-java-client/blob/thrift-0.11.0-inlined/src/main/java/com/xiaomi/infra/pegasus/tools/FlowController.java)，把计算QPS和执行sleep的逻辑封装起来，方便用户使用。
 
 FlowController用法：
-  * 构造函数接受一个QPS参数，用于指定流量限制；
+  * 构造函数接受一个QPS参数，用于指定流量限制，譬如单线程QPS只允许200/s，就传入200；
   * 用户在每次需要执行写操作之前调用cntl.getToken()方法，该方法产生两种可能：
-    * 如果当前未达到流量控制，则直接返回，继续执行后面的写操作；
-    * 如果当前已经达到流量限制，则该方法会阻塞一段时间才返回，以控制流量。
+    * 如果当前未达到流量控制，则无阻塞直接返回，继续执行后面的写操作；
+    * 如果当前已经达到流量限制，则该方法会阻塞(sleep)一段时间才返回，以达到控制流量的效果。
+  * 该工具尽量配合同步接口使用，对于异步接口可能效果没那么好。
 
 使用方法很简单：
 ```java
@@ -1925,7 +1926,7 @@ while (true) {
 cntl.stop();
 ```
 
-如果是分布式灌数据，用户可以先确定分布式的Task并发数，然后通过```总QPS限制 / Task并发数```，得到单个Task的QPS限制，再使用FlowController进行控制。
+在分布式灌数据的场景下，用户可以先确定分布式的Task并发数，然后通过```总QPS限制 / Task并发数```，得到单个Task的QPS限制，再使用FlowController进行控制。
 
 ## 分页查询
 有时候业务需要分页查询功能，类似实现前端的分页功能。典型地，一个HashKey下有很多SortKey，一页只显示固定数量的SortKey，下一页时再显示接下来的固定数量的SortKey。
