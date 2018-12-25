@@ -88,8 +88,8 @@ MySQL on Pegasus prototype是在Facebook的开源项目[MyRocks](https://github.
     - parallel scan - TBD:p2
   - index access - ongoing
     - pegasus interface support - [pegasus scanner behavior](https://github.com/mentoswang/pegasus/wiki/Pegasus-Scanner)
-      - sorted_scanner - DONE
       - unordered_range_scanners - DONE
+      - sorted_scanner - DONE
       - reverse scanner - DONE
       - prefix/postfix filter - TBD:p3
     - performace test
