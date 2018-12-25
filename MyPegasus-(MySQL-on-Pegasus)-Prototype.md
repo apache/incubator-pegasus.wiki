@@ -68,11 +68,11 @@ MySQL on Pegasus prototype是在Facebook的开源项目[MyRocks](https://github.
     - `6min+ 100w条, myrocks 9min+ 1w条`
   - multi-insert - TBD:p3
 
-- ### UPDATE - TBD:p2
+- ### UPDATE - TBD:p1
 
   - write_row->update_write_row->update_apps->update_pk_app after fetching out an old row
 
-- ### DELETE - TBD:p2
+- ### DELETE - TBD:p1
 
   - delete_all_rows
   - delete_row
@@ -86,7 +86,7 @@ MySQL on Pegasus prototype是在Facebook的开源项目[MyRocks](https://github.
       - `select * from card_p limit 10000; 200ms+ 1w条`
       - `select * from card_r; 30ms+ 1w条`
     - parallel scan - TBD:p2
-  - index access - ongoing
+  - index access
     - pegasus interface support - [pegasus scanner behavior](https://github.com/mentoswang/pegasus/wiki/Pegasus-Scanner)
       - unordered_range_scanners - DONE
       - sorted_scanner - DONE
@@ -100,7 +100,7 @@ MySQL on Pegasus prototype是在Facebook的开源项目[MyRocks](https://github.
         - `select * from card_r where card_id <= 10000; 30ms+ 1w/1w条`
         - `select count(*) from card_p where card_id <= 10000; 200ms+ 1w/100w条`
         - `select count(*) from card_r where card_id <= 10000; 30ms+ 1w/1w条`
-      - index const, range or full
+      - index const
         - `select * from card_p where card_id = 99999; <10ms within 100w条`
 
   ```c++
@@ -131,11 +131,11 @@ MySQL on Pegasus prototype是在Facebook的开源项目[MyRocks](https://github.
   #define HA_DO_INDEX_COND_PUSHDOWN  256 /* Supports Index Condition Pushdown */ - TBD:p3
   ```
 
-  - pegasus scanner cache - TBD:p1
+  - pegasus scanner cache - TBD:p3
 
 - ### Stats collection/usage
 
-  - ### V1 - store stats entries for each table/index/app in pegasus
+  - ### V1 - store stats entries for each table/index/app in pegasus (similar with hidden pk val)
 
     - init to 0 when create table - DONE
     - update to collected values after full scan - DONE
@@ -150,6 +150,9 @@ MySQL on Pegasus prototype是在Facebook的开源项目[MyRocks](https://github.
   - ### V2 - more accurate and efficient
 
   - ### CBO related - TBD:p3
+
+    - index scan cost > table scan cost
+    - Index range stats/cost
 
 - ### Bulk load - TBD:p3
 
@@ -177,9 +180,11 @@ MySQL on Pegasus prototype是在Facebook的开源项目[MyRocks](https://github.
 ## 测试
 
 - 测试环境 - TBD:p2
+- 对比测试 - TBD:p2
+  - kudu - ?
 - Pegasus interface UT - DONE
 - MySQL/MyRocks/MyPegasus UT - ongoing
-- TPCH - TBD:p2
+- TPCH - TBD:p1
   - data
   - function test query
   - performance test query
