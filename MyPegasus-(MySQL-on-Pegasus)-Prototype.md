@@ -65,6 +65,7 @@ MySQL on Pegasus prototype是在Facebook的开源项目[MyRocks](https://github.
 - ### INSERT
 
   - write_row->update_write_row->update_apps->update_pk_app with a new row - DONE
+    - `6min+ 100w条, myrocks 9min+ 1w条`
   - multi-insert - TBD:p3
 
 - ### UPDATE - TBD:p2
@@ -80,6 +81,10 @@ MySQL on Pegasus prototype是在Facebook的开源项目[MyRocks](https://github.
 
   - table scan
     - rnd_* - DONE
+    - performance test
+      - `select * from card_p; 15s+ 100w条`
+      - `select * from card_p limit 10000; 200ms+ 1w条`
+      - `select * from card_r; 30ms+ 1w条`
     - parallel scan - TBD:p2
   - index access - ongoing
     - pegasus interface support - [pegasus scanner behavior](https://github.com/mentoswang/pegasus/wiki/Pegasus-Scanner)
@@ -87,6 +92,16 @@ MySQL on Pegasus prototype是在Facebook的开源项目[MyRocks](https://github.
       - unordered_range_scanners - DONE
       - reverse scanner - DONE
       - prefix/postfix filter - TBD:p3
+    - performace test
+      - index full
+        - `select count(*) from card_p; 20s+ count 100w条`
+      - index rang
+        - `select * from card_p where card_id <= 10000; 300ms+ 1w/100w条`
+        - `select * from card_r where card_id <= 10000; 30ms+ 1w/1w条`
+        - `select count(*) from card_p where card_id <= 10000; 200ms+ 1w/100w条`
+        - `select count(*) from card_r where card_id <= 10000; 30ms+ 1w/1w条`
+      - index const, range or full
+        - `select * from card_p where card_id = 99999; <10ms within 100w条`
 
   ```c++
   enum ha_rkey_function {
@@ -94,10 +109,10 @@ MySQL on Pegasus prototype是在Facebook的开源项目[MyRocks](https://github.
     HA_READ_KEY_OR_NEXT,            /* Record or next record */ - DONE
     HA_READ_KEY_OR_PREV,            /* Record or previous */
     HA_READ_AFTER_KEY,              /* Find next rec. after key-record */ - DONE
-    HA_READ_BEFORE_KEY,             /* Find next rec. before key-record */ - ongoing
+    HA_READ_BEFORE_KEY,             /* Find next rec. before key-record */ - DONE
     HA_READ_PREFIX,                 /* Key which as same prefix */
-    HA_READ_PREFIX_LAST,            /* Last key with the same prefix */ - TBD:p2
-    HA_READ_PREFIX_LAST_OR_PREV,    /* Last or prev key with the same prefix */ - TBD:p2
+    HA_READ_PREFIX_LAST,            /* Last key with the same prefix */ - ongoing
+    HA_READ_PREFIX_LAST_OR_PREV,    /* Last or prev key with the same prefix */ - ongoing
     HA_READ_MBR_CONTAIN,            /* Minimum Bounding Rectangle contains */
     HA_READ_MBR_INTERSECT,          /* Minimum Bounding Rectangle intersect */
     HA_READ_MBR_WITHIN,             /* Minimum Bounding Rectangle within */
@@ -109,7 +124,7 @@ MySQL on Pegasus prototype是在Facebook的开源项目[MyRocks](https://github.
   ```c++
   /* bits in index_flags(index_number) for what you can do with index */
   #define HA_READ_NEXT            1       /* TODO really use this flag */
-  #define HA_READ_PREV            2       /* supports ::index_prev */ - TBD:p2
+  #define HA_READ_PREV            2       /* supports ::index_prev */ - ongoing
   #define HA_READ_ORDER           4       /* index_next/prev follow sort order */ - ongoing
   #define HA_READ_RANGE           8       /* can find all records in a range */ - ongoing
   #define HA_KEYREAD_ONLY         64	/* Support HA_EXTRA_KEYREAD */ - TBD:p3
@@ -118,7 +133,23 @@ MySQL on Pegasus prototype是在Facebook的开源项目[MyRocks](https://github.
 
   - pegasus scanner cache - TBD:p1
 
-- ### Stats collection - TBD:p3
+- ### Stats collection/usage
+
+  - ### V1 - store stats entries for each table/index/app in pegasus
+
+    - init to 0 when create table - DONE
+    - update to collected values after full scan - DONE
+    - get stats when info table - DONE
+    - delete stats when drop table - DONE
+    - update when update/insert to table - TBD:p3
+    - stats:
+      - row count - DONE
+      - data size - DONE
+      - key card - TBD:p3
+
+  - ### V2 - more accurate and efficient
+
+  - ### CBO related - TBD:p3
 
 - ### Bulk load - TBD:p3
 
@@ -146,8 +177,8 @@ MySQL on Pegasus prototype是在Facebook的开源项目[MyRocks](https://github.
 ## 测试
 
 - 测试环境 - TBD:p2
-- Pegasus interface UT - ongoing
-- MySQL/MyRocks UT - TBD:p1
+- Pegasus interface UT - DONE
+- MySQL/MyRocks/MyPegasus UT - ongoing
 - TPCH - TBD:p2
   - data
   - function test query
