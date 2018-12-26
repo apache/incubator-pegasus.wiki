@@ -2,6 +2,8 @@
 
 MySQL on Pegasus prototype是在Facebook的开源项目[MyRocks](https://github.com/facebook/mysql-5.6)的基础上，将Pegasus添加为MySQL的一个新的存储引擎，主要需要解决的问题有：数据存储格式，元数据管理方式，存储层接口，事务以及可用性。
 
+[Quick Start](https://github.com/XiaoMi/pegasus/wiki/MyPegasus-Quick-Start)
+
 前期目标是完成ongoing + TBD:p1/p2。
 
 # 设计实现
