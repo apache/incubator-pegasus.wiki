@@ -55,8 +55,8 @@ MySQL on Pegasus prototype是在Facebook的开源项目[MyRocks](https://github.
 - ### CREATE TABLE/DROP TABLE
 
   - create/drop table in myrocks + create/drop app in pegasus manually - DONE
-    - create hidden_pk_val app in pegasus manually
-    - maintain hidden pk value
+    - create hidden_pk_val/stats app in pegasus manually
+    - maintain hidden pk value and stats
   - create/drop app in pegasus by create/drop stmt - TBD:p2
     - create hidden_pk_val app in pegasus during db init
     - 引入pegasus ddl client lib
@@ -147,7 +147,7 @@ MySQL on Pegasus prototype是在Facebook的开源项目[MyRocks](https://github.
       - data size - DONE
       - key card - TBD:p3
 
-  - ### V2 - more accurate and efficient
+  - ### V2 - more accurate and efficient - TBD:p3
 
   - ### CBO related - TBD:p3
 
@@ -179,12 +179,13 @@ MySQL on Pegasus prototype是在Facebook的开源项目[MyRocks](https://github.
 
 ## 测试
 
-- 测试环境 - TBD:p2
-- 对比测试 - TBD:p2
-  - kudu - ?
 - Pegasus interface UT - DONE
 - MySQL/MyRocks/MyPegasus UT - ongoing
 - TPCH - TBD:p1
   - data
   - function test query
   - performance test query
+- 测试环境 - TBD:p2
+- 对比测试 - TBD:p2
+  - tidb
+  - kudu - ?
