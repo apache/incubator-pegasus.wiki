@@ -30,6 +30,9 @@
     * 客户端提供压缩工具：[zstd支持](https://github.com/XiaoMi/pegasus-java-client/pull/21)
     * BlockingQueue优化：[进行中](https://github.com/XiaoMi/pegasus/issues/219)
     * 优化aio写数据过程中的memory copy：[已完成](https://github.com/XiaoMi/rdsn/pull/203)
+    * 服务端支持zstd/lz4压缩算法：[已完成](https://github.com/XiaoMi/pegasus/pull/217)
+    * 服务端支持按level配置不同的压缩算法：[已完成](https://github.com/XiaoMi/pegasus/pull/243)
+    * 服务端支持表级配置+动态修改压缩算法
     * 移除shared log
     * 替换PacificA协议为Raft
     * batch write优化
