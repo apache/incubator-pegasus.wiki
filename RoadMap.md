@@ -3,6 +3,11 @@
     * 稳定性改进
       * DDD（三备份Dead状态）诊断功能：[已完成](https://github.com/XiaoMi/rdsn/issues/80)
       * 负载均衡改进：SSD盘分布均衡、机架感知、LoadBalance成功标记
+      * Server端连接数限制
+      * MetaServer中增加ReplicaServer白名单机制
+    * 客户端：
+      * 版本协商
+      * 支持DNS寻址
     * Geo功能支持：[已完成](https://github.com/XiaoMi/pegasus/issues/59)
     * 表级默认TTL：[已完成](https://github.com/XiaoMi/pegasus/pull/202)
     * Redis适配：MGET、容器支持
@@ -33,6 +38,9 @@
     * 服务端支持zstd/lz4压缩算法：[已完成](https://github.com/XiaoMi/pegasus/pull/217)
     * 服务端支持按level配置不同的压缩算法：[已完成](https://github.com/XiaoMi/pegasus/pull/243)
     * 服务端支持表级配置+动态修改压缩算法
+    * 客户端支持warmup功能
+    * 客户端支持backup request以优化长尾问题
+    * 优化跨机房同步延迟 
     * 移除shared log
     * 替换PacificA协议为Raft
     * batch write优化
