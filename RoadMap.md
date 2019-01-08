@@ -48,6 +48,8 @@
     * 写放大优化(WiscKey&HashKV)
     * 锁使用分析与优化
     * learn过程优化
+    * bulk load优化
+    * 针对写多读少场景的优化
   * 重构化简
     * [进行中](https://github.com/XiaoMi/rdsn/issues/141)
   * 文档建设
