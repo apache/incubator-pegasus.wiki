@@ -2,9 +2,13 @@
   * 特性开发
     * 稳定性改进
       * DDD（三备份Dead状态）诊断功能：[已完成](https://github.com/XiaoMi/rdsn/issues/80)
-      * 负载均衡改进：SSD盘分布均衡、机架感知、LoadBalance成功标记
+      * 修复failure detection的bug：[已完成](https://github.com/XiaoMi/pegasus/issues/239)
+      * 负载均衡改进：
+        * 检查负载均衡状态：[进行中](https://github.com/XiaoMi/pegasus/issues/237)
+        * SSD盘分布均衡
+        * 机架感知
       * Server端连接数限制
-      * MetaServer中增加ReplicaServer白名单机制
+      * MetaServer中增加ReplicaServer白名单机制：[进行中](https://github.com/XiaoMi/pegasus/issues/238)
     * 客户端：
       * 版本协商
       * 支持DNS寻址
@@ -28,6 +32,7 @@
     * 细粒度统计与成本分摊：读写次数、数据量、报表、服务质量、机器利用率
       * RocksDB统计信息：[内存使用](https://github.com/XiaoMi/pegasus/pull/212)
       * CPU与磁盘使用：[falcon收集](https://github.com/XiaoMi/pegasus/pull/211/files)
+      * Capacity Unit统计：[进行中](https://github.com/XiaoMi/pegasus/issues/235)
   * 性能优化
     * 寻找性能瓶颈：perf+flamegraph工具
     * 支持配置不同的备份数量：[进行中](https://github.com/XiaoMi/pegasus/issues/207)
