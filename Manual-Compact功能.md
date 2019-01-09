@@ -120,6 +120,10 @@ Options:
                               skip or force, default is skip
                               more details: https://github.com/facebook/rocksdb/wiki/Manual-Compaction
 
+  --max_concurrent_running_count <num>
+                              max concurrent running count limit, should be positive integer.
+                              if not set, means no limit.
+
 for example:
 
   1) Start once type manual compact with default options:
