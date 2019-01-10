@@ -126,3 +126,5 @@ manual_compact.once.bottommost_level_compaction | string | force \| skip | force
 manual_compact.periodic.trigger_time | string | 特定格式 | 3:00,5:00 | [Manual-Compact](Manual-Compact功能) | 1.8.1
 manual_compact.periodic.target_level | int | -1 \| >=1 | 2 | [Manual-Compact](Manual-Compact功能) | 1.8.1
 manual_compact.periodic.bottommost_level_compaction | string | force \| skip | force | [Manual-Compact](Manual-Compact功能) | 1.8.1
+rocksdb.checkpoint.reserve_min_count | int | >=1 | 2 | [Rocksdb-Checkpoint管理](资源管理#Rocksdb-Checkpoint管理) | 1.11.3
+rocksdb.checkpoint.reserve_time_seconds | int | >=0 | 600 | [Rocksdb-Checkpoint管理](资源管理#Rocksdb-Checkpoint管理) | 1.11.3
