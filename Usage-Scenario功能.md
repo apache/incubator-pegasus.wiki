@@ -7,6 +7,8 @@
 * [应用示例](#应用示例)
 ***
 
+注：Usage Scenario功能从[1.8.1版本](https://github.com/XiaoMi/pegasus/releases/tag/v1.8.1)开始支持。
+
 # 原理
 Usage Scenario功能，是指对于Pegasus的表，可以指定其使用场景。针对不同的场景，通过优化底层RocksDB的配置，以获得更好的读写性能。
 
