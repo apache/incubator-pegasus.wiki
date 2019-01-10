@@ -5,7 +5,7 @@
   * [set_app_envs](#set_app_envs)
   * [del_app_envs](#del_app_envs)
   * [clear_app_envs](#clear_app_envs)
-* [环境变量列表](#环境变量列表)
+* [支持列表](#支持列表)
 ***
 
 # 功能目标
@@ -110,9 +110,19 @@ deleted keys:
 get app envs succeed, count = 0
 ```
 
-# 环境变量列表
+# 支持列表
 
-key name | value type | value示例 | value约束 | 功能说明 | 支持版本
+key名称 | value类型 | value约束 | value示例 | 功能说明 | 支持版本
 -- | -- | -- | -- | -- | --
-replica.deny_client_write | bool | true | true/false | 拒绝写请求 | 1.11.2
-replica.write_throttling | string | 1000\*delay\*100 | 特定格式 | [流量控制#表级流控](流量控制#表级流控) | 1.11.2
+rocksdb.usage_scenario | string | normal \| prefer_write \| bulk_load | bulk_load | [Usage-Scenario](Usage-Scenario功能) | 1.8.1
+replica.deny_client_write | bool | true \| false | true | 拒绝写请求 | 1.11.2
+replica.write_throttling | string | 特定格式 | 1000\*delay\*100 | [流量控制#表级流控](流量控制#表级流控) | 1.11.2
+default_ttl | int | >=0 | 86400 | [表级TTL](TTL#表级TTL) | 1.11.2
+manual_compact.disabled | bool | true \| false | true | [Manual-Compact](Manual-Compact功能) | 1.9.0
+manual_compact.max_concurrent_running_count | int | >=0 | 10 | [Manual-Compact](Manual-Compact功能) | 1.11.3
+manual_compact.once.trigger_time | int | Unix Timestamp in Seconds | 1547091115 | [Manual-Compact](Manual-Compact功能) | 1.8.1
+manual_compact.once.target_level | int | -1 \| >=1 | 2 | [Manual-Compact](Manual-Compact功能) | 1.8.1
+manual_compact.once.bottommost_level_compaction | string | force \| skip | force | [Manual-Compact](Manual-Compact功能) | 1.8.1
+manual_compact.periodic.trigger_time | string | 特定格式 | 3:00,5:00 | [Manual-Compact](Manual-Compact功能) | 1.8.1
+manual_compact.periodic.target_level | int | -1 \| >=1 | 2 | [Manual-Compact](Manual-Compact功能) | 1.8.1
+manual_compact.periodic.bottommost_level_compaction | string | force \| skip | force | [Manual-Compact](Manual-Compact功能) | 1.8.1
