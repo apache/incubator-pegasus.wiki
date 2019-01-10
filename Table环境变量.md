@@ -5,6 +5,7 @@
   * [set_app_envs](#set_app_envs)
   * [del_app_envs](#del_app_envs)
   * [clear_app_envs](#clear_app_envs)
+* [环境变量列表](#环境变量列表)
 ***
 
 # 功能目标
@@ -108,3 +109,9 @@ deleted keys:
 >>> get_app_envs
 get app envs succeed, count = 0
 ```
+
+# 环境变量列表
+
+key name | value type | value示例 | value约束 | 功能说明 | 支持版本
+-- | -- | -- | -- | -- | --
+replica.write_throttling | string | 1000\*delay\*100,2000\*reject\*200 | 特定格式 | 参见[流量控制#表级流控](流量控制#表级流控) | >=1.11.2
