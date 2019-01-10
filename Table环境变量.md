@@ -114,4 +114,5 @@ get app envs succeed, count = 0
 
 key name | value type | value示例 | value约束 | 功能说明 | 支持版本
 -- | -- | -- | -- | -- | --
-replica.write_throttling | string | 1000\*delay\*100,2000\*reject\*200 | 特定格式 | [流量控制#表级流控](流量控制#表级流控) | >=1.11.2
+replica.deny_client_write | bool | true | true/false | 拒绝写请求 | 1.11.2
+replica.write_throttling | string | 1000\*delay\*100 | 特定格式 | [流量控制#表级流控](流量控制#表级流控) | 1.11.2
