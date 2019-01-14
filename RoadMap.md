@@ -10,8 +10,8 @@
       * Server端连接数限制：[进行中](https://github.com/XiaoMi/pegasus/issues/255)
       * MetaServer中增加ReplicaServer白名单机制：[进行中](https://github.com/XiaoMi/pegasus/issues/238)
     * 客户端：
-      * 版本协商
-      * 支持DNS寻址
+      * 版本协商：[进行中](https://github.com/XiaoMi/pegasus/issues/256)
+      * 支持DNS寻址：[进行中](https://github.com/XiaoMi/pegasus-java-client/issues/30)
     * Geo功能支持：[已完成](https://github.com/XiaoMi/pegasus/issues/59)
     * 表级默认TTL：[已完成](https://github.com/XiaoMi/pegasus/pull/202)
     * Redis适配：MGET、容器支持
@@ -42,10 +42,10 @@
     * 优化aio写数据过程中的memory copy：[已完成](https://github.com/XiaoMi/rdsn/pull/203)
     * 服务端支持zstd/lz4压缩算法：[已完成](https://github.com/XiaoMi/pegasus/pull/217)
     * 服务端支持按level配置不同的压缩算法：[已完成](https://github.com/XiaoMi/pegasus/pull/243)
-    * 服务端支持表级配置+动态修改压缩算法
-    * 客户端支持warmup功能
-    * 客户端支持backup request以优化长尾问题
-    * 优化跨机房同步延迟 
+    * 服务端支持表级配置+动态修改压缩算法：[进行中](https://github.com/XiaoMi/pegasus/issues/236)
+    * 客户端支持warmup功能：[进行中](https://github.com/XiaoMi/pegasus-java-client/issues/26)
+    * 客户端支持backup request以优化长尾问题：[进行中](https://github.com/XiaoMi/pegasus/issues/251)
+    * 优化跨机房同步延迟
     * 移除shared log
     * 替换PacificA协议为Raft
     * batch write优化
