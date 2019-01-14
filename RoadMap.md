@@ -7,7 +7,7 @@
         * 检查负载均衡状态：[进行中](https://github.com/XiaoMi/pegasus/issues/237)
         * SSD盘分布均衡
         * 机架感知
-      * Server端连接数限制
+      * Server端连接数限制：[进行中](https://github.com/XiaoMi/pegasus/issues/255)
       * MetaServer中增加ReplicaServer白名单机制：[进行中](https://github.com/XiaoMi/pegasus/issues/238)
     * 客户端：
       * 版本协商
