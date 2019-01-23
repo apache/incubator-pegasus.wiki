@@ -75,6 +75,7 @@
   * ETL工具
     * 完善DataX工具：[考虑中](https://github.com/XiaoMi/pegasus/issues/144)
     * 数据快速批量导入：[考虑中](https://github.com/XiaoMi/pegasus/issues/139)
+    * 读冷备份数据的离线Reader：[考虑中](https://github.com/XiaoMi/pegasus/issues/264)
   * 业务申请与运维的自动化
     * 测试集群上线公司内部融合云：已完成
     * 运维事务交给SER：机器初始化、集群部署、集群升级、扩容缩容
