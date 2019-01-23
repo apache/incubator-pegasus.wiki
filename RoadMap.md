@@ -50,7 +50,7 @@
     * 替换PacificA协议为Raft
     * batch write优化
     * rocksdb调优
-    * 写放大优化(WiscKey&HashKV)
+    * 写放大优化(WiscKey&HashKV)：[考虑中](https://github.com/XiaoMi/pegasus/issues/265)
     * 锁使用分析与优化
     * learn过程优化
     * bulk load优化
