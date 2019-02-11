@@ -4,7 +4,7 @@
       * DDD（三备份Dead状态）诊断功能：[已完成](https://github.com/XiaoMi/rdsn/issues/80)
       * 修复failure detection的bug：[已完成](https://github.com/XiaoMi/pegasus/issues/239)
       * 负载均衡改进：
-        * 检查负载均衡状态：[进行中](https://github.com/XiaoMi/pegasus/issues/237)
+        * 检查负载均衡状态：[已完成](https://github.com/XiaoMi/pegasus/issues/237)
         * SSD盘分布均衡：[进行中](https://github.com/XiaoMi/pegasus/issues/261)
         * 机架感知
       * Server端连接数限制：[进行中](https://github.com/XiaoMi/pegasus/issues/255)
