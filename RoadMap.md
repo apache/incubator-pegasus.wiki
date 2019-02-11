@@ -45,7 +45,7 @@
     * 服务端支持表级配置+动态修改压缩算法：[进行中](https://github.com/XiaoMi/pegasus/issues/236)
     * 客户端支持warmup功能：[进行中](https://github.com/XiaoMi/pegasus-java-client/issues/26)
     * 客户端支持backup request以优化长尾问题：[进行中](https://github.com/XiaoMi/pegasus/issues/251)
-    * 优化跨机房同步延迟
+    * 优化跨机房同步延迟：[进行中](https://github.com/XiaoMi/rdsn/issues/210)
     * 移除shared log
     * 替换PacificA协议为Raft
     * batch write优化
