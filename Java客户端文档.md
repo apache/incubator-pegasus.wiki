@@ -26,6 +26,7 @@
     * [batchMultiDel2](#batchmultidel2)
     * [incr](#incr)
     * [checkAndSet](#checkandset)
+    * [checkAndMutate](#checkAndMutate)
     * [compareExchange](#compareexchange)
     * [ttl](#ttl)
     * [exist](#exist)
