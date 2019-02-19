@@ -5,7 +5,7 @@
   * [整体流程](#整体流程)
   * [Partition-Split过程中的读写](#Partition-Split过程中的读写)
   * [为什么需要指定partition个数](#为什么需要指定partition个数)
-  * [如何过滤无效数据](#如何过滤无效数据)
+  * [如何删除无效数据](#如何删除无效数据)
   * [Partition-Split与热点问题](#Partition-Split与热点问题)
 * [操作示例](操作示例)
   * [执行Partition-Split](执行Partition-Split)
@@ -35,6 +35,7 @@ partition split过程可分为以下几个步骤：
 4. 当一个group中的所有child partition就绪后，primary给meta server发送注册child partition的请求
 5. meta server注册child partition
 6. 所有child partition被注册完成后，split过程结束
+7. 清理无效数据，详见[如何删除无效数据](#如何删除无效数据)
 
 ## Partition-Split过程中的读写
 在partition split过程中，读写流程可保持正常进行，在注册child partition期间有短暂拒绝服务。
@@ -44,8 +45,8 @@ partition split过程可分为以下几个步骤：
 ## 为什么需要指定partition个数
 由于partition split功能不能取消，且没有减小partition的功能，因此执行partition split需谨慎，虽然目前单次split只能使partition个数翻倍，但仍需指定partition count，这是为了防止client多次重试这个非幂等操作导致partition个数非预期增大。
 
-## 如何过滤无效数据
-执行partition split前需要保证磁盘空间可用超过50%，因为split操作首先需要对每个partition进行复制，在split完成后，pegasus会通过rocksdb提供的filter功能在后台删除split造成的无效数据。若磁盘资源紧张或者希望尽快删除无效数据，可在集群CPU空闲期间执行manual_compact功能，手动触发filter，命令详情参见[使用示例](使用示例)。
+## 如何删除无效数据
+执行partition split前需要保证磁盘空间可用超过50%，内存可用充足，因为split操作首先需要对每个partition进行复制，在split完成后，pegasus会通过rocksdb提供的filter功能在后台删除split造成的无效数据。若磁盘资源紧张或者希望尽快删除无效数据，可在集群CPU空闲期间执行manual_compact功能，手动触发filter，命令详情参见[使用示例](使用示例)。
 
 ## Partition-Split与热点问题
 split功能主要是为了保障在数据量非预期增长情况下的服务质量，并不能完全解决单个partition过热的问题，pegasus的数据模式是hash分片，在split完成后流量并不能保障是被平分在两个partition上，这个是依赖于用户的hashkey决定的，只能说可以缓解热点问题，并且partition split是表级命令，暂时不支持针对单个partition的partition split。
@@ -102,4 +103,4 @@ list app split_table succeed
 
 ## 手动触发Manual-Compact
 关于Manual compact详情可参见[Manual compact功能](https://github.com/XiaoMi/pegasus/wiki/Manual-Compact%E5%8A%9F%E8%83%BD)，在集群CPU空闲时进行操作，建议命令示例如下：
-`./scripts/pegasus_manual_compact.sh -c <meta_list> -a <table_name> --bottommost_level_compaction force` 
+`./scripts/pegasus_manual_compact.sh -c <meta_list> -a <table_name>` 
