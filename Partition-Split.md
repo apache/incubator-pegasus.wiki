@@ -7,11 +7,11 @@
   * [为什么需要指定partition个数](#为什么需要指定partition个数)
   * [如何删除无效数据](#如何删除无效数据)
   * [Partition-Split与热点问题](#Partition-Split与热点问题)
-* [操作示例](操作示例)
-  * [执行Partition-Split](执行Partition-Split)
-  * [Partition-Split过程中](Partition-Split过程中)
-  * [Partition-Split完成](Partition-Split完成)
-  * [手动触发Manual-Compact](手动触发Manual-Compact)
+* [操作示例](#操作示例)
+  * [执行Partition-Split](#执行Partition-Split)
+  * [Partition-Split过程中](#Partition-Split过程中)
+  * [Partition-Split完成](#Partition-Split完成)
+  * [手动触发Manual-Compact](#手动触发Manual-Compact)
 
 # 功能简介
 在pegasus中，表的partition个数是在创建时指定的，并且不会动态改变，但随着数据量不断增大，可能出现partition数据过大的情况，这样可能会导致读写效率下降，因此需要人工增大partition个数来保障服务质量。
