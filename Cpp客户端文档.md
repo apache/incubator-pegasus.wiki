@@ -15,7 +15,7 @@
      * [multi_get_sortkeys](#multi_get_sortkeys)
      * [async_multi_get_sortkeys](#async_multi_get_sortkeys)
      * [exist](#exist)
-     * [async_exist](#async_exist)
+     * [sortkey_count](#sortkey_count)
      * [del](#del)
      * [async_del](#async_del)
      * [multi_del](#multi_del)
@@ -514,8 +514,8 @@ Cpp客户端提供两种接口，异步API 和 同步API，同步API是基于异
                       internal_info *info = NULL) = 0;
 ```
 
-### async_exist
-异步判断单条数据是否存在
+### sortkey_count
+统计hashkey下面的sortkey个数
 ```
     ///
     /// \brief sortkey_count
