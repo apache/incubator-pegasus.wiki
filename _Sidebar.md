@@ -43,6 +43,7 @@
 * [Partition-Split](Partition-Split)
 * [跨机房同步](跨机房同步)
 * [运维经验](运维经验)
+* [诊断与恢复](诊断与恢复)
 
 # ETL支持
 * [Table迁移](Table迁移)
