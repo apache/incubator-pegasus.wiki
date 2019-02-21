@@ -237,10 +237,11 @@ Usage:
 
 关于负载均衡的详细文档，请参考[负载均衡](负载均衡)。
 
-## 元数据恢复
+## 数据恢复
 | 子命令 | 功能 
 | ----- | ---- | 
-| recover | 启动元数据恢复流程，通过向ReplicaServer收集和学习，重新构建Zookeeper上的元数据信息
+| recover | 启动数据恢复流程，通过向ReplicaServer收集和学习，重新构建Zookeeper上的元数据信息
+| ddd_diagnose | 诊断三个dead分区
 
 关于元数据恢复的详细文档，请参考[元数据恢复](元数据恢复)。
 
@@ -264,4 +265,3 @@ Usage:
 | sst_dump | 使用RocksDB的```sst_dump```工具，将rocksdb的二进制sstable数据转换为可读的文本数据
 | mlog_dump | 将Pegasus的二进制commit log数据转换为可读的文本数据
 | local_get | 从本地数据库获取值(原来的调试工具)
-| ddd_diagnose | 诊断三个dead分区
