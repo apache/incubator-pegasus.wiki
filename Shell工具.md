@@ -66,6 +66,7 @@ Usage:
         use                    [app_name]
         escape_all             [true|false]
         timeout                [time_in_ms]
+        cc_command             [cluster_name]
         hash                   <hash_key> <sort_key>
         set                    <hash_key> <sort_key> <value> [ttl_in_seconds]
         multi_set              <hash_key> <sort_key> <value> [sort_key value...]
@@ -92,6 +93,13 @@ Usage:
                                [int_less|int_less_or_equal|int_equal|int_greater_or_equal|int_greater]
                                [-o|--check_operand str] [-s|--set_sort_key str] [-v|--set_value str]
                                [-l|--set_value_ttl_seconds num] [-r|--return_check_value]
+        check_and_mutate       [-c|--check_sort_key str]
+                               [-t|--check_type not_exist|not_exist_or_empty|exist|not_empty]
+                               [match_anywhere|match_prefix|match_postfix]
+                               [bytes_less|bytes_less_or_equal|bytes_equal|bytes_greater_or_equal|bytes_greater] 
+                               [int_less|int_less_or_equal|int_equal|int_greater_or_equal|int_greater]
+                               [-o|--check_operand str]
+                               [-r|--return_check_value]
         exist                  <hash_key> <sort_key>
         count                  <hash_key>
         ttl                    <hash_key> <sort_key>
@@ -125,6 +133,8 @@ Usage:
         sst_dump               [--command=check|scan|none|raw] <--file=data_dir_OR_sst_file>
                                [--from=user_key] [--to=user_key] [--read_num=num] [--show_properties]
         mlog_dump              <-i|--input log_dir> [-o|--output file_name] [-d|--detailed]
+        ddd_diagnose           [-g|--gpid appid|appid.pidx] [-d|--diagnose] [-a|--auto_diagnose]
+                               [-s|--skip_prompt] [-o|--output file_name]
         recover                [-f|--node_list_file file_name] [-s|--node_list_str str]
                                [-w|--wait_seconds num] [-b|--skip_bad_nodes]
                                [-l|--skip_lost_partitions] [-o|--output file_name]
@@ -165,6 +175,7 @@ Usage:
 | use | 指定当前使用的表，有的子命令在使用前需要先指定表，譬如数据操作类命令
 | escape_all | 输出字节类数据时，选择将"所有字符"转换为十六进制编码还是仅将"不可见字符"转换为十六进制编码，默认为后者
 | timeout | 数据操作的默认超时时间
+| cc_command | 改变至特定的集群
 
 ## 节点管理
 | 子命令 | 功能 
@@ -205,9 +216,11 @@ Usage:
 | multi_del_range | 通过指定SortKey的查询范围和过滤条件，删除同一HashKey下的多条数据
 | incr | [原子增减操作](单行原子操作#原子增减)
 | check_and_set | [原子CAS操作](单行原子操作#cas操作)
+| check_and_mutate | [原子CAS扩展版本](Java客户端文档#checkAndMutate)
 | exist | 查询某条数据是否存在
 | count | 获取同一HashKey下的SortKey的个数
 | ttl | 查询某条数据的TTL（Time To Live）时间，返回剩余的live时间，单位为秒；返回Infinite表示没有TTL限制
+| hash | 计算键值的哈希值
 | hash_scan | 逐条扫描同一HashKey下的数据，可指定SortKey的查询范围和过滤条件，结果按照SortKey排序
 | full_scan | 对表进行全扫描，可指定HashKey和SortKey的查询范围和过滤条件，同一HashKey的结果按照SortKey排序，HashKey之间无顺序保证
 | copy_data | 将一个表的数据逐条插入到另外一个表，源表通过```use```命令指定，目标表通过```-c```和```-a```命令执行，目标表可以在另外一个集群，详细用法参见[Table迁移](Table迁移#copy_data迁移)
@@ -240,6 +253,7 @@ Usage:
 | disable_backup_policy | 禁用冷备份策略
 | enable_backup_policy | 启用冷备份策略
 | restore_app | 从冷备份中恢复表
+| query_backup_policy | 查询备份策略和上次备份信息
 | query_restore_status | 查询冷备份恢复进度
 
 关于冷备份的详细文档，请参考[冷备份](冷备份)。
@@ -249,3 +263,5 @@ Usage:
 | ----- | ---- | 
 | sst_dump | 使用RocksDB的```sst_dump```工具，将rocksdb的二进制sstable数据转换为可读的文本数据
 | mlog_dump | 将Pegasus的二进制commit log数据转换为可读的文本数据
+| local_get | 从本地数据库获取值(原来的调试工具)
+| ddd_diagnose | 诊断三个dead分区
