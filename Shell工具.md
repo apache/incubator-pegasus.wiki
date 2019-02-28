@@ -39,7 +39,7 @@ Options for subcommand 'shell':
 
 # 工具使用
 
-Shell工具采用子命令模式，进入子命令模式执行```help```后会显示帮助文档。（注：根据版本不同命令会有区别，以下为1.10.0版本）。对于每个子命令，也可以通过```-h```选项获取该子命令的帮助信息。
+Shell工具采用子命令模式，进入子命令模式执行```help```后会显示帮助文档。（注：根据版本不同命令会有区别，以下为1.11.3版本）。对于每个子命令，也可以通过```-h```选项获取该子命令的帮助信息。
 
 ```
 Usage:
@@ -48,9 +48,10 @@ Usage:
         cluster_info           
         app                    <app_name> [-d|--detailed] [-o|--output file_name]
         app_disk               <app_name> [-d|--detailed] [-o|--output file_name]
-        ls                     [-a|-all] [-d|--detailed] [-o|--output file_name]
-                               [-s|--status all|available|creating|dropping|dropped]
-        nodes                  [-d|--detailed] [-o|--output file_name]
+        ls                     [-a|-all] [-d|--detailed] [-j|--json_pretty]
+                               [-o|--output file_name][-s|--status all|available|creating|dropping|dropped]
+        nodes                  [-d|--detailed] [-j|--json_pretty] [-r|--resolve_ip]
+                               [-u|--resource_usage][-o|--output file_name]
                                [-s|--status all|alive|unalive]
         create                 <app_name> [-p|--partition_count num] [-r|--replica_count num]
                                [-e|--envs k1=v1,k2=v2...]
@@ -64,9 +65,9 @@ Usage:
                                <-p|--type ASSIGN_PRIMARY|ADD_SECONDARY|DOWNGRADE_TO_INACTIVE...>
                                <-t|--target node_to_exec_command> <-n|--node node_to_be_affected>
         use                    [app_name]
+        cc                     [cluster_name]
         escape_all             [true|false]
         timeout                [time_in_ms]
-        cc_command             [cluster_name]
         hash                   <hash_key> <sort_key>
         set                    <hash_key> <sort_key> <value> [ttl_in_seconds]
         multi_set              <hash_key> <sort_key> <value> [sort_key value...]
@@ -93,13 +94,12 @@ Usage:
                                [int_less|int_less_or_equal|int_equal|int_greater_or_equal|int_greater]
                                [-o|--check_operand str] [-s|--set_sort_key str] [-v|--set_value str]
                                [-l|--set_value_ttl_seconds num] [-r|--return_check_value]
-        check_and_mutate       [-c|--check_sort_key str]
+        check_and_mutate       <hash_key> [-c|--check_sort_key str]
                                [-t|--check_type not_exist|not_exist_or_empty|exist|not_empty]
                                [match_anywhere|match_prefix|match_postfix]
-                               [bytes_less|bytes_less_or_equal|bytes_equal|bytes_greater_or_equal|bytes_greater] 
+                               [bytes_less|bytes_less_or_equal|bytes_equal|bytes_greater_or_equal|bytes_greater]
                                [int_less|int_less_or_equal|int_equal|int_greater_or_equal|int_greater]
-                               [-o|--check_operand str]
-                               [-r|--return_check_value]
+                               [-o|--check_operand str] [-r|--return_check_value]
         exist                  <hash_key> <sort_key>
         count                  <hash_key>
         ttl                    <hash_key> <sort_key>
@@ -116,25 +116,40 @@ Usage:
                                [-z|--batch_size num] [-n|--max_count num] [-t|--timeout_ms num]
                                [-d|--detailed] [-i|--no_value] [-p|--partition num]
         copy_data              <-c|--target_cluster_name str> <-a|--target_app_name str>
-                               [-s|--max_split_count num] [-b|--max_batch_count num]
-                               [-t|--timeout_ms num] [-g|--geo_data]
-        clear_data             [-f|--force] [-s|--max_split_count num] [-b|--max_batch_count num]
-                               [-t|--timeout_ms num]
-        count_data             [-s|--max_split_count num] [-b|--max_batch_count num]
-                               [-t|--timeout_ms num] [-z|--stat_size] [-c|--top_count num]
-                               [-r|--run_seconds num]
+                               [-p|--partition num] [-b|--max_batch_count num] [-t|--timeout_ms num]
+                               [-h|--hash_key_filter_type anywhere|prefix|postfix]
+                               [-x|--hash_key_filter_pattern str]
+                               [-s|--sort_key_filter_type anywhere|prefix|postfix]
+                               [-y|--sort_key_filter_pattern str]
+                               [-v|--value_filter_type anywhere|prefix|postfix]
+                               [-z|--value_filter_pattern str] [-n|--no_overwrite] [-i|--no_value]
+                               [-g|--geo_data]
+        clear_data             [-p|--partition num] [-b|--max_batch_count num] [-t|--timeout_ms num]
+                               [-h|--hash_key_filter_type anywhere|prefix|postfix]
+                               [-x|--hash_key_filter_pattern str]
+                               [-s|--sort_key_filter_type anywhere|prefix|postfix]
+                               [-y|--sort_key_filter_pattern str]
+                               [-v|--value_filter_type anywhere|prefix|postfix]
+                               [-z|--value_filter_pattern str] [-f|--force]
+        count_data             [-p|--partition num] [-b|--max_batch_count num] [-t|--timeout_ms num]
+                               [-h|--hash_key_filter_type anywhere|prefix|postfix]
+                               [-x|--hash_key_filter_pattern str]
+                               [-s|--sort_key_filter_type anywhere|prefix|postfix]
+                               [-y|--sort_key_filter_pattern str]
+                               [-v|--value_filter_type anywhere|prefix|postfix]
+                               [-z|--value_filter_pattern str] [-d|--diff_hash_key] [-a|--stat_size]
+                               [-n|--top_count num] [-r|--run_seconds num]
         remote_command         [-t all|meta-server|replica-server] [-l ip:port,ip:port...] <command>
                                [arguments...]
         server_info            [-t all|meta-server|replica-server] [-l ip:port,ip:port...]
         server_stat            [-t all|meta-server|replica-server] [-l ip:port,ip:port...]
-        app_stat               [-a|--app_name str] [-o|--output file_name]
+        app_stat               [-a|--app_name str] [-q|--only_qps] [-u|--only_usage]
+                               [-o|--output file_name]
         flush_log              [-t all|meta-server|replica-server] [-l ip:port,ip:port...]
         local_get              <db_path> <hash_key> <sort_key>
         sst_dump               [--command=check|scan|none|raw] <--file=data_dir_OR_sst_file>
                                [--from=user_key] [--to=user_key] [--read_num=num] [--show_properties]
         mlog_dump              <-i|--input log_dir> [-o|--output file_name] [-d|--detailed]
-        ddd_diagnose           [-g|--gpid appid|appid.pidx] [-d|--diagnose] [-a|--auto_diagnose]
-                               [-s|--skip_prompt] [-o|--output file_name]
         recover                [-f|--node_list_file file_name] [-s|--node_list_str str]
                                [-w|--wait_seconds num] [-b|--skip_bad_nodes]
                                [-l|--skip_lost_partitions] [-o|--output file_name]
@@ -156,8 +171,10 @@ Usage:
         get_app_envs           
         set_app_envs           <key> <value> [key value...]
         del_app_envs           <key> [key...]
-        clear_app_envs         <-a|--all> <-p|--prefix str>
-        exit     
+        clear_app_envs         [-a|--all] [-p|--prefix str]
+        ddd_diagnose           [-g|--gpid appid|appid.pidx] [-d|--diagnose] [-a|--auto_diagnose]
+                               [-s|--skip_prompt] [-o|--output file_name]
+        exit              
 ```
 
 由于子命令很多，为了方便使用，我们根据功能不同进行分类。
@@ -169,13 +186,17 @@ Usage:
 | version | 获取版本信息
 | exit | 退出shell工具，等同于输入"Ctrl-D"
 
+### help
+### version
+### exit
+
 ## 全局属性
 | 子命令 | 功能 
 | ----- | ---- | 
+| cc | change cluster，改变当前使用的集群
 | use | 指定当前使用的表，有的子命令在使用前需要先指定表，譬如数据操作类命令
 | escape_all | 输出字节类数据时，选择将"所有字符"转换为十六进制编码还是仅将"不可见字符"转换为十六进制编码，默认为后者
 | timeout | 数据操作的默认超时时间
-| cc_command | 改变至特定的集群
 
 ## 节点管理
 | 子命令 | 功能 
