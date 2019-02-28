@@ -183,12 +183,17 @@ Usage:
 | 子命令 | 功能 
 | ----- | ---- | 
 | help | 获取帮助信息
-| version | 获取版本信息
-| exit | 退出shell工具，等同于输入"Ctrl-D"
+| version | 获取Shell工具的版本信息
+| exit | 退出shell工具，等同于输入"Ctrl-C"或者"Ctrl-D"
 
 ### help
+获取帮助信息。
+
 ### version
+获取Shell工具的版本信息。
+
 ### exit
+退出shell工具，等同于输入"Ctrl-C"或者"Ctrl-D"。
 
 ## 全局属性
 | 子命令 | 功能 
@@ -197,6 +202,23 @@ Usage:
 | use | 指定当前使用的表，有的子命令在使用前需要先指定表，譬如数据操作类命令
 | escape_all | 输出字节类数据时，选择将"所有字符"转换为十六进制编码还是仅将"不可见字符"转换为十六进制编码，默认为后者
 | timeout | 数据操作的默认超时时间
+
+### cc
+change cluster，改变当前使用的集群。
+
+用法：
+```
+USAGE:  cc                     [cluster_name]
+```
+
+说明：
+* 指定的集群名必须在`src/shell/config.ini`配置文件的[pegasus.clusters]配置段中可以找到。
+* 你可以在[pegasus.clusters]配置段中设置多个集群。
+
+示例：
+```
+>>> cc my_cluster
+```
 
 ## 节点管理
 | 子命令 | 功能 
