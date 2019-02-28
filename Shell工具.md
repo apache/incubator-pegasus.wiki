@@ -53,11 +53,10 @@ Usage:
         cluster_info           
         app                    <app_name> [-d|--detailed] [-o|--output file_name]
         app_disk               <app_name> [-d|--detailed] [-o|--output file_name]
-        ls                     [-a|-all] [-d|--detailed] [-j|--json_pretty]
-                               [-o|--output file_name][-s|--status all|available|creating|dropping|dropped]
-        nodes                  [-d|--detailed] [-j|--json_pretty] [-r|--resolve_ip]
-                               [-u|--resource_usage][-o|--output file_name]
-                               [-s|--status all|alive|unalive]
+        ls                     [-a|-all] [-d|--detailed] [-o|--output file_name]
+                               [-s|--status all|available|creating|dropping|dropped]
+        nodes                  [-d|--detailed] [-r|--resolve_ip] [-u|--resource_usage]
+                               [-o|--output file_name] [-s|--status all|alive|unalive]
         create                 <app_name> [-p|--partition_count num] [-r|--replica_count num]
                                [-e|--envs k1=v1,k2=v2...]
         drop                   <app_name> [-r|--reserve_seconds num]
@@ -95,49 +94,6 @@ Usage:
         check_and_set          <hash_key> [-c|--check_sort_key str]
                                [-t|--check_type not_exist|not_exist_or_empty|exist|not_empty]
                                [match_anywhere|match_prefix|match_postfix]
-                               [bytes_less|bytes_less_or_equal|bytes_equal|bytes_greater_or_equal|bytes_greater]
-                               [int_less|int_less_or_equal|int_equal|int_greater_or_equal|int_greater]
-                               [-o|--check_operand str] [-s|--set_sort_key str] [-v|--set_value str]
-                               [-l|--set_value_ttl_seconds num] [-r|--return_check_value]
-        check_and_mutate       <hash_key> [-c|--check_sort_key str]
-                               [-t|--check_type not_exist|not_exist_or_empty|exist|not_empty]
-                               [match_anywhere|match_prefix|match_postfix]
-                               [bytes_less|bytes_less_or_equal|bytes_equal|bytes_greater_or_equal|bytes_greater]
-                               [int_less|int_less_or_equal|int_equal|int_greater_or_equal|int_greater]
-                               [-o|--check_operand str] [-r|--return_check_value]
-        exist                  <hash_key> <sort_key>
-        count                  <hash_key>
-        ttl                    <hash_key> <sort_key>
-        hash_scan              <hash_key> <start_sort_key> <stop_sort_key>
-                               [-a|--start_inclusive true|false] [-b|--stop_inclusive true|false]
-                               [-s|--sort_key_filter_type anywhere|prefix|postfix]
-                               [-y|--sort_key_filter_pattern str] [-o|--output file_name]
-                               [-z|--batch_size num] [-n|--max_count num] [-t|--timeout_ms num]
-                               [-d|--detailed] [-i|--no_value]
-        full_scan              [-h|--hash_key_filter_type anywhere|prefix|postfix]
-                               [-x|--hash_key_filter_pattern str]
-                               [-s|--sort_key_filter_type anywhere|prefix|postfix]
-                               [-y|--sort_key_filter_pattern str] [-o|--output file_name]
-                               [-z|--batch_size num] [-n|--max_count num] [-t|--timeout_ms num]
-                               [-d|--detailed] [-i|--no_value] [-p|--partition num]
-        copy_data              <-c|--target_cluster_name str> <-a|--target_app_name str>
-                               [-p|--partition num] [-b|--max_batch_count num] [-t|--timeout_ms num]
-                               [-h|--hash_key_filter_type anywhere|prefix|postfix]
-                               [-x|--hash_key_filter_pattern str]
-                               [-s|--sort_key_filter_type anywhere|prefix|postfix]
-                               [-y|--sort_key_filter_pattern str]
-                               [-v|--value_filter_type anywhere|prefix|postfix]
-                               [-z|--value_filter_pattern str] [-n|--no_overwrite] [-i|--no_value]
-                               [-g|--geo_data]
-        clear_data             [-p|--partition num] [-b|--max_batch_count num] [-t|--timeout_ms num]
-                               [-h|--hash_key_filter_type anywhere|prefix|postfix]
-                               [-x|--hash_key_filter_pattern str]
-                               [-s|--sort_key_filter_type anywhere|prefix|postfix]
-                               [-y|--sort_key_filter_pattern str]
-                               [-v|--value_filter_type anywhere|prefix|postfix]
-                               [-z|--value_filter_pattern str] [-f|--force]
-        count_data             [-p|--partition num] [-b|--max_batch_count num] [-t|--timeout_ms num]
-                               [-h|--hash_key_filter_type anywhere|prefix|postfix]
                                [-x|--hash_key_filter_pattern str]
                                [-s|--sort_key_filter_type anywhere|prefix|postfix]
                                [-y|--sort_key_filter_pattern str]
@@ -179,7 +135,7 @@ Usage:
         clear_app_envs         [-a|--all] [-p|--prefix str]
         ddd_diagnose           [-g|--gpid appid|appid.pidx] [-d|--diagnose] [-a|--auto_diagnose]
                                [-s|--skip_prompt] [-o|--output file_name]
-        exit              
+        exit  
 ```
 
 由于子命令很多，为了方便使用，我们根据功能不同进行分类。
@@ -255,20 +211,19 @@ USAGE:  cc                     [cluster_name]
 
 用法：
 ```
-USAGE:  ls                     [-a|-all] [-d|--detailed] [-j|--json_pretty]
-                               [-o|--output file_name][-s|--status all|available|creating|dropping|dropped]
+USAGE:  ls                     [-a|-all] [-d|--detailed] [-o|--output file_name]
+                               [-s|--status all|available|creating|dropping|dropped]
 ```
 
 说明：
 * `-a`选项：如果指定，则显示包括已被删除的所有表。
 * `-d`选项：如果指定，则显示各个表的详细信息，主要是partition的健康状况。
-* `-j`选项：如果指定，则以json格式显示结果。
 * `-o`选项：如果指定，则将结果输出到参数所指定的文件中。
 * `-s`选项：如果指定，则只显示符合参数所指定的状态的表。
 
 示例：
 ```
->>> ls -d -j -o ls.txt
+>>> ls -d -o ls.txt
 ```
 
 ## 数据操作
