@@ -11,6 +11,7 @@ Pegasus提供了Shell工具，用于查看集群相关信息，创建/删除表�
     * [cc](#cc)
   * [节点管理](#%E8%8A%82%E7%82%B9%E7%AE%A1%E7%90%86)
   * [表管理](#%E8%A1%A8%E7%AE%A1%E7%90%86)
+    * [ls](#ls)
   * [数据操作](#%E6%95%B0%E6%8D%AE%E6%93%8D%E4%BD%9C)
   * [负载均衡](#%E8%B4%9F%E8%BD%BD%E5%9D%87%E8%A1%A1)
   * [数据恢复](#%E6%95%B0%E6%8D%AE%E6%81%A2%E5%A4%8D)
@@ -248,6 +249,27 @@ USAGE:  cc                     [cluster_name]
 | set_app_envs | 设置表的环境变量，参见[Table环境变量#set_app_envs](Table环境变量#set_app_envs)
 | del_app_envs | 删除表的环境变量，参见[Table环境变量#del_app_envs](Table环境变量#del_app_envs)
 | clear_app_envs | 清理表的环境变量，参见[Table环境变量#clear_app_envs](Table环境变量#clear_app_envs)
+
+### ls
+获取所有表的列表。
+
+用法：
+```
+USAGE:  ls                     [-a|-all] [-d|--detailed] [-j|--json_pretty]
+                               [-o|--output file_name][-s|--status all|available|creating|dropping|dropped]
+```
+
+说明：
+* `-a`选项：如果指定，则显示包括已被删除的所有表。
+* `-d`选项：如果指定，则显示各个表的详细信息，主要是partition的健康状况。
+* `-j`选项：如果指定，则以json格式显示结果。
+* `-o`选项：如果指定，则将结果输出到参数所指定的文件中。
+* `-s`选项：如果指定，则只显示符合参数所指定的状态的表。
+
+示例：
+```
+>>> ls -d -j -o ls.txt
+```
 
 ## 数据操作
 | 子命令 | 功能 
