@@ -196,6 +196,38 @@ USAGE:  use                     [app_name]
 >>> use tmp
 ```
 
+### escape_all
+输出字节类数据时，选择将"所有字符"转换为十六进制编码还是仅将"不可见字符"转换为十六进制编码,默认为后者。
+
+用法：
+```
+USAGE:  escape_all                     [true|false]
+```
+
+说明：
+* 默认为false
+
+示例：
+```
+>>> escape_all true
+```
+
+### timeout
+设置数据操作的默认超时时间,单位ms
+
+用法：
+```
+USAGE:  timeout                     [time_in_ms]
+```
+
+说明：
+* 直接输入timeout可查看当前的超时时间
+
+示例：
+```
+>>> timeout 1000
+```
+
 ## 节点管理
 | 子命令 | 功能 
 | ----- | ---- | 
@@ -205,6 +237,33 @@ USAGE:  use                     [app_name]
 | server_stat | 各节点的统计信息，包含一些关键的统计数据，譬如get和put操作的QPS和延迟、内存和存储使用情况
 | remote_command | 向节点发送**远程命令**，以执行某些特殊操作
 | flush_log | 向节点发送**远程命令**，将最近缓冲区中的日志数据刷出到日志文件中
+
+### cluster_info
+获取集群基本信息,主要包括：meta_servers、replica、zookeeper、balance等基本信息
+
+说明：
+* 
+
+### nodes
+获取节点列表信息，默认以IP地址表示各个节点，并输出基本信息
+
+用法：
+```
+USAGE:  nodes                  [-d|--detailed] [-r|--resolve_ip] [-u|--resource_usage]
+                               [-o|--output file_name] [-s|--status all|alive|unalive]
+```
+
+说明：
+* -d 输出节点的详细信息，如获取各节点的负载情况
+* -r 以域名信息表示该节点，并输出基本信息，如果无法找到节点地址对应域名信息，显示UNRESOLVABLE
+* -u 输出节点资源使用情况
+* -o 输出基本信息到指定文件，默认为当前路径
+* -s 输出某种状态的节点信息，包括all、alive、unalive
+
+示例：
+```
+>>> nodes -s alive
+```
 
 ## 表管理
 | 子命令 | 功能 
