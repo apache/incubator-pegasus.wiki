@@ -181,7 +181,7 @@ USAGE:  cc                     [cluster_name]
 >>> cc my_cluster
 ```
 ### use
-指定当前使用的表，有的子命令在使用前需要先指定表，譬如数据操作类命令
+指定当前使用的表，有的子命令在使用前需要先指定表，譬如数据操作类命令。
 
 用法：
 ```
@@ -189,7 +189,7 @@ USAGE:  use                     [app_name]
 ```
 
 说明：
-* 表必须已经创建才能使用，默认存在tmp表
+* 表必须已经创建才能使用，默认存在tmp表。
 
 示例：
 ```
@@ -205,7 +205,7 @@ USAGE:  escape_all                     [true|false]
 ```
 
 说明：
-* 默认为false
+* 默认为false。
 
 示例：
 ```
@@ -213,7 +213,7 @@ USAGE:  escape_all                     [true|false]
 ```
 
 ### timeout
-设置数据操作的默认超时时间,单位ms
+设置数据操作的默认超时时间,单位ms。
 
 用法：
 ```
@@ -221,7 +221,7 @@ USAGE:  timeout                     [time_in_ms]
 ```
 
 说明：
-* 直接输入timeout可查看当前的超时时间
+* 直接输入timeout可查看当前的超时时间。
 
 示例：
 ```
@@ -239,13 +239,18 @@ USAGE:  timeout                     [time_in_ms]
 | flush_log | 向节点发送**远程命令**，将最近缓冲区中的日志数据刷出到日志文件中
 
 ### cluster_info
-获取集群基本信息,主要包括：meta_servers、replica、zookeeper、balance等基本信息
+获取集群基本信息。
 
 说明：
-* 
+* 集群信息主要主要包含：
+（1）meta_server、zookeeper的节点信息。
+（2）meta_function_level：负载均衡策略。
+（3）balance_operation_count：负载均衡操作统计，包括move_pri、move_pri、copy_sec、total。负载均衡信息参见[负载均衡](负载均衡)。
+（4）primary_replica_count_stddev：
+（5）total_replica_count_stddev：
 
 ### nodes
-获取节点列表信息，默认以IP地址表示各个节点，并输出基本信息
+获取replica节点列表，默认以IP地址表示各个节点，并输出基本信息。
 
 用法：
 ```
@@ -254,15 +259,85 @@ USAGE:  nodes                  [-d|--detailed] [-r|--resolve_ip] [-u|--resource_
 ```
 
 说明：
-* -d 输出节点的详细信息，如获取各节点的负载情况
-* -r 以域名信息表示该节点，并输出基本信息，如果无法找到节点地址对应域名信息，显示UNRESOLVABLE
-* -u 输出节点资源使用情况
-* -o 输出基本信息到指定文件，默认为当前路径
-* -s 输出某种状态的节点信息，包括all、alive、unalive
+* `-d`选项：如果指定，输出节点的详细信息，如获取各节点的负载情况。
+* `-r`选项：如果指定，以域名信息表示该节点，并输出基本信息，如果无法找到节点地址对应域名信息，显示UNRESOLVABLE。
+* `-u`选项：如果指定，输出节点资源使用情况。
+* `-o`选项：如果指定，输出基本信息到指定文件，默认为当前路径。
+* `-s`选项：如果指定，输出某种状态的节点信息，包括all、alive、unalive。
 
 示例：
 ```
 >>> nodes -s alive
+```
+
+### server_info
+各节点的基本信息，主要是节点地址、状态、server版本、启动时间等。
+
+用法：
+```
+USAGE:server_info             [-t all|meta-server|replica-server] [-l ip:port,ip:port...]
+```
+
+说明：
+* `-t`选项：如果指定，则选择输出服务器节点类别的信息，包含all、meta-server、replica-server。
+* `-l`选项：如果指定，则选择输出特定IP地址节点的信息，多个节点使用`，`连接。
+
+示例：
+```
+>>> server_info -t meta-server
+```
+
+### server_stat
+各节点的统计信息，包含一些关键的统计数据，譬如get和put操作的QPS和延迟、内存和存储使用情况。
+
+用法：
+```
+USAGE:server_stat             [-t all|meta-server|replica-server] [-l ip:port,ip:port...]
+```
+
+说明：
+* 选项参数说明同[shell工具-server_info说明](shell工具###server_info)。
+* 主要信息说明：
+（1）
+（2）
+（3）
+
+示例：
+```
+>>> server_stat -t meta-server
+```
+
+### remote_command
+向节点发送远程命令，以执行某些特殊操作。
+
+用法：
+```
+USAGE:remote_command             [-t all|meta-server|replica-server] [-l ip:port,ip:port...] <command>
+```
+
+说明：
+* `-t`、`-l`选项：用于选择特定目标机器，参见[shell工具-server_info说明](shell工具###server_info)。
+* 远程命令详细信息，参见[远程命令]（远程命令）。
+
+示例：
+```
+>>> recommand -t meta-server server-info
+```
+
+### flush_log
+向节点发送远程命令，将最近缓冲区中的日志数据刷出到日志文件中。
+
+用法：
+```
+USAGE:flush_log             [-t all|meta-server|replica-server] [-l ip:port,ip:port...]
+```
+
+说明：
+* `-t`、`-l`选项：用于选择特定目标机器，参见[shell工具-server_info说明](shell工具###server_info)
+
+示例：
+```
+>>> flush_log -t meta-server
 ```
 
 ## 表管理
