@@ -243,11 +243,11 @@ USAGE:  timeout                     [time_in_ms]
 
 说明：
 * 集群信息主要主要包含：
-（1）meta_server、zookeeper的节点信息。
-（2）meta_function_level：负载均衡策略。
-（3）balance_operation_count：负载均衡操作统计，包括move_pri、move_pri、copy_sec、total。负载均衡信息参见[负载均衡](负载均衡)。
-（4）primary_replica_count_stddev：
-（5）total_replica_count_stddev：
+（1）meta_server、zookeeper的节点信息。  
+（2）meta_function_level：负载均衡策略。  
+（3）balance_operation_count：负载均衡操作统计，包括move_pri、move_pri、copy_sec、total。负载均衡信息参见[负载均衡](负载均衡)。  
+（4）primary_replica_count_stddev：  
+（5）total_replica_count_stddev：  
 
 ### nodes
 获取replica节点列表，默认以IP地址表示各个节点，并输出基本信息。
@@ -296,11 +296,11 @@ USAGE:server_stat             [-t all|meta-server|replica-server] [-l ip:port,ip
 ```
 
 说明：
-* 选项参数说明同[shell工具-server_info说明](shell工具###server_info)。
+* 选项参数说明同[server_info说明](shell工具#server_info)。
 * 主要信息说明：
-（1）
-（2）
-（3）
+（1）  
+（2）  
+（3）  
 
 示例：
 ```
@@ -316,7 +316,7 @@ USAGE:remote_command             [-t all|meta-server|replica-server] [-l ip:port
 ```
 
 说明：
-* `-t`、`-l`选项：用于选择特定目标机器，参见[shell工具-server_info说明](shell工具###server_info)。
+* `-t`、`-l`选项：用于选择特定目标机器，参见[server_info说明](shell工具#server_info)。
 * 远程命令详细信息，参见[远程命令]（远程命令）。
 
 示例：
@@ -333,7 +333,7 @@ USAGE:flush_log             [-t all|meta-server|replica-server] [-l ip:port,ip:p
 ```
 
 说明：
-* `-t`、`-l`选项：用于选择特定目标机器，参见[shell工具-server_info说明](shell工具###server_info)
+* `-t`、`-l`选项：用于选择特定目标机器，参见[server_info说明](shell工具#server_info)
 
 示例：
 ```
