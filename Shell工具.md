@@ -333,7 +333,7 @@ USAGE:flush_log             [-t all|meta-server|replica-server] [-l ip:port,ip:p
 ```
 
 说明：
-* `-t`、`-l`选项：用于选择特定目标机器，参见[server_info说明](shell工具#server_info)
+* `-t`、`-l`选项：用于选择特定目标机器，参见[server_info说明](shell工具#server_info)。
 
 示例：
 ```
