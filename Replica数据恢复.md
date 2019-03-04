@@ -18,7 +18,7 @@
 
 可以通过Shell工具的`ls -d`命令查看健康状况，如果`read_unhealthy`的个数大于0，就表示有partition进入了DDD状态。
 
-# DDD诊断
+# DDD诊断工具
 
 从版本[1.11.0](https://github.com/XiaoMi/pegasus/releases/tag/v1.11.0)开始，Pegasus在Shell工具中提供了`ddd_diagnose`命令，以支持DDD自动诊断功能。
 
