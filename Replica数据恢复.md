@@ -29,10 +29,10 @@ ddd_diagnose [-g|--gpid appid|appid.pidx] [-d|--diagnose] [-a|--auto_diagnose]
 ```
 
 参数说明：
-* `-g`：指定app_id或者partition_id，譬如`-g 1`或者`-g 1.3`；如果不指定，则表示对所有表执行操作。
+* `-g`：指定app_id或者partition_id，譬如`-g 1`或者`-g 1.3`；如果不指定，则对所有表执行操作。
 * `-d`：进入诊断模式；如果不指定，则只显示DDD情况，但不进行诊断。
-* `-a`：开启自动诊断，即在保证数据一致性前提下，如果诊断工具能寻找到合适的备份作为该partition的主备份，则自动将其设置为primary replica，完成数据恢复，无需人工干预。
-* `-s`：避免交互模式；如果不指定，则在进行诊断的过程中可能会要求用户输入，以进行选择、确认、或者补充信息。
+* `-a`：开启自动诊断，即在保证数据一致性前提下，如果诊断工具能寻找到合适的备份作为该partition的主备份，则自动将其设置为primary，完成数据恢复，无需人工干预。
+* `-s`：避免交互模式；如果不指定，则在进行诊断的过程中可能会要求用户输入信息，以完成选择、确认、或者信息补充。
 * `-o`：将结果输出到指定文件。
 
 使用示例：
@@ -43,9 +43,9 @@ ddd_diagnose [-g|--gpid appid|appid.pidx] [-d|--diagnose] [-a|--auto_diagnose]
 * 2：该partition在zookeeper上持久化的`ballot`和`last_committed_decree`信息，但是由于持久化不是实时的，该值可能小于实际值。
 * 3：dropped列表，列举曾经服务过该partition的节点的状态信息，重点关注：
   * alive：该节点是否可用。
-  * ballot：该partition在该节点上的replica的`ballot`；如果为-1，表示该partition在该节点上不存在数据。
-  * last_committed：该partition在该节点上的replica的`last_committed_decree`。
-  * last_prepared：该partition在该节点上的replica的`last_prepared_decree`。
+  * ballot：该partition在该节点上replica的实际`ballot`；如果为-1，表示该partition在该节点上不存在数据。
+  * last_committed：该partition在该节点上replica的实际`last_committed_decree`。
+  * last_prepared：该partition在该节点上replica的实际`last_prepared_decree`。
   * 最后如果有`<==`，表示该节点是 最后一个变得不可用（the latest） 还是 倒数第二个变得不可用（the secondary latest）。
 * 4：last_drops列表，记录节点变得不可用的时间顺序。
 * 5：ddd_reason，表示该partition变成DDD状态的原因。
