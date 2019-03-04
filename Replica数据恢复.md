@@ -12,11 +12,11 @@
 * 只有一主可用：此时**不可写**，但是**可读**。
 * 全部不可用：此时**不可读写**。
 
-以上情况中，除了**全部不可用**，其他情况下Peagsus都能自己补充副本，并最终恢复至完全健康状态。
+以上情况中，除了**全部不可用**，其他情况下Peagsus都能自动补充副本，并最终恢复至完全健康状态。但是如果进入全部不可用状态，就需要进行人工干预。你可以通过Shell工具的`ls -d`查看是否有partition进入了全部不可用状态，即`read_unhealthy`个数大于0。
 
 # DDD诊断
 
-什么是DDD？即Dead-Dead-Dead的缩写，意思是某个partition的3个副本都不可用。
+什么是DDD？即Dead-Dead-Dead的缩写，意思是某个partition的3个副本都不可用，即上面所说的全部不可用状态。
 
 从版本[1.11.0](https://github.com/XiaoMi/pegasus/releases/tag/v1.11.0)开始，Pegasus在Shell工具中提供了`ddd_diagnose`命令，以支持DDD自动诊断功能。
 
