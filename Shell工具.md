@@ -413,10 +413,8 @@ USAGE:  ls                     [-a|-all] [-d|--detailed] [-o|--output file_name]
 ## 数据恢复
 | 子命令 | 功能 
 | ----- | ---- | 
-| recover | 启动数据恢复流程，通过向ReplicaServer收集和学习，重新构建Zookeeper上的元数据信息
-| ddd_diagnose | 诊断三个dead分区
-
-关于元数据恢复的详细文档，请参考[元数据恢复](元数据恢复)和[诊断与恢复](诊断与恢复)。
+| recover | 启动数据恢复流程，通过向ReplicaServer收集和学习，重新构建Zookeeper上的元数据信息，参见[元数据恢复](元数据恢复)
+| ddd_diagnose | DDD自动诊断工具，用于恢复所有备份全部不可用的partition，参见[Replica数据恢复](Replica数据恢复)
 
 ## 冷备份管理
 | 子命令 | 功能 
