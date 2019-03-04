@@ -14,7 +14,7 @@
 
 以上情况中，除了**全部不可用的DDD状态**，其他情况下Peagsus都能自动补充副本，并最终恢复至完全健康状态。但是如果partition进入DDD状态，MetaServer就无法对其进行自动恢复，需要进行人工干预。
 
-[这里](https://github.com/XiaoMi/rdsn/issues/80)给出了进入DDD状态的例子。实际上，**只要某个partition进入DDD状态，且LastDrop的最后两个节点中有一个节点无法正常启动，就会进入需要人工干预的DDD状态**。而在线上集群多个节点的起起停停过程中，这种情况是很容易出现的。
+[这个讨论](https://github.com/XiaoMi/rdsn/issues/80)中给出了进入DDD状态的例子。实际上，**只要某个partition进入DDD状态，且LastDrop的最后两个节点中有一个节点无法正常启动，就会进入需要人工干预的DDD状态**。而在线上集群多个节点的起起停停过程中，这种情况是很容易出现的。
 
 可以通过Shell工具的`ls -d`命令查看健康状况，如果`read_unhealthy`的个数大于0，就表示有partition进入了DDD状态。
 
