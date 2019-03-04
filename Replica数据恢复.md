@@ -14,7 +14,7 @@
 
 以上情况中，除了**全部不可用**，其他情况下Peagsus都能自动补充副本，并最终恢复至完全健康状态。但是如果partition进入全部不可用状态，就无法自动恢复，而需要进行人工干预。
 
-你可以通过Shell工具的`ls -d`命令查看，如果`read_unhealthy`的个数大于0，表示有partition进入了全部不可用状态。
+你可以通过Shell工具的`ls -d`命令查看，如果`read_unhealthy`的个数大于0，就表示有partition进入了全部不可用状态。
 
 # DDD诊断
 
@@ -22,6 +22,18 @@
 
 从版本[1.11.0](https://github.com/XiaoMi/pegasus/releases/tag/v1.11.0)开始，Pegasus在Shell工具中提供了`ddd_diagnose`命令，以支持DDD自动诊断功能。
 
+用法：
+```
+ddd_diagnose [-g|--gpid appid|appid.pidx] [-d|--diagnose] [-a|--auto_diagnose]
+             [-s|--skip_prompt] [-o|--output file_name]
+```
+说明：
+* `-g`：指定app_id或者partition_id，譬如`-g 1`或者`-g 1.3`；如果不指定，则表示对所有表执行操作。
+* `-d`：进入诊断模式；如果不指定，则只显示DDD情况，但不进行诊断。
+* `-a`：开启自动诊断，即在保证数据一致性前提下，如果诊断工具能寻找到合适的备份作为该partition的主备份，则自动将其设置为primary replica，完成数据恢复，无需人工干预。
+* `-s`：避免交互模式；如果不指定，则在进行诊断的过程中可能会要求用户输入，以进行选择、确认、或者补充信息。
+* `-o`：将结果输出到指定文件。
 
+推荐用法：`ddd_diagnose -d -a`，即开启自动诊断，但是对于无法自动进行诊断的partition，通过与用户交互的方式来获得人工干预。
 
 
