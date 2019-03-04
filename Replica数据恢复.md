@@ -50,7 +50,7 @@ ddd_diagnose [-g|--gpid appid|appid.pidx] [-d|--diagnose] [-a|--auto_diagnose]
 * 4：last_drops列表，记录节点变得不可用的时间顺序。
 * 5：ddd_reason，表示该partition变成DDD状态的原因。
 * 6：recommanded_primary，诊断工具在保证数据一致性的前提下推荐的新primary；如果无法给出，则为`none`。
-* 7：如果第6步给出了推荐节点，则提示用户采取下一步操作（如果指定了`-a`或者`-s`选项，相当于总是自动选择y）：
+* 7：如果第6步给出了推荐节点，则提示用户采取下一步操作（如果指定了`-a`或者`-s`选项，则不会进入这一步，相当于总是自动选择y）：
   * y：采用该推荐节点作为新的primary。
   * n：不采用该推荐节点，而是让用户选择其他的节点。
   * s：忽略对该partition的诊断。
