@@ -35,7 +35,7 @@ ddd_diagnose [-g|--gpid appid|appid.pidx] [-d|--diagnose] [-a|--auto_diagnose]
 * `-s`：避免交互模式；如果不指定，则在进行诊断的过程中可能会要求用户输入信息，以完成选择、确认、或者信息补充。
 * `-o`：将结果输出到指定文件。
 
-使用示例：
+使用示例（如果看不清楚，请在单独的页面中打开图片）：
 ![ddd-diagnose](https://github.com/XiaoMi/pegasus/blob/master/docs/media-img/ddd-diagnose.png)
 
 上图是使用`ddd_diagnose`命令时的输出，我们通过红色的箭头标识依次进行说明：
