@@ -36,6 +36,7 @@
 * [资源管理](资源管理)
 * [冷备份](冷备份)
 * [元数据恢复](元数据恢复)
+* [Replica数据恢复](Replica数据恢复)
 * [Zookeeper迁移](Zookeeper迁移)
 * [Table软删除](Table软删除)
 * [Table环境变量](Table环境变量)
@@ -43,7 +44,6 @@
 * [Partition-Split](Partition-Split)
 * [跨机房同步](跨机房同步)
 * [运维经验](运维经验)
-* [诊断与恢复](诊断与恢复)
 
 # ETL支持
 * [Table迁移](Table迁移)
