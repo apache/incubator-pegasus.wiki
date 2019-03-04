@@ -46,7 +46,7 @@ ddd_diagnose [-g|--gpid appid|appid.pidx] [-d|--diagnose] [-a|--auto_diagnose]
   * ballot：该partition在该节点上replica的实际`ballot`；如果为-1，表示该partition在该节点上不存在数据。
   * last_committed：该partition在该节点上replica的实际`last_committed_decree`。
   * last_prepared：该partition在该节点上replica的实际`last_prepared_decree`。
-  * 最后如果有`<==`，表示该节点是 最后一个变得不可用（the latest） 还是 倒数第二个变得不可用（the secondary latest）。
+  * 最后如果有`<==`，表示该节点是 **最后一个变得不可用**（the latest） 还是 **倒数第二个变得不可用**（the secondary latest）。
 * 4：last_drops列表，记录节点变得不可用的时间顺序。
 * 5：ddd_reason，表示该partition变成DDD状态的原因。
 * 6：recommanded_primary，诊断工具在保证数据一致性的前提下推荐的新primary；如果无法给出，则为`none`。
