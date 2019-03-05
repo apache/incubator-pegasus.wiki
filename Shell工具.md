@@ -517,7 +517,7 @@ USAGE: del_app_envs              <key> [key...]
 ```
 
 说明：
-* 该命令设置当前表的环境变量，使用前请首先使用`use [app_name]`选定特定表，参见[del_app_envs](Table环境变量#del_app_envs)。
+* 该命令删除当前表的环境变量，使用前请首先使用`use [app_name]`选定特定表，参见[del_app_envs](Table环境变量#del_app_envs)。
 
 示例：
 ```
@@ -534,7 +534,7 @@ USAGE: clear_app_envs              [-a|--all] [-p|--prefix str]
 ```
 
 说明：
-* 该命令设置当前表的环境变量，使用前请首先使用`use [app_name]`选定特定表，参见[clear_app_envs](Table环境变量#clear_app_envs)。
+* 该命令删除当前表的环境变量，使用前请首先使用`use [app_name]`选定特定表，参见[clear_app_envs](Table环境变量#clear_app_envs)。
 * `-a`选项：如果指定，则清理所有的环境变量。
 * `-p`选项：如果指定，则可以清理以特定字符串为前缀的环境变量。
 
