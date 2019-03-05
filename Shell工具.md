@@ -467,7 +467,7 @@ USAGE: recall                    <app_id> [new_app_name]
 ```
 
 说明：
-* 注意该命令通过app_id进行表恢复，详细信息参见[使用recall命令恢复表](Table软删除#使用recall命令恢复表)
+* 注意该命令通过app_id进行表恢复，详细信息参见[使用recall命令恢复表](Table软删除#使用recall命令恢复表)。
 
 示例：
 ```
@@ -492,7 +492,7 @@ USAGE: get_app_envs
 ```
 
 ### set_app_envs
-设置表的环境变量，关于环境变量请参见[Table环境变量]（Table环境变量）
+设置表的环境变量，关于环境变量请参见[Table环境变量](Table环境变量)。
 
 用法：
 ```
@@ -500,7 +500,7 @@ USAGE: set_app_envs              <key> <value> [key value...]
 ```
 
 说明：
-* 该命令设置当前表的环境变量，使用前请首先使用`use [app_name]`选定特定表，参见[set_app_envs](Table环境变量#set_app_envs)
+* 该命令设置当前表的环境变量，使用前请首先使用`use [app_name]`选定特定表，参见[set_app_envs](Table环境变量#set_app_envs)。
 
 示例：
 ```
@@ -509,7 +509,7 @@ USAGE: set_app_envs              <key> <value> [key value...]
 ```
 
 ### del_app_envs
-删除表的环境变量，关于环境变量请参见[Table环境变量]（Table环境变量）
+删除表的环境变量，关于环境变量请参见[Table环境变量](Table环境变量)。
 
 用法：
 ```
@@ -517,7 +517,7 @@ USAGE: del_app_envs              <key> [key...]
 ```
 
 说明：
-* 该命令设置当前表的环境变量，使用前请首先使用`use [app_name]`选定特定表，参见[del_app_envs](Table环境变量#del_app_envs)
+* 该命令设置当前表的环境变量，使用前请首先使用`use [app_name]`选定特定表，参见[del_app_envs](Table环境变量#del_app_envs)。
 
 示例：
 ```
@@ -534,9 +534,9 @@ USAGE: clear_app_envs              [-a|--all] [-p|--prefix str]
 ```
 
 说明：
-* 该命令设置当前表的环境变量，使用前请首先使用`use [app_name]`选定特定表，参见[clear_app_envs](Table环境变量#clear_app_envs)
-* `-a`选项：如果指定，则清理所有的环境变量
-* `-p`选项：如果指定，则可以清理以特定字符串为前缀的环境变量
+* 该命令设置当前表的环境变量，使用前请首先使用`use [app_name]`选定特定表，参见[clear_app_envs](Table环境变量#clear_app_envs)。
+* `-a`选项：如果指定，则清理所有的环境变量。
+* `-p`选项：如果指定，则可以清理以特定字符串为前缀的环境变量。
 
 示例：
 ```
