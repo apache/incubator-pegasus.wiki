@@ -169,7 +169,7 @@ change cluster，改变当前使用的集群。
 
 用法：
 ```
-USAGE:  cc                     [cluster_name]
+USAGE:  cc                       [cluster_name]
 ```
 
 说明：
@@ -185,11 +185,11 @@ USAGE:  cc                     [cluster_name]
 
 用法：
 ```
-USAGE:  use                     [app_name]
+USAGE:  use                      [app_name]
 ```
 
 说明：
-* 表必须已经创建才能使用，默认存在tmp表。
+* 表必须已经创建才能使用，默认存在temp表。
 
 示例：
 ```
@@ -201,7 +201,7 @@ USAGE:  use                     [app_name]
 
 用法：
 ```
-USAGE:  escape_all                     [true|false]
+USAGE:  escape_all               [true|false]
 ```
 
 说明：
@@ -217,11 +217,11 @@ USAGE:  escape_all                     [true|false]
 
 用法：
 ```
-USAGE:  timeout                     [time_in_ms]
+USAGE:  timeout                  [time_in_ms]
 ```
 
 说明：
-* 直接输入timeout可查看当前的超时时间。
+* 如果不指定[time_in_ms],则输出当前的超时时间。
 
 示例：
 ```
@@ -254,8 +254,8 @@ USAGE:  timeout                     [time_in_ms]
 
 用法：
 ```
-USAGE:  nodes                  [-d|--detailed] [-r|--resolve_ip] [-u|--resource_usage]
-                               [-o|--output file_name] [-s|--status all|alive|unalive]
+USAGE:  nodes                    [-d|--detailed] [-r|--resolve_ip] [-u|--resource_usage]
+                                 [-o|--output file_name] [-s|--status all|alive|unalive]
 ```
 
 说明：
@@ -275,7 +275,7 @@ USAGE:  nodes                  [-d|--detailed] [-r|--resolve_ip] [-u|--resource_
 
 用法：
 ```
-USAGE:server_info             [-t all|meta-server|replica-server] [-l ip:port,ip:port...]
+USAGE:server_info                [-t all|meta-server|replica-server] [-l ip:port,ip:port...]
 ```
 
 说明：
@@ -292,7 +292,7 @@ USAGE:server_info             [-t all|meta-server|replica-server] [-l ip:port,ip
 
 用法：
 ```
-USAGE:server_stat             [-t all|meta-server|replica-server] [-l ip:port,ip:port...]
+USAGE:server_stat                [-t all|meta-server|replica-server] [-l ip:port,ip:port...]
 ```
 
 说明：
@@ -325,7 +325,7 @@ USAGE:remote_command             [-t all|meta-server|replica-server] [-l ip:port
 
 用法：
 ```
-USAGE:flush_log             [-t all|meta-server|replica-server] [-l ip:port,ip:port...]
+USAGE:flush_log                  [-t all|meta-server|replica-server] [-l ip:port,ip:port...]
 ```
 
 说明：
@@ -356,8 +356,8 @@ USAGE:flush_log             [-t all|meta-server|replica-server] [-l ip:port,ip:p
 
 用法：
 ```
-USAGE:  ls                     [-a|-all] [-d|--detailed] [-o|--output file_name]
-                               [-s|--status all|available|creating|dropping|dropped]
+USAGE:  ls                       [-a|-all] [-d|--detailed] [-o|--output file_name]
+                                 [-s|--status all|available|creating|dropping|dropped]
 ```
 
 说明：
@@ -376,7 +376,7 @@ USAGE:  ls                     [-a|-all] [-d|--detailed] [-o|--output file_name]
 
 用法：
 ```
-USAGE:  app                     <app_name> [-d|--detailed] [-o|--output file_name]
+USAGE:  app                      <app_name> [-d|--detailed] [-o|--output file_name]
 ```
 
 说明：
@@ -434,8 +434,8 @@ USAGE: create                    <app_name> [-p|--partition_count num] [-r|--rep
 
 说明：
 * `-p`选项：如果指定，则可以设置分片数，要求分片数是2的指数倍。
-* `-r`选项：如果指定，则可以指定副本数，推荐副本数未3。
-* `-e`选项：如果指定，则可是设置环境变量，参见[Table环境变量]（Table环境变量）。
+* `-r`选项：如果指定，则可以指定副本数，推荐副本数为3。
+* `-e`选项：如果指定，则可是设置环境变量，参见[Table环境变量](Table环境变量)。
 
 示例：
 ```
@@ -463,7 +463,7 @@ USAGE: drop                      <app_name> [-r|--reserve_seconds num]
 
 用法：
 ```
-USAGE: recall                      <app_id> [new_app_name]
+USAGE: recall                    <app_id> [new_app_name]
 ```
 
 说明：
@@ -475,7 +475,7 @@ USAGE: recall                      <app_id> [new_app_name]
 ```
 
 ### get_app_envs
-获取表的环境变量，关于环境变量请参见[Table环境变量]（Table环境变量）
+获取表的环境变量，关于环境变量请参见[Table环境变量](Table环境变量)。
 
 用法：
 ```
@@ -483,7 +483,7 @@ USAGE: get_app_envs
 ```
 
 说明：
-* 该命令输出当前表的环境变量，使用前请首先使用`use [app_name]`选定特定表，参见[able环境变量#get_app_envs](get_app_envs)
+* 该命令输出当前表的环境变量，使用前请首先使用`use [app_name]`选定特定表，参见[Table环境变量#get_app_envs](get_app_envs)。
 
 示例：
 ```
@@ -500,7 +500,7 @@ USAGE: set_app_envs              <key> <value> [key value...]
 ```
 
 说明：
-* 该命令设置当前表的环境变量，使用前请首先使用`use [app_name]`选定特定表，参见[able环境变量#set_app_envs](set_app_envs)
+* 该命令设置当前表的环境变量，使用前请首先使用`use [app_name]`选定特定表，参见[Table环境变量#set_app_envs](set_app_envs)
 
 示例：
 ```
@@ -517,7 +517,7 @@ USAGE: del_app_envs              <key> [key...]
 ```
 
 说明：
-* 该命令设置当前表的环境变量，使用前请首先使用`use [app_name]`选定特定表，参见[able环境变量#del_app_envs](del_app_envs)
+* 该命令设置当前表的环境变量，使用前请首先使用`use [app_name]`选定特定表，参见[Table环境变量#del_app_envs](del_app_envs)
 
 示例：
 ```
@@ -526,7 +526,7 @@ USAGE: del_app_envs              <key> [key...]
 ```
 
 ### clear_app_envs
-清理表的环境变量，关于环境变量请参见[Table环境变量]（Table环境变量）
+清理表的环境变量，关于环境变量请参见[Table环境变量](Table环境变量)。
 
 用法：
 ```
@@ -534,14 +534,14 @@ USAGE: clear_app_envs              [-a|--all] [-p|--prefix str]
 ```
 
 说明：
-* 该命令设置当前表的环境变量，使用前请首先使用`use [app_name]`选定特定表，参见[able环境变量#clear_app_envs](clear_app_envs)
+* 该命令设置当前表的环境变量，使用前请首先使用`use [app_name]`选定特定表，参见[Table环境变量#clear_app_envs](clear_app_envs)
 * `-a`选项：如果指定，则清理所有的环境变量
 * `-p`选项：如果指定，则可以清理以特定字符串为前缀的环境变量
 
 示例：
 ```
 >>> use temp
->>> del_app_envs -p rocksdb
+>>> clear_app_envs -p rocksdb
 ```
 
 ## 数据操作
