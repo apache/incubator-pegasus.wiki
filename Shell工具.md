@@ -1,4 +1,4 @@
-Pegasus提供了Shell工具，用于查看集群相关信息，创建/删除表，操作数据等。
+> Pegasus提供了Shell工具，用于查看集群相关信息，创建/删除表，操作数据等。
 
 目录：
 * [工具获取](#%E5%B7%A5%E5%85%B7%E8%8E%B7%E5%8F%96)
@@ -313,7 +313,7 @@ USAGE:remote_command             [-t all|meta-server|replica-server] [-l ip:port
 
 说明：
 * `-t`、`-l`选项：用于选择特定目标机器，参见[server_info说明](shell工具#server_info)。
-* 远程命令详细信息，参见[远程命令]（远程命令）。
+* 远程命令详细信息，参见[远程命令](远程命令)。
 
 示例：
 ```
