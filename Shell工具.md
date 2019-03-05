@@ -297,10 +297,6 @@ USAGE:server_stat             [-t all|meta-server|replica-server] [-l ip:port,ip
 
 说明：
 * 选项参数说明同[server_info说明](shell工具#server_info)。
-* 主要信息说明：  
-（1）  
-（2）  
-（3）  
 
 示例：
 ```
@@ -373,6 +369,179 @@ USAGE:  ls                     [-a|-all] [-d|--detailed] [-o|--output file_name]
 示例：
 ```
 >>> ls -d -o ls.txt
+```
+
+### app
+获取某个表的基本信息。
+
+用法：
+```
+USAGE:  app                     <app_name> [-d|--detailed] [-o|--output file_name]
+```
+
+说明：
+* `-d`选项：如果指定，则显示各个表的详细信息，如partition的分布和健康状况。
+* `-o`选项：如果指定，则将结果输出到参数所指定的文件中。
+
+示例：
+```
+>>> app temp
+```
+
+### app_stat
+获取表的读写和存储统计信息。
+
+用法：
+```
+USAGE: app_stat                  <app_name> [-d|--detailed] [-o|--output file_name]
+```
+
+示例：
+```
+>>> app_stat temp
+```
+
+说明：
+* `-d`选项：如果指定，则显示各个表的详细信息，如partition的详细信息。
+* `-o`选项：如果指定，则将结果输出到参数所指定的文件中。
+
+### app_disk
+获取表的读写和存储统计信息。
+
+用法：
+```
+USAGE: app_disk                   [-a|--app_name str][-q|--only_qps][-o|--output file_name]
+```
+
+说明：
+* `-a`选项：如果指定，则可以获取特定表的各个partition的详细统计信息。
+* `-q`选项：如果指定，则仅显示qps信息。
+* `-o`选项：如果指定，则将结果输出到参数所指定的文件中。
+
+示例：
+```
+>>> app_disk -a temp
+```
+
+### create
+创建表
+
+用法：
+```
+USAGE: create                    <app_name> [-p|--partition_count num] [-r|--replica_count num]
+                                            [-e|--envs k1=v1,k2=v2...]
+```
+
+说明：
+* `-p`选项：如果指定，则可以设置分片数，要求分片数是2的指数倍。
+* `-r`选项：如果指定，则可以指定副本数，推荐副本数未3。
+* `-e`选项：如果指定，则可是设置环境变量，参见[Table环境变量]（Table环境变量）。
+
+示例：
+```
+>>> create temp
+```
+
+### drop
+删除表
+
+用法：
+```
+USAGE: drop                      <app_name> [-r|--reserve_seconds num]
+```
+
+说明：
+* `-r`选项：如果指定，则设置数据的保留时间（删除时间开始计算，单位为秒）。如果不指定，则使用配置文件hold_seconds_for_dropped_app指定的值，默认为7天，参见[Table软删除#使用drop命令删除表](使用drop命令删除表)。
+
+示例：
+```
+>>> drop temp
+```
+
+### recall
+恢复已经删除的表
+
+用法：
+```
+USAGE: recall                      <app_id> [new_app_name]
+```
+
+说明：
+* 注意该命令通过app_id进行表恢复，详细信息参见[Table软删除#使用recall命令恢复表](使用recall命令恢复表)
+
+示例：
+```
+>>> drop temp
+```
+
+### get_app_envs
+获取表的环境变量，关于环境变量请参见[Table环境变量]（Table环境变量）
+
+用法：
+```
+USAGE: get_app_envs                      
+```
+
+说明：
+* 该命令输出当前表的环境变量，使用前请首先使用`use [app_name]`选定特定表，参见[able环境变量#get_app_envs](get_app_envs)
+
+示例：
+```
+>>> use temp
+>>> get_app_envs
+```
+
+### set_app_envs
+设置表的环境变量，关于环境变量请参见[Table环境变量]（Table环境变量）
+
+用法：
+```
+USAGE: set_app_envs              <key> <value> [key value...]        
+```
+
+说明：
+* 该命令设置当前表的环境变量，使用前请首先使用`use [app_name]`选定特定表，参见[able环境变量#set_app_envs](set_app_envs)
+
+示例：
+```
+>>> use temp
+>>> set_app_envs rocksdb.usage_scenario bulk_load
+```
+
+### del_app_envs
+删除表的环境变量，关于环境变量请参见[Table环境变量]（Table环境变量）
+
+用法：
+```
+USAGE: del_app_envs              <key> [key...]    
+```
+
+说明：
+* 该命令设置当前表的环境变量，使用前请首先使用`use [app_name]`选定特定表，参见[able环境变量#del_app_envs](del_app_envs)
+
+示例：
+```
+>>> use temp
+>>> del_app_envs rocksdb.usage_scenario
+```
+
+### clear_app_envs
+清理表的环境变量，关于环境变量请参见[Table环境变量]（Table环境变量）
+
+用法：
+```
+USAGE: clear_app_envs              [-a|--all] [-p|--prefix str]
+```
+
+说明：
+* 该命令设置当前表的环境变量，使用前请首先使用`use [app_name]`选定特定表，参见[able环境变量#clear_app_envs](clear_app_envs)
+* `-a`选项：如果指定，则清理所有的环境变量
+* `-p`选项：如果指定，则可以清理以特定字符串为前缀的环境变量
+
+示例：
+```
+>>> use temp
+>>> del_app_envs -p rocksdb
 ```
 
 ## 数据操作
