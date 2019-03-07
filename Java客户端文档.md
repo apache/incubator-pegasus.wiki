@@ -89,10 +89,10 @@ mvn clean install -DskipTests
 
 安装完成后，通过maven配置在项目中使用：
 ```xml
-<dependency>
-  <groupId>com.xiaomi.infra</groupId>
-  <artifactId>pegasus-client</artifactId>
-  <version>1.8.0-thrift-0.11.0-inlined</version>
+<dependency>                                                                                                                                                                                                
+  <groupId>com.xiaomi.infra</groupId>                                                                                                                                                                       
+  <artifactId>pegasus-client</artifactId>                                                                                                                                                                   
+  <version>1.11.4-thrift-0.11.0-inlined</version>                                                                                                                                                           
 </dependency>
 ```
 
