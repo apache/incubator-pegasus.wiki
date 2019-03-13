@@ -1975,12 +1975,12 @@ public Future<Pair<Pair<byte[], byte[]>, byte[]>> asyncNext();
 
 Pegasus Java客户端还提供了`PegasusCli`工具，支持简单的读写操作。
 
-通过mvn编译后：
+使用mvn编译：
 ```
 mvn clean package -DskipTests
 ```
 
-在target文件夹下可以找到压缩包`pegasus-client-{version}-bin.tar.gz`，解压后得到`pegasus-client-{version}`文件夹，进入该文件夹，就可以找到PegasusCli工具。
+编译后，在target文件夹下可以找到压缩包`pegasus-client-{version}-bin.tar.gz`，解压后得到`pegasus-client-{version}`文件夹，进入该文件夹，就可以找到PegasusCli工具。
 
 用法：
 ```
