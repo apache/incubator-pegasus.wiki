@@ -2150,7 +2150,8 @@ Pegasus的key和value都是原始的字节串（Java中就是byte[]），而用�
 ```
 * 使用Java客户端工具的copy_data命令，将测试集群user_table_no_compress表的数据复制到user_table_zstd_compress表中，并设置数据写出时采用zstd压缩：
 ```
-./PegasusCli file://./pegasus.properties user_table_no_compress copy_data file://./pegasus.properties user_table_zstd_compress none zstd
+./PegasusCli file://./pegasus.properties user_table_no_compress \
+    copy_data file://./pegasus.properties user_table_zstd_compress none zstd
 ```
 * 使用Shell工具的count_data命令，分别统计两个测试表的数据大小，然后计算压缩率：
 ```
