@@ -2082,6 +2082,48 @@ Pegasus的key和value都是原始的字节串（Java中就是byte[]），而用�
 
 以上两个优化 [数据序列化](#数据序列化) 和 [数据压缩](#数据压缩) 可以在客户端同时使用，都是用客户端的CPU换取Pegasus集群的稳定性和读写性能。在通常情况下这都是值得的。
 
+有时候，业务方在开始使用Pegasus的时候，没有采用客户端压缩，但是在使用一段时间后，发现单条数据的value比较大，希望能通过压缩的办法改进性能。可以分两步：
+* 评估压缩收益：评估通过客户端压缩是否能够获得足够好的压缩率。
+* 应用客户端压缩：升级业务端使用Pegasus Java客户端的逻辑，增加客户端压缩支持，同事兼容原来未压缩的数据。
+
+## 评估压缩收益
+
+对于已经存在的表，原来没有采用客户端压缩，如何快速评估采用客户端压缩后有多大收益？
+
+原料：
+* 业务集群：user_cluster，meta配置地址为`${user_cluster_meta_list}`，其中用户表为user_table
+* 测试集群：test_cluster，meta配置地址为`${test_cluster_meta_list}`
+* [Shell工具]：使用1.11.3及以上版本；修改配置文件`src/shell/config.ini`，添加访问test_cluster集群的配置项
+* Java客户端工具：使用1.11.4及以上版本；修改配置文件`pegasus.properties`，设置`meta_servers = ${test_cluster_meta_list}`
+
+步骤：
+* 使用Shell工具的create命令，在test_cluster集群中新建测试表user_table_no_compress和user_table_zstd_compress：
+```
+./run.sh shell --cluster ${test_cluster_meta_list}
+>>> create user_table_no_compress -p 8 -r 3
+>>> create user_table_zstd_compress -p 8 -r 3
+```
+* 使用Shell工具的copy_data命令，将业务集群的user_table表的部分数据复制到测试集群的user_table_no_compress表中（在复制足够条数后通过Ctrl-C中断执行）：
+```
+./run.sh shell --cluster ${user_cluster_meta_list}
+>>> use user_table
+>>> copy_data -c test_cluster -a user_table_no_compress
+```
+* 使用Java客户端工具的copy_data命令，将测试集群user_table_no_compress表的数据复制到user_table_zstd_compress表中，并设置数据写出时采用zstd压缩：
+```
+./PegasusCli file://./pegasus.properties user_table_no_compress copy_data file://./pegasus.properties user_table_zstd_compress none zstd
+```
+* 使用Shell工具的count_data命令，分别统计两个测试表的数据大小，然后计算压缩率：
+```
+./run.sh shell --cluster ${test_cluster_meta_list}
+>>> use user_table_no_compress 
+>>> count_data -a
+>>> use user_table_zstd_compress 
+>>> count_data -a
+```
+
+## 应用客户端压缩
+
 # 常见问题
 
 ## Unable to access address of buffer
