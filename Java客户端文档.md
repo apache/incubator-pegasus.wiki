@@ -2122,8 +2122,8 @@ Pegasus的key和value都是原始的字节串（Java中就是byte[]），而用�
 以上两个优化 [数据序列化](#数据序列化) 和 [数据压缩](#数据压缩) 可以在客户端同时使用，都是用客户端的CPU换取Pegasus集群的稳定性和读写性能。在通常情况下这都是值得的。
 
 有时候，业务方在开始使用Pegasus的时候，没有采用客户端压缩，但是在使用一段时间后，发现单条数据的value比较大，希望能通过压缩的办法改进性能。可以分两步：
-* (评估压缩收益)[#评估压缩收益]：评估通过客户端压缩是否能够获得足够好的压缩率。
-* (应用客户端压缩)[#应用客户端压缩]：升级业务端使用Pegasus Java客户端的逻辑，增加客户端压缩支持，同时兼容原来未压缩的数据。
+* [评估压缩收益](#评估压缩收益)：评估通过客户端压缩是否能够获得足够好的压缩率。
+* [应用客户端压缩](#应用客户端压缩)：升级业务端使用Pegasus Java客户端的逻辑，增加客户端压缩支持，同时兼容原来未压缩的数据。
 
 ## 评估压缩收益
 
@@ -2132,8 +2132,8 @@ Pegasus的key和value都是原始的字节串（Java中就是byte[]），而用�
 原料：
 * 业务集群：user_cluster，meta配置地址为`${user_cluster_meta_list}`，其中用户表为user_table。
 * 测试集群：test_cluster，meta配置地址为`${test_cluster_meta_list}`。
-* (Shell工具)[Shell工具]：使用1.11.3及以上版本；修改配置文件`src/shell/config.ini`，添加访问test_cluster集群的配置项。
-* (Java客户端工具)[#Java客户端工具]：使用1.11.4及以上版本；修改配置文件`pegasus.properties`，设置`meta_servers = ${test_cluster_meta_list}`。
+* [Shell工具](Shell工具)：使用1.11.3及以上版本；修改配置文件`src/shell/config.ini`，添加访问test_cluster集群的配置项。
+* [Java客户端工具](#Java客户端工具)：使用1.11.4及以上版本；修改配置文件`pegasus.properties`，设置`meta_servers = ${test_cluster_meta_list}`。
 
 步骤：
 * 使用Shell工具的create命令，在test_cluster集群中新建测试表user_table_no_compress和user_table_zstd_compress：
