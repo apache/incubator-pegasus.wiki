@@ -2123,7 +2123,7 @@ Pegasus的key和value都是原始的字节串（Java中就是byte[]），而用�
 
 有时候，业务方在开始使用Pegasus的时候，没有采用客户端压缩，但是在使用一段时间后，发现单条数据的value比较大，希望能通过压缩的办法改进性能。可以分两步：
 * 评估压缩收益：评估通过客户端压缩是否能够获得足够好的压缩率。
-* 使用客户端压缩：升级业务端使用Pegasus Java客户端的逻辑，增加客户端压缩支持，同时兼容原来未压缩的数据。
+* 应用客户端压缩：升级业务端使用Pegasus Java客户端的逻辑，增加客户端压缩支持，同时兼容原来未压缩的数据。
 
 ## 评估压缩收益
 
@@ -2161,7 +2161,27 @@ Pegasus的key和value都是原始的字节串（Java中就是byte[]），而用�
 >>> count_data -a
 ```
 
-## 使用客户端压缩
+## 应用客户端压缩
+
+业务表原来已经有未压缩的数据，如果应用了客户端压缩，写入新的已压缩的数据，但是hashKey和sortKey保持不变，就会出现未压缩数据和已压缩数据混合存在的情况：有的value存储的是未压缩的数据，有的value存储的是已压缩的数据。
+
+这就要求业务端在读数据的时候保证**兼容性**：既能读取未压缩的数据，又能读取已压缩的数据。
+
+基于**未压缩的数据采用zstd进行解压缩时基本都会失败**这一事实，业务端读取的逻辑可以这样：
+* 首先，尝试将客户端读到的value数据进行解压缩，如果成功，则说明是已压缩的数据。
+* 如果上一步解压缩失败，则说明读到的是未压缩的数据，不需要解压。
+
+示例代码：
+```java
+    // decompress the value
+    byte[] decompressedValue = null;
+    try {
+        decompressedValue = ZstdWrapper.decompress(value);
+    } catch (PException e) {
+        // decompress fail
+        decompressedValue = value;
+    }
+```
 
 # 常见问题
 
