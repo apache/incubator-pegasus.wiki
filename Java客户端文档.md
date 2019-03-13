@@ -58,6 +58,7 @@
     * [ERR_TIMEOUT](#ERR_TIMEOUT)
     * [ERR_SESSION_RESET](#ERR_SESSION_RESET)
     * [ERR_BUSY](#ERR_BUSY)
+* [Java客户端工具](#Java客户端工具)
 * [最佳实践](#%E6%9C%80%E4%BD%B3%E5%AE%9E%E8%B7%B5)
   * [流量控制](#%E6%B5%81%E9%87%8F%E6%8E%A7%E5%88%B6)
   * [分页查询](#%E5%88%86%E9%A1%B5%E6%9F%A5%E8%AF%A2)
@@ -1970,6 +1971,44 @@ public Future<Pair<Pair<byte[], byte[]>, byte[]>> asyncNext();
 * 集群服务端对表设置了[表级写流量控制](流量控制#服务端流控)。
 * 此时该表的瞬时流量（在这1秒内的写入操作数）达到了阈值，触发了reject流控操作，返回`ERR_BUSY`错误码。
 
+# Java客户端工具
+
+Pegasus Java客户端还提供了`PegasusCli`工具，支持简单的读写操作。
+
+通过mvn编译后：
+```
+mvn clean package -DskipTests
+```
+
+在target文件夹下可以找到压缩包`pegasus-client-{version}-bin.tar.gz`，解压后得到`pegasus-client-{version}`文件夹，进入该文件夹，就可以找到PegasusCli工具。
+
+用法：
+```
+USAGE: PegasusCli <config-path> <table-name> <op-name> ...
+
+       <config-path> should be:
+         - zookeeper path  : zk://host1:port1,host2:port2,host3:port3/path/to/config
+         - local file path : file:///path/to/config
+         - java resource   : resource:///path/to/config
+
+       <op-name> should be:
+         - get <hash-key> <sort-key>
+         - set <hash-key> <sort-key> <value> [ttl_seconds]
+         - del <hash-key> <sort-key>
+         - multi_get <hash_key> [sort_key...]
+         - multi_get_sort_keys <hash_key>
+         - multi_set <hash_key> <sort_key> <value> [sort_key value...]
+         - multi_del <hash_key> <sort_key> [sort_key...]
+         - incr <hash_key> <sort_key> [increment]
+         - scan <hash_key> [start_sort_key] [stop_sort_key] [max_count]
+         - scan_all [max_count]
+         - copy_data <target_cluster_config_path> <target_table_name> [read_uncompress_type(none|zstd)] [write_compress_type(none|zstd)] [max_count]
+
+       For example:
+           PegasusCli file://./pegasus.properties temp get hash_key sort_key
+           PegasusCli file://./pegasus.properties temp scan hash_key '' '' 100
+```
+
 # 最佳实践
 ## 流量控制
 经常有业务有集中灌数据的场景，灌数据的过程可能是单机的也可能是分布式的，譬如使用Spark处理后将数据写入Pegasus中。
@@ -2084,17 +2123,17 @@ Pegasus的key和value都是原始的字节串（Java中就是byte[]），而用�
 
 有时候，业务方在开始使用Pegasus的时候，没有采用客户端压缩，但是在使用一段时间后，发现单条数据的value比较大，希望能通过压缩的办法改进性能。可以分两步：
 * 评估压缩收益：评估通过客户端压缩是否能够获得足够好的压缩率。
-* 应用客户端压缩：升级业务端使用Pegasus Java客户端的逻辑，增加客户端压缩支持，同事兼容原来未压缩的数据。
+* 使用客户端压缩：升级业务端使用Pegasus Java客户端的逻辑，增加客户端压缩支持，同时兼容原来未压缩的数据。
 
 ## 评估压缩收益
 
 对于已经存在的表，原来没有采用客户端压缩，如何快速评估采用客户端压缩后有多大收益？
 
 原料：
-* 业务集群：user_cluster，meta配置地址为`${user_cluster_meta_list}`，其中用户表为user_table
-* 测试集群：test_cluster，meta配置地址为`${test_cluster_meta_list}`
-* [Shell工具]：使用1.11.3及以上版本；修改配置文件`src/shell/config.ini`，添加访问test_cluster集群的配置项
-* Java客户端工具：使用1.11.4及以上版本；修改配置文件`pegasus.properties`，设置`meta_servers = ${test_cluster_meta_list}`
+* 业务集群：user_cluster，meta配置地址为`${user_cluster_meta_list}`，其中用户表为user_table。
+* 测试集群：test_cluster，meta配置地址为`${test_cluster_meta_list}`。
+* (Shell工具)[Shell工具]：使用1.11.3及以上版本；修改配置文件`src/shell/config.ini`，添加访问test_cluster集群的配置项。
+* Java客户端工具：使用1.11.4及以上版本；修改配置文件`pegasus.properties`，设置`meta_servers = ${test_cluster_meta_list}`。
 
 步骤：
 * 使用Shell工具的create命令，在test_cluster集群中新建测试表user_table_no_compress和user_table_zstd_compress：
@@ -2122,7 +2161,7 @@ Pegasus的key和value都是原始的字节串（Java中就是byte[]），而用�
 >>> count_data -a
 ```
 
-## 应用客户端压缩
+## 使用客户端压缩
 
 # 常见问题
 
