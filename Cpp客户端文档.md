@@ -109,6 +109,7 @@ rpc_timeout_milliseconds = 5000
 
 [pegasus.clusters]
 onebox = @LOCAL_IP@:34601,@LOCAL_IP@:34602,@LOCAL_IP@:34603
+another_cluster = @SOME_IP@:34601,@SOME_IP@:34601,@SOME_IP@:34601
 ```
 配置文件的具体解释，请移步[配置说明](%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E)
 
