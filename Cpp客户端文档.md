@@ -60,13 +60,10 @@ pause_on_start = false
 cli_local = false
 cli_remote = false
 
-;aio_factory_name = dsn::tools::native_aio_provider
 start_nfs = false
 
 logging_start_level = LOG_LEVEL_DEBUG
 logging_factory_name = dsn::tools::simple_logger
-;logging_factory_name = dsn::tools::screen_logger
-;logging_factory_name = dsn::tools::hpc_logger
 logging_flush_on_exit = true
 
 enable_default_app_mimic = true
@@ -110,9 +107,8 @@ rpc_call_header_format = NET_HDR_DSN
 rpc_call_channel = RPC_CHANNEL_TCP
 rpc_timeout_milliseconds = 5000
 
-[uri-resolver.dsn://onebox]
-factory = partition_resolver_simple
-arguments = @LOCAL_IP@:34601,@LOCAL_IP@:34602,@LOCAL_IP@:34603
+[pegasus.clusters]
+onebox = @LOCAL_IP@:34601,@LOCAL_IP@:34602,@LOCAL_IP@:34603
 ```
 配置文件的具体解释，请移步[配置说明](%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E)
 
