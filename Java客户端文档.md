@@ -986,7 +986,7 @@ public PegasusTableInterface.CompareExchangeResult compareExchange(String tableN
    * desiredValue：如果旧值等于expectedValue，需要设置的新值。
    * ttlSeconds：新值的TTL时间；0表示不设置TTL限制。
  * 返回值：CompareExchangeResult，包括：
-   * setSucceed：是否set成功。
+   * setSucceed：是否set成功，如果旧数据不存在，则set失败。
    * actualValue：如果set失败，返回该value的实际值；null表示不存在。
  * 异常：如果出现异常，譬如网络错误、超时错误、服务端错误等，会抛出 PException。
 
