@@ -53,6 +53,7 @@
     * 写放大优化(WiscKey&HashKV)：[考虑中](https://github.com/XiaoMi/pegasus/issues/265)
     * 锁使用分析与优化
     * learn过程优化
+    * dfs优化
     * bulk load优化
     * 针对写多读少场景的优化
   * 重构化简
