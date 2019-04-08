@@ -341,9 +341,9 @@ USAGE:flush_log                  [-t all|meta-server|replica-server] [-l ip:port
 | ----- | ---- | 
 | ls | 获取所有表的列表，可加```-d```选项获取各表的健康状况，可加```-a```选项包含已删除表的信息
 | app | 获取某个表的信息，可加```-d```选项获取详细信息，包括各partition的分布情况、健康状况
-| app_disk | 获取某个表的存储信息，可加```-d```选项获取各partition的详细存储信息
-| app_stat | 获取表的读写和存储统计信息，可加```-a```选项指定单个表，以获取该表各个partition的详细统计信息
-| create | 创建表，可加```-p```和```-r```选项指定分片数和副本数，要求分片数是2的指数倍，推荐副本数为3
+| app_stat | 获取表的读写情况和存储统计信息，可加```-a```选项指定单个表，以获取该表各个partition的详细统计信息
+| app_disk | 获取某个表的详细存储信息，可加```-d```选项获取各partition的详细存储信息
+| create | 创建表，可加```-p```和```-r```选项指定分片数和副本数，要求分片数是2的指数倍，不指定 -r 则默认副本数为3（推荐值）
 | drop | 删除表，参见[使用drop命令删除表](Table软删除#使用drop命令删除表)
 | recall | 恢复已删除的表，参见[使用recall命令恢复表](Table软删除#使用recall命令恢复表)
 | get_app_envs | 获取表的环境变量，参见[Table环境变量#get_app_envs](Table环境变量#get_app_envs)
