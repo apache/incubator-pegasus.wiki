@@ -573,16 +573,6 @@ USAGE: clear_app_envs              [-a|--all] [-p|--prefix str]
 | clear_data | 将一个表的数据逐条删除，实际上就是先扫描数据，然后对每一条数据执行删除操作，可指定HashKey和SortKey和Value的过滤条件
 | count_data | 统计一个表的数据条数，可加```-z```选项统计数据大小，可指定HashKey和SortKey和Value的过滤条件
 
-## 负载均衡
-| 子命令 | 功能 
-| ----- | ---- | 
-| set_meta_level | 设置集群的负载均衡级别，包括stopped、blind、freezed、steady、lively。集群默认为steady，表示不进行自动负载均衡；设置为lively可以开启自动负载均衡。
-| get_meta_level | 获取集群的负载均衡级别
-| propose | 发送partition操作，包括ASSIGN_PRIMARY、ADD_SECONDARY、DOWNGRADE_TO_INACTIVE等
-| balance | 发送balance操作，包括move_pri、copy_pri、copy_sec等
-
-关于负载均衡的详细文档，请参考[负载均衡](负载均衡)。
-
 ### set
 设置单条数据。
 
@@ -610,7 +600,7 @@ USAGE:  multi_set                    <hash_key> <sort_key> <value> [sort_key val
 ```
 
 说明：
-* sort_key是pegasus定义的一种数据模型，详细信息参见：[数据模型]。
+* sort_key是pegasus定义的一种数据模型，详细信息参见：[数据模型](数据模型)。
 * 不同的sort_key名字必须不同，否则会输出“ERROR: duplicate sort key <sort_key>”。
 
 
@@ -631,6 +621,18 @@ USAGE:  get                    <hash_key> <sort_key>
 ```
 >>> get xiaomi cloud
 ```
+
+
+## 负载均衡
+| 子命令 | 功能 
+| ----- | ---- | 
+| set_meta_level | 设置集群的负载均衡级别，包括stopped、blind、freezed、steady、lively。集群默认为steady，表示不进行自动负载均衡；设置为lively可以开启自动负载均衡。
+| get_meta_level | 获取集群的负载均衡级别
+| propose | 发送partition操作，包括ASSIGN_PRIMARY、ADD_SECONDARY、DOWNGRADE_TO_INACTIVE等
+| balance | 发送balance操作，包括move_pri、copy_pri、copy_sec等
+
+关于负载均衡的详细文档，请参考[负载均衡](负载均衡)。
+
 
 
 ## 数据恢复
