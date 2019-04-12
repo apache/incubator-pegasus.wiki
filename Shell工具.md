@@ -389,11 +389,12 @@ USAGE:  app                      <app_name> [-d|--detailed] [-o|--output file_na
 ```
 
 ### app_stat
-获取表的读写和存储统计信息。
+获取表的读写和存储统计信息,如get、put、del等
 
 用法：
 ```
-USAGE: app_stat                  <app_name> [-d|--detailed] [-o|--output file_name]
+USAGE: app_stat                [-a|--app_name str] [-q|--only_qps] [-u|--only_usage]
+                               [-o|--output file_name]
 ```
 
 示例：
@@ -402,25 +403,26 @@ USAGE: app_stat                  <app_name> [-d|--detailed] [-o|--output file_na
 ```
 
 说明：
-* `-d`选项：如果指定，则显示各个表的详细信息，如partition的详细信息。
-* `-o`选项：如果指定，则将结果输出到参数所指定的文件中。
+* `-a`选项：如果指定，则按照指定表的partition分类显示详细信息。
+* `-q`选项：如果指定，则仅显示指定表的qps信息。
+* `-u`选项：如果指定，则仅显示指定表的usage信息。
+* `-o`选项：如果指定，则把结果输出到指定文件中。
 
 ### app_disk
-获取表的读写和存储统计信息。
+获取某个表的详细存储信息。
 
 用法：
 ```
-USAGE: app_disk                   [-a|--app_name str][-q|--only_qps][-o|--output file_name]
+USAGE: app_disk                   <app_name> [-d|--detailed] [-o|--output file_name]
 ```
 
 说明：
-* `-a`选项：如果指定，则可以获取特定表的各个partition的详细统计信息。
-* `-q`选项：如果指定，则仅显示qps信息。
+* `-d`选项：如果指定，则可以获取表的详细信息，如primary和second情况。
 * `-o`选项：如果指定，则将结果输出到参数所指定的文件中。
 
 示例：
 ```
->>> app_disk -a temp
+>>> app_disk temp
 ```
 
 ### create
@@ -467,11 +469,13 @@ USAGE: recall                    <app_id> [new_app_name]
 ```
 
 说明：
-* 注意该命令通过app_id进行表恢复，详细信息参见[使用recall命令恢复表](Table软删除#使用recall命令恢复表)。
+* 注意该命令通过app_id进行表恢复。
+* `new_app_name`参数：如果不指定新表名，则会使用原表名，否则使用指定的新表名，如果原表名已存在（删表后新建了同名表），则必须指定另外一个不同的新表名，否则会失败。
+* 详细信息参见[使用recall命令恢复表](Table软删除#使用recall命令恢复表)。
 
 示例：
 ```
->>> drop temp
+>>> recall 19
 ```
 
 ### get_app_envs
@@ -578,6 +582,56 @@ USAGE: clear_app_envs              [-a|--all] [-p|--prefix str]
 | balance | 发送balance操作，包括move_pri、copy_pri、copy_sec等
 
 关于负载均衡的详细文档，请参考[负载均衡](负载均衡)。
+
+### set
+设置单条数据。
+
+用法：
+```
+USAGE:  set                    <hash_key> <sort_key> <value> [ttl_in_seconds]
+```
+
+说明：
+* 写入数据的格式必须为`hash_key`+`sort_key`+`value`。
+* `ttl_in_seconds`参数：如果指定，则设置该条数据的存活时间，单位为秒。
+
+
+示例：
+```
+>>> set xiaomi cloud 000
+```
+
+### multi_set
+设置同一hash_key下的多条数据。
+
+用法：
+```
+USAGE:  multi_set                    <hash_key> <sort_key> <value> [sort_key value...]
+```
+
+说明：
+* sort_key是pegasus定义的一种数据模型，详细信息参见：[数据模型]。
+* 不同的sort_key名字必须不同，否则会输出“ERROR: duplicate sort key <sort_key>”。
+
+
+示例：
+```
+>>> multi_set xiaomi cloud0 000 cloud1 001
+```
+
+### get
+获取单条数据。
+
+用法：
+```
+USAGE:  get                    <hash_key> <sort_key>
+```
+
+示例：
+```
+>>> get xiaomi cloud
+```
+
 
 ## 数据恢复
 | 子命令 | 功能 
