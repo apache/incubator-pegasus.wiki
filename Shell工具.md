@@ -622,6 +622,37 @@ USAGE:  get                    <hash_key> <sort_key>
 >>> get xiaomi cloud
 ```
 
+### multi_get
+通过指定多个SortKey，获取同一HashKey下的多条数据。
+
+用法：
+```
+USAGE:  multi_get              <hash_key> [sort_key...]
+```
+
+示例：
+```
+>>> multi_get xiaomi cloud0 cloud1
+```
+
+### multi_get_range
+通过指定SortKey的查询范围和过滤条件，获取同一HashKey下的多条数据
+
+用法：
+```
+USAGE:  multi_get_range        <hash_key> <start_sort_key> <stop_sort_key>
+                               [-a|--start_inclusive true|false] [-b|--stop_inclusive true|false]
+                               [-s|--sort_key_filter_type anywhere|prefix|postfix]
+                               [-y|--sort_key_filter_pattern str] [-n|--max_count num]
+                               [-i|--no_value] [-r|--reverse]
+```
+
+示例：
+```
+>>> multi_get xiaomi cloud0 cloud1
+```
+
+
 
 ## 负载均衡
 | 子命令 | 功能 
