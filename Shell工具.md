@@ -649,7 +649,7 @@ USAGE:  multi_get_range        <hash_key> <start_sort_key> <stop_sort_key>
 
 示例：
 ```
->>> multi_get xiaomi cloud0 cloud1
+>>> 
 ```
 
 
