@@ -647,6 +647,10 @@ USAGE:  multi_get_range        <hash_key> <start_sort_key> <stop_sort_key>
                                [-i|--no_value] [-r|--reverse]
 ```
 
+
+说明：
+* 
+* 
 示例：
 ```
 >>> 
