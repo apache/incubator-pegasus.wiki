@@ -656,11 +656,69 @@ USAGE:  multi_get_range        <hash_key> <start_sort_key> <stop_sort_key>
 * `-n|--max_count`参数：
 * `-i|--no_value`参数：
 * `-r|--reverse`参数：
+
 示例：
 ```
 >>> 
 ```
 
+### multi_get_sortkeys
+获取同一HashKey下的所有SortKey
+
+用法：
+```
+USAGE:  multi_get_sortkeys     <hash_key>
+```
+
+示例：
+```
+>>> multi_get_sortkeys xiaomi
+```
+
+### del
+删除单条数据
+
+用法：
+```
+USAGE:  del                    <hash_key> <sort_key>
+```
+
+示例：
+```
+>>> del xiaomi cloud0
+```
+
+### multi_del
+通过指定多个SortKey，删除同一HashKey下的多条数据
+
+用法：
+```
+USAGE:  <hash_key> <sort_key> [sort_key...]
+```
+
+示例：
+```
+>>> multi_del del xiaomi cloud0 cloud1
+```
+
+### multi_del_range
+通过指定SortKey的查询范围和过滤条件，删除同一HashKey下的多条数据
+
+用法：
+```
+USAGE:  <hash_key> <start_sort_key> <stop_sort_key>
+                               [-a|--start_inclusive true|false] [-b|--stop_inclusive true|false]
+                               [-s|--sort_key_filter_type anywhere|prefix|postfix]
+                               [-y|--sort_key_filter_pattern str] [-o|--output file_name]
+                               [-i|--silent]
+```
+
+示例：
+```
+>>> 
+```
+说明：
+* 参见[multi_get_range](shell工具#multi_get_range)
 
 
 ## 负载均衡
