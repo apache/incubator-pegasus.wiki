@@ -649,8 +649,13 @@ USAGE:  multi_get_range        <hash_key> <start_sort_key> <stop_sort_key>
 
 
 说明：
-* 
-* 
+* `-a|--start_inclusive`参数：
+* `-b|--stop_inclusive`参数：
+* `-s|--sort_key_filter_type`参数：
+* `-y|--sort_key_filter_pattern`参数：
+* `-n|--max_count`参数：
+* `-i|--no_value`参数：
+* `-r|--reverse`参数：
 示例：
 ```
 >>> 
