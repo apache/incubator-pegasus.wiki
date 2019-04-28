@@ -718,7 +718,7 @@ USAGE:  <hash_key> <start_sort_key> <stop_sort_key>
 >>> 
 ```
 说明：
-* 参见[multi_get_range](shell工具#multi_get_range)
+* 参见[multi_get_range-说明](shell工具#multi_get_range)
 
 
 ## 负载均衡
