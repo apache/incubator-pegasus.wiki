@@ -693,7 +693,7 @@ USAGE:  del                    <hash_key> <sort_key>
 
 用法：
 ```
-USAGE:  <hash_key> <sort_key> [sort_key...]
+USAGE:  multi_del              <hash_key> <sort_key> [sort_key...]
 ```
 
 示例：
@@ -706,7 +706,7 @@ USAGE:  <hash_key> <sort_key> [sort_key...]
 
 用法：
 ```
-USAGE:  <hash_key> <start_sort_key> <stop_sort_key>
+USAGE:  multi_del_range        <hash_key> <start_sort_key> <stop_sort_key>
                                [-a|--start_inclusive true|false] [-b|--stop_inclusive true|false]
                                [-s|--sort_key_filter_type anywhere|prefix|postfix]
                                [-y|--sort_key_filter_pattern str] [-o|--output file_name]
@@ -719,6 +719,22 @@ USAGE:  <hash_key> <start_sort_key> <stop_sort_key>
 ```
 说明：
 * 参见[multi_get_range-说明](shell工具#multi_get_range)
+
+
+### incr
+原子减操作
+
+用法：
+```
+USAGE:  incr                 <hash_key> <sort_key> [increment]
+```
+
+示例：
+```
+>>> 
+```
+说明：
+* 
 
 
 ## 负载均衡
