@@ -64,6 +64,8 @@
 # 设计与实现
 * [设计与实现](设计与实现)
 * [跨机房同步设计原理](https://github.com/XiaoMi/pegasus/wiki/跨机房同步设计原理)
+* [线程梳理](https://github.com/XiaoMi/pegasus/wiki/%E7%BA%BF%E7%A8%8B%E6%A2%B3%E7%90%86)
+* [last_flushed_decree](https://github.com/XiaoMi/pegasus/wiki/last_flushed_decree)
 
 # 参与贡献
 * [Licence](Licence)
