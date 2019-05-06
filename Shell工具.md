@@ -649,17 +649,18 @@ USAGE:  multi_get_range        <hash_key> <start_sort_key> <stop_sort_key>
 
 
 说明：
-* `-a|--start_inclusive`参数：
-* `-b|--stop_inclusive`参数：
-* `-s|--sort_key_filter_type`参数：
-* `-y|--sort_key_filter_pattern`参数：
-* `-n|--max_count`参数：
-* `-i|--no_value`参数：
-* `-r|--reverse`参数：
+* `-a|--start_inclusive`参数：指定是否包含StartSortKey，默认为true
+* `-b|--stop_inclusive`参数：指定是否包含StopSortKey，默认为false
+* `-s|--sort_key_filter_type`参数：指定SortKey的过滤类型，包括无过滤、任意位置匹配、前缀匹配和后缀匹配，默认无过滤
+* `-y|--sort_key_filter_pattern`参数：指定SortKey的过滤模式串，空串相当于无过滤
+* `-n|--max_count`参数：指定最多读取的数据条数
+* `-i|--no_value`参数：指定是否只返回HashKey和SortKey，不返回Value数据，默认为false
+* `-r|--reverse`参数：是否逆向扫描数据库，从后往前查找数据。但是查找得到的结果在list中还是按照SortKey从小到大顺序存放。从Pegasus 
+                     Server 1.8.0时开始支持
 
 示例：
 ```
->>> 
+>>> multi_get_range xioami cloud0 cloud5 -a true -b true -s prefix -y str -n 100 -i false -r false
 ```
 
 ### multi_get_sortkeys
@@ -715,7 +716,7 @@ USAGE:  multi_del_range        <hash_key> <start_sort_key> <stop_sort_key>
 
 示例：
 ```
->>> 
+>>> multi_get_range xioami cloud0 cloud5 -a true -b true -s prefix -y str -n 100 -i false -r false
 ```
 说明：
 * 参见[multi_get_range-说明](shell工具#multi_get_range)
