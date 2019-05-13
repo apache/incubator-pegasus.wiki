@@ -9,10 +9,49 @@
     * [exit](#exit)
   * [全局属性](#%E5%85%A8%E5%B1%80%E5%B1%9E%E6%80%A7)
     * [cc](#cc)
+    * [use](#use)
+    * [escape_all](#escape_all)
+    * [timeout](#timeout)
   * [节点管理](#%E8%8A%82%E7%82%B9%E7%AE%A1%E7%90%86)
+    * [cluster_info](#cluster_info)
+    * [nodes](#nodes)
+    * [server_info](#server_info)
+    * [server_stat](#server_stat)
+    * [remote_command](#remote_command)
+    * [flush_log](#flush_log)
   * [表管理](#%E8%A1%A8%E7%AE%A1%E7%90%86)
     * [ls](#ls)
+    * [app](#app)
+    * [app_stat](#app_stat)
+    * [app_disk](#app_disk)
+    * [create](#create)
+    * [drop](#drop)
+    * [recall](#recall)
+    * [get_app_envs](#get_app_envs)
+    * [set_app_envs](#set_app_envs)
+    * [del_app_envs](#del_app_envs)
+    * [clear_app_envs](#clear_app_envs)
   * [数据操作](#%E6%95%B0%E6%8D%AE%E6%93%8D%E4%BD%9C)
+    * [set](#set)
+    * [multi_set](#multi_set)
+    * [get](#get)
+    * [multi_get](#multi_get)
+    * [multi_get_range](#multi_get_range)
+    * [multi_get_sortkeys](#multi_get_sortkeys)
+    * [del](#del)
+    * [multi_del](#multi_del)
+    * [multi_del_range](#multi_del_range)
+    * [incr](#incr)
+    * [check_and_set](#check_and_set)
+    * [check_and_mutate](#check_and_mutate)
+    * [exist](#exist)
+    * [ttl](#ttl)
+    * [hash_scan](#hash_scan)
+    * [full_scan](#full_scan)
+    * [copy_data](#copy_data)
+    * [del](#del)
+    * [clear_data](#clear_data)
+    * [count_data](#count_data)
   * [负载均衡](#%E8%B4%9F%E8%BD%BD%E5%9D%87%E8%A1%A1)
   * [数据恢复](#%E6%95%B0%E6%8D%AE%E6%81%A2%E5%A4%8D)
   * [冷备份管理](#%E5%86%B7%E5%A4%87%E4%BB%BD%E7%AE%A1%E7%90%86)
@@ -53,10 +92,11 @@ Usage:
         cluster_info           
         app                    <app_name> [-d|--detailed] [-o|--output file_name]
         app_disk               <app_name> [-d|--detailed] [-o|--output file_name]
-        ls                     [-a|-all] [-d|--detailed] [-o|--output file_name]
-                               [-s|--status all|available|creating|dropping|dropped]
-        nodes                  [-d|--detailed] [-r|--resolve_ip] [-u|--resource_usage]
-                               [-o|--output file_name] [-s|--status all|alive|unalive]
+        ls                     [-a|-all] [-d|--detailed] [-j|--json_pretty]
+                               [-o|--output file_name][-s|--status all|available|creating|dropping|dropped]
+        nodes                  [-d|--detailed] [-j|--json_pretty] [-r|--resolve_ip]
+                               [-u|--resource_usage][-o|--output file_name]
+                               [-s|--status all|alive|unalive]
         create                 <app_name> [-p|--partition_count num] [-r|--replica_count num]
                                [-e|--envs k1=v1,k2=v2...]
         drop                   <app_name> [-r|--reserve_seconds num]
@@ -91,13 +131,62 @@ Usage:
                                [-y|--sort_key_filter_pattern str] [-o|--output file_name]
                                [-i|--silent]
         incr                   <hash_key> <sort_key> [increment]
-        check_and_set          check_and_set          <hash_key> [-c|--check_sort_key str]
+        check_and_set          <hash_key> [-c|--check_sort_key str]
                                [-t|--check_type not_exist|not_exist_or_empty|exist|not_empty]
                                [match_anywhere|match_prefix|match_postfix]
                                [bytes_less|bytes_less_or_equal|bytes_equal|bytes_greater_or_equal|bytes_greater]
                                [int_less|int_less_or_equal|int_equal|int_greater_or_equal|int_greater]
                                [-o|--check_operand str] [-s|--set_sort_key str] [-v|--set_value str]
                                [-l|--set_value_ttl_seconds num] [-r|--return_check_value]
+        check_and_mutate       <hash_key> [-c|--check_sort_key str]
+                               [-t|--check_type not_exist|not_exist_or_empty|exist|not_empty]
+                               [match_anywhere|match_prefix|match_postfix]
+                               [bytes_less|bytes_less_or_equal|bytes_equal|bytes_greater_or_equal|bytes_greater]
+                               [int_less|int_less_or_equal|int_equal|int_greater_or_equal|int_greater]
+                               [-o|--check_operand str] [-r|--return_check_value]
+        exist                  <hash_key> <sort_key>
+        count                  <hash_key>
+        ttl                    <hash_key> <sort_key>
+        hash_scan              <hash_key> <start_sort_key> <stop_sort_key>
+                               [-a|--start_inclusive true|false] [-b|--stop_inclusive true|false]
+                               [-s|--sort_key_filter_type anywhere|prefix|postfix]
+                               [-y|--sort_key_filter_pattern str]
+                               [-v|--value_filter_type anywhere|prefix|postfix|exact]
+                               [-z|--value_filter_pattern str] [-o|--output file_name]
+                               [-n|--max_count num] [-t|--timeout_ms num] [-d|--detailed]
+                               [-i|--no_value]
+        full_scan              [-h|--hash_key_filter_type anywhere|prefix|postfix]
+                               [-x|--hash_key_filter_pattern str]
+                               [-s|--sort_key_filter_type anywhere|prefix|postfix|exact]
+                               [-y|--sort_key_filter_pattern str]
+                               [-v|--value_filter_type anywhere|prefix|postfix|exact]
+                               [-z|--value_filter_pattern str] [-o|--output file_name]
+                               [-n|--max_count num] [-t|--timeout_ms num] [-d|--detailed]
+                               [-i|--no_value] [-p|--partition num]
+        copy_data              <-c|--target_cluster_name str> <-a|--target_app_name str>
+                               [-p|--partition num] [-b|--max_batch_count num] [-t|--timeout_ms num]
+                               [-h|--hash_key_filter_type anywhere|prefix|postfix]
+                               [-x|--hash_key_filter_pattern str]
+                               [-s|--sort_key_filter_type anywhere|prefix|postfix|exact]
+                               [-y|--sort_key_filter_pattern str]
+                               [-v|--value_filter_type anywhere|prefix|postfix|exact]
+                               [-z|--value_filter_pattern str] [-n|--no_overwrite] [-i|--no_value]
+                               [-g|--geo_data]
+        clear_data             [-p|--partition num] [-b|--max_batch_count num] [-t|--timeout_ms num]
+                               [-h|--hash_key_filter_type anywhere|prefix|postfix]
+                               [-x|--hash_key_filter_pattern str]
+                               [-s|--sort_key_filter_type anywhere|prefix|postfix|exact]
+                               [-y|--sort_key_filter_pattern str]
+                               [-v|--value_filter_type anywhere|prefix|postfix|exact]
+                               [-z|--value_filter_pattern str] [-f|--force]
+        count_data             [-p|--partition num] [-b|--max_batch_count num] [-t|--timeout_ms num]
+                               [-h|--hash_key_filter_type anywhere|prefix|postfix]
+                               [-x|--hash_key_filter_pattern str]
+                               [-s|--sort_key_filter_type anywhere|prefix|postfix|exact]
+                               [-y|--sort_key_filter_pattern str]
+                               [-v|--value_filter_type anywhere|prefix|postfix|exact]
+                               [-z|--value_filter_pattern str] [-d|--diff_hash_key] [-a|--stat_size]
+                               [-n|--top_count num] [-r|--run_seconds num]
         remote_command         [-t all|meta-server|replica-server] [-l ip:port,ip:port...] <command>
                                [arguments...]
         server_info            [-t all|meta-server|replica-server] [-l ip:port,ip:port...]
@@ -133,7 +222,7 @@ Usage:
         clear_app_envs         [-a|--all] [-p|--prefix str]
         ddd_diagnose           [-g|--gpid appid|appid.pidx] [-d|--diagnose] [-a|--auto_diagnose]
                                [-s|--skip_prompt] [-o|--output file_name]
-        exit  
+        exit                   
 ```
 
 由于子命令很多，为了方便使用，我们根据功能不同进行分类。
