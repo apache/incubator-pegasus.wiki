@@ -91,15 +91,13 @@ Usage:
                                [-y|--sort_key_filter_pattern str] [-o|--output file_name]
                                [-i|--silent]
         incr                   <hash_key> <sort_key> [increment]
-        check_and_set          <hash_key> [-c|--check_sort_key str]
+        check_and_set          check_and_set          <hash_key> [-c|--check_sort_key str]
                                [-t|--check_type not_exist|not_exist_or_empty|exist|not_empty]
                                [match_anywhere|match_prefix|match_postfix]
-                               [-x|--hash_key_filter_pattern str]
-                               [-s|--sort_key_filter_type anywhere|prefix|postfix]
-                               [-y|--sort_key_filter_pattern str]
-                               [-v|--value_filter_type anywhere|prefix|postfix]
-                               [-z|--value_filter_pattern str] [-d|--diff_hash_key] [-a|--stat_size]
-                               [-n|--top_count num] [-r|--run_seconds num]
+                               [bytes_less|bytes_less_or_equal|bytes_equal|bytes_greater_or_equal|bytes_greater]
+                               [int_less|int_less_or_equal|int_equal|int_greater_or_equal|int_greater]
+                               [-o|--check_operand str] [-s|--set_sort_key str] [-v|--set_value str]
+                               [-l|--set_value_ttl_seconds num] [-r|--return_check_value]
         remote_command         [-t all|meta-server|replica-server] [-l ip:port,ip:port...] <command>
                                [arguments...]
         server_info            [-t all|meta-server|replica-server] [-l ip:port,ip:port...]
@@ -714,28 +712,257 @@ USAGE:  multi_del_range        <hash_key> <start_sort_key> <stop_sort_key>
                                [-i|--silent]
 ```
 
+说明：
+* 参见[multi_get_range-说明](shell工具#multi_get_range)
+
 示例：
 ```
 >>> multi_get_range xioami cloud0 cloud5 -a true -b true -s prefix -y str -n 100 -i false -r false
 ```
-说明：
-* 参见[multi_get_range-说明](shell工具#multi_get_range)
 
 
 ### incr
-原子减操作
+原子增减操作
 
 用法：
 ```
 USAGE:  incr                 <hash_key> <sort_key> [increment]
 ```
 
+说明：
+* 操作数increment可以为正数也可以为负数，所以一个incr接口就可以实现原子增或者原子减,详情参照[原子增减](单行原子操作#原子增减)
+
 示例：
 ```
->>> 
+>>> incr  cloud0 xiaomi 1
 ```
+
+
+### check_and_set
+原子CAS操作
+
+用法：
+```
+USAGE:  check_and_set          <hash_key> [-c|--check_sort_key str]
+                               [-t|--check_type not_exist|not_exist_or_empty|exist|not_empty]
+                               [match_anywhere|match_prefix|match_postfix]
+                               [bytes_less|bytes_less_or_equal|bytes_equal|bytes_greater_or_equal|bytes_greater]
+                               [int_less|int_less_or_equal|int_equal|int_greater_or_equal|int_greater]
+                               [-o|--check_operand str] [-s|--set_sort_key str] [-v|--set_value str]
+                               [-l|--set_value_ttl_seconds num] [-r|--return_check_value]
+```
+
 说明：
-* 
+* 对比交换，最初是表示一条CPU的原子指令，其作用是让CPU先进行比较两个值是否相等，然后原子地更新某个位置的值。参照[CAS操作](单行原子操作#cas操作)
+
+示例：该命令表征检查hashKey为“cloud”，且存在sortKey为“90”时，set sortKey-value为“91”-“91”
+```
+>>> check_and_set cloud -c 90 -t exist match_anywhere bytes_less int_less  -s 91 -v 91 -r
+```
+
+
+### check_and_mutate
+原子CAS扩展版本，参见[原子CAS扩展版本](Java客户端文档#checkAndMutate)
+
+用法：
+```
+USAGE:  check_and_mutate       <hash_key> [-c|--check_sort_key str]
+                               [-t|--check_type not_exist|not_exist_or_empty|exist|not_empty]
+                               [match_anywhere|match_prefix|match_postfix]
+                               [bytes_less|bytes_less_or_equal|bytes_equal|bytes_greater_or_equal|bytes_greater]
+                               [int_less|int_less_or_equal|int_equal|int_greater_or_equal|int_greater]
+                               [-o|--check_operand str] [-r|--return_check_value]
+```
+
+
+### exist
+查询某条数据是否存在
+
+用法：
+```
+USAGE:  exist <hash_key> <sort_key>
+```
+
+示例：
+```
+>>> exist xiaomi cloud0
+```
+
+### count
+获取同一HashKey下的SortKey的个数
+
+用法：
+```
+USAGE:  count <hash_key>
+```
+
+示例：
+```
+>>> count xiaomi
+```
+
+
+### ttl
+查询某条数据的TTL（Time To Live）时间，返回剩余的live时间，单位为秒；返回Infinite表示没有TTL限制
+
+用法：
+```
+USAGE:  ttl <hash_key> <sort_key>
+```
+
+示例：
+```
+>>> ttl xiaomi cloud
+```
+
+
+### hash
+查询某条数据的TTL（Time To Live）时间，返回剩余的live时间，单位为秒；返回Infinite表示没有TTL限制
+
+用法：
+```
+USAGE:  hash <hash_key> <sort_key>
+```
+
+示例：
+```
+>>> hash xiaomi cloud
+```
+
+### hash_scan
+逐条扫描同一HashKey下的数据，可指定SortKey的查询范围和过滤条件，结果按照SortKey排序
+
+用法：
+```
+USAGE:  hash_scan <hash_key> <start_sort_key> <stop_sort_key> [-a|--start_inclusive true|false] 
+                                                              [-b|--stop_inclusive true|false] 
+                                                              [-s|--sort_key_filter_type anywhere|prefix]
+                                                              [-y|--sort_key_filter_pattern str]
+                                                              [-v|--value_filter_type anywhere|prefix|postfix|exact
+                                                              [-z|--value_filter_pattern str]
+                                                              [-o|--output file_name] 
+                                                              [-n|--max_count num] 
+                                                              [-t|--timeout_ms num]
+                                                              [-d|--detailed] 
+                                                              [-i|--no_value]
+```
+
+说明：
+* `-a|--start_inclusive`参数：指定是否包含StartSortKey，默认为true
+* `-b|--stop_inclusive`参数：指定是否包含StopSortKey，默认为false
+* `-s|--sort_key_filter_type`参数：指定SortKey的过滤类型，包括无过滤、任意位置匹配、前缀匹配和后缀匹配，默认无过滤
+* `-y|--sort_key_filter_pattern`参数：指定SortKey的过滤模式串，空串相当于无过滤
+* `-v|--value_filter_type`参数：指定value过滤类型，包括任意位置匹配、前缀匹配、后缀匹配等
+* `-z|--value_filter_pattern str`参数：指定value的过滤模式串，空串相当于无过滤
+* `-o|--output file_name`参数：指定输出结果存入的文件名
+* `-n|--max_count num`参数：指定获取值的最大数量
+* `-t|--timeout_ms num`参数：指定获取数据的超时时间
+* `-d|--detailed`参数：输出数据的详细存储信息，包括app_id,partition_index,server_ip
+* `-i|--no_value`参数：不获取value值，仅输出hash_key和sort_key
+示例：
+```
+>>> hash_scan xiaomi cloud00 cloud01
+```
+
+
+### full_scan
+对表进行全扫描，可指定HashKey和SortKey和Value的过滤条件，同一HashKey的结果按照SortKey排序，HashKey之间无顺序保证
+
+用法：
+```
+USAGE: full_scan      [-h|--hash_key_filter_type anywhere|prefix|postfix]
+                      [-x|--hash_key_filter_pattern str]
+                      [-s|--sort_key_filter_type anywhere|prefix]
+                      [-y|--sort_key_filter_pattern str]
+                      [-v|--value_filter_type anywhere|prefix|postfix|exact
+                      [-z|--value_filter_pattern str]
+                      [-o|--output file_name] 
+                      [-n|--max_count num] 
+                      [-t|--timeout_ms num]
+                      [-d|--detailed] 
+                      [-i|--no_value]
+```
+
+示例：
+```
+>>> full_scan 
+```
+
+### copy_data
+将一个表的数据逐条插入到另外一个表
+
+用法：
+```
+USAGE:  copy_data          <-c|--target_cluster_name str> <-a|--target_app_name str> [-s|--max_split_count num] 
+                                                                                     [-p|--partition num]
+                                                                                     [-b|--max_batch_count num]
+	                                                                             [-t|--timeout_ms num]
+                                                                                     [-h|--hash_key_filter_type anywhere|prefix|postfix] 
+                                                                                     [-x|--hash_key_filter_pattern str]
+                                                                                     [-s|--sort_key_filter_type anywhere|prefix|postfix|exact]
+                                                                                     [-y|--sort_key_filter_pattern str]
+                                                                                     [-v|--value_filter_type anywhere|prefix|postfix|exact]
+                                                                                     [-z|--value_filter_pattern str]
+                                                                                     [-n|--no_overwrite] [-i|--no_value] [-g|--geo_data]
+                                                                                     
+```
+
+说明：
+* 源表通过use命令指定，目标表通过-c和-a命令执行，目标表可以在另外一个集群，详细用法参见[Table迁移](Table迁移#copy_data迁移)，可指定HashKey和SortKey和Value的过滤条件
+
+示例：
+```
+>>> copy_data -c ClusterB -a TableB -t 10000
+```
+
+
+### clear_data
+将一个表的数据逐条删除，实际上就是先扫描数据，然后对每一条数据执行删除操作，可指定HashKey和SortKey和Value的过滤条件
+
+用法：
+```
+USAGE:  clear_data             [-p|--partition num] 
+                               [-b|--max_batch_count num] 
+                               [-t|--timeout_ms num]
+                               [-h|--hash_key_filter_type anywhere|prefix|postfix]
+                               [-x|--hash_key_filter_pattern str]
+                               [-s|--sort_key_filter_type anywhere|prefix|postfix|exact]
+                               [-y|--sort_key_filter_pattern str]
+                               [-v|--value_filter_type anywhere|prefix|postfix|exact]
+                               [-z|--value_filter_pattern str]
+                               [-f|--force]
+```
+
+示例：
+```
+>>> clear_data
+```
+
+### count_data
+统计一个表的数据条数，可加-z选项统计数据大小，可指定HashKey和SortKey和Value的过滤条件
+
+用法：
+```
+USAGE:  count_data             [-p|--partition num] [-b|--max_batch_count num] [-t|--timeout_ms num]
+                               [-h|--hash_key_filter_type anywhere|prefix|postfix]
+                               [-x|--hash_key_filter_pattern str]
+                               [-s|--sort_key_filter_type anywhere|prefix|postfix|exact]
+                               [-y|--sort_key_filter_pattern str]
+                               [-v|--value_filter_type anywhere|prefix|postfix|exact]
+                               [-z|--value_filter_pattern str] [-d|--diff_hash_key] [-a|--stat_size]
+                               [-n|--top_count num] [-r|--run_seconds num]
+```
+
+说明：
+* `-d|--diff_hash_key`参数：
+* `-n|--top_count`参数：
+* `-a|--stat_size`参数：
+* `-r|--run_seconds num`参数：
+
+示例：
+```
+>>> count
+```
 
 
 ## 负载均衡
@@ -747,7 +974,6 @@ USAGE:  incr                 <hash_key> <sort_key> [increment]
 | balance | 发送balance操作，包括move_pri、copy_pri、copy_sec等
 
 关于负载均衡的详细文档，请参考[负载均衡](负载均衡)。
-
 
 
 ## 数据恢复
