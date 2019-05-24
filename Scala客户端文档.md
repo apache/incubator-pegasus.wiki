@@ -15,13 +15,9 @@ sbt package
 ```bash
 sbt publish-local
 ```
-安装完成后，通过maven配置在项目中使用，例如：
+安装完成后，通过sbt配置在项目中使用，例如：
 ```xml
-<dependency>
-    <groupId>com.xiaomi</groupId>
-    <artifactId>pegasus-scala-client_2.11</artifactId>
-    <version>0.0.5</version>
-</dependency>
+
 ```
 # 使用客户端
 
