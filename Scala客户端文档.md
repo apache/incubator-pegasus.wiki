@@ -6,7 +6,7 @@
 git clone https://github.com/XiaoMi/pegasus-scala-client.git
 cd pegasus-scala-client
 ```
-选择所使用的版本并构建，建议使用master版本。同时注意，scala客户端构建依赖[Java客户端](https://github.com/XiaoMi/pegasus-java-client)，请参考[获取Java客户端](https://github.com/XiaoMi/pegasus/wiki/Java%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%96%87%E6%A1%A3#%E8%8E%B7%E5%8F%96java%E5%AE%A2%E6%88%B7%E7%AB%AF)在项目中添加依赖。  
+选择所使用的版本并构建，建议使用master版本。同时注意，scala客户端构建依赖[Java客户端](https://github.com/XiaoMi/pegasus-java-client)，请参考[获取Java客户端](https://github.com/XiaoMi/pegasus/wiki/Java%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%96%87%E6%A1%A3#%E8%8E%B7%E5%8F%96java%E5%AE%A2%E6%88%B7%E7%AB%AF)在项目中添加Java依赖。  
 ```bash
 #打包成Jar包
 sbt package
