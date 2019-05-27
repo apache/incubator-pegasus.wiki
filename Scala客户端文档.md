@@ -1,4 +1,38 @@
 项目地址：[https://github.com/xiaomi/pegasus-scala-client](https://github.com/xiaomi/pegasus-scala-client)。
+<!-- TOC -->
+- [获取客户端：](#%E8%8E%B7%E5%8F%96%E5%AE%A2%E6%88%B7%E7%AB%AF)
+- [使用客户端](#%E4%BD%BF%E7%94%A8%E5%AE%A2%E6%88%B7%E7%AB%AF)
+  - [获取实例](#%E8%8E%B7%E5%8F%96%E5%AE%9E%E4%BE%8B)
+  - [数据操作](#%E6%95%B0%E6%8D%AE%E6%93%8D%E4%BD%9C)
+- [接口定义](#%E6%8E%A5%E5%8F%A3%E5%AE%9A%E4%B9%89)
+  - [ScalaPegasusClient接口](#scalapegasusclient%E6%8E%A5%E5%8F%A3)
+    - [实现原理](#%E5%AE%9E%E7%8E%B0%E5%8E%9F%E7%90%86)
+    - [API功能](#api%E5%8A%9F%E8%83%BD)
+      - [exists](#exists)
+      - [sortKeyCount](#sortkeycount)
+      - [get](#get)
+      - [batchGet](#batchget)
+      - [batchGet2](#batchget2)
+      - [multiGet](#multiget)
+      - [multiGetRange](#multigetrange)
+      - [batchMultiGet](#batchmultiget)
+      - [batchMultiGet2](#batchmultiget2)
+      - [set](#set)
+      - [batchSet](#batchset)
+      - [batchSet2](#batchset2)
+      - [multiSet](#multiset)
+      - [batchMultitSet](#batchmultitset)
+      - [batchMultitSet2](#batchmultitset2)
+      - [del](#del)
+      - [batchDel](#batchdel)
+      - [batchDel2](#batchdel2)
+      - [multiDel](#multidel)
+      - [batchMultiDel](#batchmultidel)
+      - [batchMultiDel2](#batchmultidel2)
+      - [ttl](#ttl)
+      - [incr](#incr)
+
+<!-- /TOC -->
 # 获取客户端：  
 项目地址：[Pegasus scala client](https://github.com/xiaomi/pegasus-scala-client)  
 下载：
@@ -59,14 +93,12 @@ pegasusClient.close
 ```
 # 接口定义
 scala的客户端类地址为：`com.xiaomi.infra.pegasus.scalaclient`，主要包括以下四个类：
-
 | 类名                      | 功能                                                   |
 | ------------------------- | ------------------------------------------------------ |
 | ScalaPegasusClientFactory | Client工厂类，用于创建Client实例                       |
 | ScalaPegasusClient        | Client类，封装了各种**同步API**，也可用于创建Table实例 |
 | ScalaPegasusTable         | Table类，封装了操作单个Table数据的**同步API**          |
 | ScalaPegasusAsyncTable    | Table类，封装了操作单个Table数据的**异步API**          |
-
 用户可以选择使用Client类（ScalaPegasusClient）或者是Table类（ScalaPegasusTable或者ScalaPegasusAsyncTable）存取数据，区别如下：
   * Client类直接在参数中指定表名，省去了打开表的动作，使用更便捷。
   * Table类同时支持**同步和异步API**，而Client类只支持**同步API**。
