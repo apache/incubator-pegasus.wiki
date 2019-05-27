@@ -49,12 +49,16 @@ sbt package
 ```bash
 sbt publish-local
 ```
+或者，安装到本地的maven repository
+```bash
+sbt publish-m2
+```
 如果你的项目通过maven构建，则可通过maven配置在项目中使用（Jar包需要在maven仓库中），例如：
 ```xml
 <dependency>
-    <groupId>com.xiaomi</groupId>
-    <artifactId>pegasus-scala-client_2.11</artifactId>
-    <version>0.0.5</version>
+    <groupId>com.xiaomi.infra</groupId>
+    <artifactId>pegasus-scala-client</artifactId>
+    <version>1.11.4-0.0.5</version>
 </dependency>
 ```
 # 使用客户端
