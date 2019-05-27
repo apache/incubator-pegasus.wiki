@@ -144,7 +144,7 @@ table：表名，通常为`String`类型
 hashKey：通常为`String`类型  
 return：返回sortKeys个数，`long`类型
 #### get
-获取一条数据，参见[Java Client#get](https://github.com/XiaoMi/pegasus/wiki/Java%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%96%87%E6%A1%A3#get)
+获取一条数据，参见[Java客户端文档#get](https://github.com/XiaoMi/pegasus/wiki/Java%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%96%87%E6%A1%A3#get)
 ```scala
 get[H, S](table: String, hashKey: H, sortKey: S)
 ```
