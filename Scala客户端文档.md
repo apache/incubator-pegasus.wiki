@@ -52,7 +52,7 @@ sbt publish-local
 sbt publish-m2
 ```
 项目默认使用scala-2.11进行构建，打包发布时则同时发布2.11版本（pegasus-scala-client_2.11）和2.12版本（pegasus-scala-client_2.12），如果你的项目使用sbt构建，则可配置为：
-```xml
+```sbt
 //使用sbt仓库，不需要添加后缀，默认使用当前scala版本号，即使用2.12
 scalaVersion := "2.12.8"
 libraryDependencies ++= Seq(
@@ -60,7 +60,7 @@ libraryDependencies ++= Seq(
 )
 ```
 或者配置为：
-```xml
+```sbt
 //使用maven仓库，需要添加后缀
 scalaVersion := "2.12.8"
 libraryDependencies ++= Seq(
