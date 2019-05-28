@@ -12,15 +12,19 @@ Pegasus提供了一系列丰富的功能支持，如快照冷备份，表的软�
 
 Pegasus目前只支持在Linux平台运行。当前我们提供如下几种安装方式：
 
-- 下载 Release 包
+- **下载 Release 包**
 
-在 https://github.com/XiaoMi/pegasus/releases 下载二进制包。如对于 1.11.3 版本而言，你可以下载：[pegasus-1.11.3-b45cb06-linux-x86_64-release.zip](https://github.com/XiaoMi/pegasus/releases/download/v1.11.3/pegasus-1.11.3-b45cb06-linux-x86_64-release.zip)，这其中有我们用于搭建系统所需要的全部组件。
+在 https://github.com/XiaoMi/pegasus/releases 下载二进制包。
 
-- 手动编译
+如对于1.11.3版本而言，你可以下载：[pegasus-1.11.3-b45cb06-linux-x86_64-release.zip](https://github.com/XiaoMi/pegasus/releases/download/v1.11.3/pegasus-1.11.3-b45cb06-linux-x86_64-release.zip)，这其中包含我们用于搭建系统所需要的全部组件。
+
+现在Pegasus依然出于快速迭代状态，建议你使用时选择最新版本。
+
+- **手动编译**
 
 请参照在 [编译构建](https://github.com/XiaoMi/pegasus/wiki/%E7%BC%96%E8%AF%91%E6%9E%84%E5%BB%BA) 页面中的指示进行编译。
 
-- 下载 Docker 镜像：
+- **下载 Docker 镜像**
 
 尚未支持，敬请期待
 
