@@ -61,7 +61,7 @@ libraryDependencies ++= Seq(
 ```
 或者配置为：
 ```sbt
-//使用maven仓库，需要添加后缀
+//使用maven仓库(你可以使用resolvers ++= Seq()添加自定义maven仓库)，需要添加后缀
 scalaVersion := "2.12.8"
 libraryDependencies ++= Seq(
     "com.xiaomi.infra" % "pegasus-scala-client_2.11" % "1.11.4-1-SNAPSHOT"
