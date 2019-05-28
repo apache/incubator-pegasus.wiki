@@ -333,8 +333,8 @@ USAGE:  timeout                  [time_in_ms]
 （1）meta_server、zookeeper的节点信息。  
 （2）meta_function_level：负载均衡策略。  
 （3）balance_operation_count：负载均衡操作统计，包括move_pri、move_pri、copy_sec、total。负载均衡信息参见[负载均衡](负载均衡)。  
-（4）primary_replica_count_stddev：  
-（5）total_replica_count_stddev：  
+（4）primary_replica_count_stddev：负载均衡衡量指标
+（5）total_replica_count_stddev：负载均衡衡量指标
 
 ### nodes
 获取replica节点列表，默认以IP地址表示各个节点，并输出基本信息。
