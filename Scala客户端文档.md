@@ -1,6 +1,5 @@
-项目地址：[https://github.com/xiaomi/pegasus-scala-client](https://github.com/xiaomi/pegasus-scala-client)。
 <!-- TOC -->
-- [获取客户端：](#%E8%8E%B7%E5%8F%96%E5%AE%A2%E6%88%B7%E7%AB%AF)
+- [获取客户端](#%E8%8E%B7%E5%8F%96%E5%AE%A2%E6%88%B7%E7%AB%AF)
 - [使用客户端](#%E4%BD%BF%E7%94%A8%E5%AE%A2%E6%88%B7%E7%AB%AF)
   - [获取实例](#%E8%8E%B7%E5%8F%96%E5%AE%9E%E4%BE%8B)
   - [数据操作](#%E6%95%B0%E6%8D%AE%E6%93%8D%E4%BD%9C)
@@ -33,27 +32,26 @@
       - [incr](#incr)
 
 <!-- /TOC -->
-# 获取客户端：  
+# 获取客户端  
 项目地址：[Pegasus scala client](https://github.com/xiaomi/pegasus-scala-client)  
 下载：
 ```bash
 git clone https://github.com/XiaoMi/pegasus-scala-client.git
 cd pegasus-scala-client
 ```
-选择所使用的版本并构建，建议使用master版本。同时注意，scala客户端构建依赖[Java客户端](https://github.com/XiaoMi/pegasus-java-client)，请参考[获取Java客户端](https://github.com/XiaoMi/pegasus/wiki/Java%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%96%87%E6%A1%A3#%E8%8E%B7%E5%8F%96java%E5%AE%A2%E6%88%B7%E7%AB%AF)在项目中添加Java依赖。  
+选择所使用的版本并构建，建议使用master版本。同时注意，scala客户端构建依赖[Java客户端](https://github.com/XiaoMi/pegasus-java-client)，请参考[获取Java客户端](https://github.com/XiaoMi/pegasus/wiki/Java%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%96%87%E6%A1%A3#%E8%8E%B7%E5%8F%96java%E5%AE%A2%E6%88%B7%E7%AB%AF)在项目中添加Java依赖。你可以打包成Jar包进行使用：
 ```bash
-#打包成Jar包
 sbt package
 ```
 或者，安装到本地的sbt repository，方便在sbt项目中使用：
 ```bash
 sbt publish-local
 ```
-或者，安装到本地的maven repository
+或者，安装到本地的maven repository：
 ```bash
 sbt publish-m2
 ```
-如果你的项目通过maven构建，则可通过maven配置在项目中使用（Jar包需要在maven仓库中），例如：
+如果你的项目通过maven构建，则可通过maven配置在项目中使用，例如：
 ```xml
 <dependency>
     <groupId>com.xiaomi.infra</groupId>
@@ -89,7 +87,7 @@ val pegasusClient = ScalaPegasusClientFactory.createClient(pegasusConfig)
 ```scala
 val hashKey = 12345L
 pegasusClient.set(table, hashKey, "sort_1", "value_1")
-val value = c.get(table, hashKey, "sort_1").as[String]
+val value = pegasusClient.get(table, hashKey, "sort_1").as[String]
 pegasusClient.del(table, hashKey, "sort_1")
 pegasusClient.exists(table, hashKey, "sort_1") 
 pegasusClient.sortKeyCount(table, hashKey)
@@ -110,21 +108,20 @@ scala的客户端类地址为：`com.xiaomi.infra.pegasus.scalaclient`，主要�
   * Table类同时支持**同步和异步API**，而Client类只支持**同步API**。
   * Table类可以为每个操作设置单独的超时，而Client类无法单独指定超时，只能使用配置文件中的默认超时。
   * Table类的超时更准确，而Client类在首次读写请求时可能需要在内部初始化Table对象，所以首次读写的超时可能不太准确。
-  * 推荐用户首选Table类。
 ## ScalaPegasusClient接口
 ### 实现原理
 `ScalaPegasusClient`接口通过持有`ScalaPegasusTable`实现对特定表的访问，而`ScalaPegasusTable`实际是封装了Java client的接口`PegasusTableInterface`而实现的。函数形式如下所示：
 ```scala
 def get[H, S](table: String, hashKey: H, sortKey: S)(implicit hSer: SER[H], sSer: SER[S]) = {
     getTable(table).get(hashKey, sortKey)
-    }
+}
 ```
 每一个数据表的操作函数都被定义为泛型函数，参数列表`(table: String, hashKey: H, sortKey: S)`是实际传入的参数，同时使用隐式参数`(implicit hSer: SER[H], sSer: SER[S])`完成对参数列表`(table: String, hashKey: H, sortKey: S)`泛型的转换。其中SER[H]是类`Serializers`的泛型声明，该类包含对不同泛型对象的隐式转换函数（转换成Java client中`PegasusTableInterface`的`byte[]参数`，在scala中对应为`Array[Byte]`，例子展示的是当泛型在使用的时候被定义为`String`时的隐式转换函数：
 ```scala
 implicit object Utf8String extends Serializer[String] {
     override def serialize(obj: String): Array[Byte] = if (obj == null) null else obj.getBytes("UTF-8")
     override def deserialize(bytes: Array[Byte]): String = if (bytes == null) null else  new String(bytes, "UTF-8")
-    }
+}
 ```
 客户端在调用`ScalaPegasusClient`提供的方法时，当对第一个参数列表的泛型参数传入`String`类型变量的时候，将被自动转换为`Array[Byte]`类型变量，并传入`PegasusTableInterface`的对应方法中。请确保包含`Serializers._`，否则无法完成参数的类型转换，你可以使用：
 ```scala
@@ -144,7 +141,7 @@ return： 返回是否存在，`boolean`类型
 #### sortKeyCount
 获取一个hashkey下的sortkey值，参见[Java客户端文档#sortKeyCount](https://github.com/XiaoMi/pegasus/wiki/Java%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%96%87%E6%A1%A3#sortkeycount)
 ```scala
- def sortKeyCount[H](table: String, hashKey: H)
+def sortKeyCount[H](table: String, hashKey: H)
 ```
 table：表名，通常为`String`类型  
 hashKey：通常为`String`类型  
@@ -152,7 +149,7 @@ return：返回sortKeys个数，`long`类型
 #### get
 获取一条数据，参见[Java客户端文档#get](https://github.com/XiaoMi/pegasus/wiki/Java%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%96%87%E6%A1%A3#get)
 ```scala
-get[H, S](table: String, hashKey: H, sortKey: S)
+def get[H, S](table: String, hashKey: H, sortKey: S)
 ```
 table：表名，通常为`String`类型  
 hashKey：通常为`String`类型  
@@ -164,10 +161,10 @@ return：返回获取值，`Array[Byte]`类型，你可以使用`as[String]`转�
 def batchGet[H, S](table: String, keys: List[PegasusKey[H, S]])
 ```
 table：表名，通常为`String`类型  
-keys：PegasusKey列表，有hashKey和SortKey组成  
+keys：PegasusKey列表，由hashKey和SortKey组成  
 return：返回获取值列表，`PegasusResultList`类型
 #### batchGet2
-读取一批数据，对get函数的批量封装。该函数并发地向server发送异步请求，但与上面batchGet不同的是，无论请求成功还是失败，它都会等待所有请求结束。用户可以根据results中的PException是否设置来判断请求成功还是失败，并可以选择只使用成功的结果。参见[Java客户端文档#batchGet2](https://github.com/XiaoMi/pegasus/wiki/Java%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%96%87%E6%A1%A3#batchget)
+读取一批数据，对get函数的批量封装。该函数并发地向server发送异步请求，但与上面batchGet不同的是，无论请求成功还是失败，它都会等待所有请求结束，参见[Java客户端文档#batchGet2](https://github.com/XiaoMi/pegasus/wiki/Java%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%96%87%E6%A1%A3#batchget)
 ```scala
 def batchGet2[H, S](table: String, keys: Seq[PegasusKey[H, S]])
 ```
@@ -175,13 +172,13 @@ table：表名，通常为`String`类型
 keys：PegasusKey列表，有hashKey和SortKey组成  
 return：返回获取值列表，`PegasusResultList`类型
 #### multiGet
-Java client提供了多种multiGet接口，提供读同一HashKey下的多行数据，这里封装的是：
+Java client包含多种multiGet接口，提供读同一HashKey下的多行数据功能，这里封装的是：
 ```Java
 public boolean multiGet(String tableName, byte[] hashKey, 
                         List<byte[]> sortKeys, int maxFetchCount, 
                         int maxFetchSize, List<Pair<byte[], byte[]>> values) throws PException;
 ```
-支持最大数据量（`maxFetchCount`）和最大数据大小（`maxFetchSize`），参见[Java客户端文档#multiGet](https://github.com/XiaoMi/pegasus/wiki/Java%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%96%87%E6%A1%A3#multiget)
+支持最大数据量`maxFetchCount`和最大数据大小`maxFetchSize`的参数设置，参见[Java客户端文档#multiGet](https://github.com/XiaoMi/pegasus/wiki/Java%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%96%87%E6%A1%A3#multiget)
 ```scala
 def multiGet[H, S](table: String, hashKey: H, sortKeys: Seq[S],
             maxFetchCount: Int = 100, maxFetchSize: Int = 1000000)
@@ -190,28 +187,30 @@ table：表名，通常为`String`类型
 hashKey：通常为`String`类型  
 sortKeys：sortKey列表  
 maxFetchCount：最大获取数据量，这里默认为100  
-maxFetchSize：最大获取数据值大小，这里默认为1000000字节
+maxFetchSize：最大获取数据值大小，这里默认为1000000字节  
 return：返回获取值列表，`convertMultiGetResult`类型
 #### multiGetRange
-Java client提供了多种multiGet接口，提供读同一HashKey下的多行数据，这里封装的是：
+Java client包含多种multiGet接口，提供读同一HashKey下的多行数据功能，这里封装的是：
 ```java
 public boolean multiGet(String tableName, byte[] hashKey,
                     byte[] startSortKey, byte[] stopSortKey, MultiGetOptions options,
                     int maxFetchCount, int maxFetchSize,
                     List<Pair<byte[], byte[]>> values) throws PException;
 ```
-可以支持SortKey的范围查询和条件过滤，只读取满足特定条件的数据。参见[Java客户端文档#multiGet](https://github.com/XiaoMi/pegasus/wiki/Java%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%96%87%E6%A1%A3#multiget)
+可以支持SortKey的范围查询和条件过滤，只读取满足特定条件的数据，参见[Java客户端文档#multiGet](https://github.com/XiaoMi/pegasus/wiki/Java%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%96%87%E6%A1%A3#multiget)
 ```scala
-    def multiGetRange[H, S](hashKey: H, startSortKey: S, stopSortKey: S, options: Options.MultiGet,
-            maxFetchCount: Int = 100, maxFetchSize: Int = 1000000, timeout: Duration = 0 milli)
+def multiGetRange[H, S](hashKey: H, startSortKey: S, stopSortKey: S, 
+                        options: Options.MultiGet,
+                        maxFetchCount: Int = 100, maxFetchSize: Int = 1000000, 
+                        timeout: Duration = 0 milli)
 ```
 table：表名，通常为`String`类型  
 hashKey：hashKey，通常为`String`类型  
 startSortKey：sortKey范围的起始值  
 stopSortKey：sortKey范围的终止值  
 options：查询条件  
-maxFetchCount：最大数据量，默认为100
-maxFetchSize：最大数据值大小，默认为1000000字节
+maxFetchCount：最大数据量，默认为100  
+maxFetchSize：最大数据值大小，默认为1000000字节  
 timeout：获取数据超时时间，默认为0，表示使用配置文件中的数值  
 return：返回获取值列表，`convertMultiGetResult`类型
 #### batchMultiGet
@@ -223,7 +222,7 @@ keys：hashKey-sortKeys列表，如：`Seq(("1",Seq("1","2")),("1",Seq("1","2"))
 timeout：获取数据超时时间，默认为0，表示使用配置文件中的数值  
 return：返回获取值列表，`List`类型  
 #### batchMultiGet2
-对multiGet函数的批量封装。该函数并发地向server发送异步请求，并等待结果。但与上面batchMultiGet不同的是，无论请求成功还是失败，它都会等待所有请求结束。参见[Java客户端文档#batchMultiGet2](https://github.com/XiaoMi/pegasus/wiki/Java%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%96%87%E6%A1%A3#batchmultiget2)
+对multiGet函数的批量封装。该函数并发地向server发送异步请求，并等待结果。但与上面batchMultiGet不同的是，无论请求成功还是失败，它都会等待所有请求结束，参见[Java客户端文档#batchMultiGet2](https://github.com/XiaoMi/pegasus/wiki/Java%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%96%87%E6%A1%A3#batchmultiget2)
 ```scala
 def batchMultiGet2[H, S](keys: Seq[(H, Seq[S])], timeout: Duration = 0 milli)
 ```
@@ -233,7 +232,7 @@ return：返回获取值列表，`List`类型
 #### set
 写单行数据
 ```scala
-set[H, S, V](hashKey: H, sortKey: S, value: V, ttl: Duration = 0 second, timeout: Duration = 0 milli)
+def set[H, S, V](hashKey: H, sortKey: S, value: V, ttl: Duration = 0 second, timeout: Duration = 0 milli)
 ```
 hashKey：通常为`String`类型  
 sortKey：通常为`String`类型  
@@ -247,10 +246,10 @@ return：无返回值
 def batchSet[H, S, V](table: String, items: Seq[SetItem[H, S, V]])
 ```
 table：表名，通常为`String`类型  
-items：写入值列表，有hashKey、sortKey、value组成  
+items：写入值列表，由hashKey、sortKey、value组成  
 return：请求成功的个数（该方法不是原子的，有可能出现部分成功部分失败的情况，用户可以选择只使用成功的结果）
 #### batchSet2
-对set函数的批量封装。该函数并发地向server发送异步请求，并等待结果。但与上面batchSet不同的是，无论请求成功还是失败，它都会等待所有请求结束。参见[Java客户端文档#batchSet2](https://github.com/XiaoMi/pegasus/wiki/Java%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%96%87%E6%A1%A3#batchset2)
+对set函数的批量封装。该函数并发地向server发送异步请求，并等待结果。但与上面batchSet不同的是，无论请求成功还是失败，它都会等待所有请求结束，参见[Java客户端文档#batchSet2](https://github.com/XiaoMi/pegasus/wiki/Java%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%96%87%E6%A1%A3#batchset2)
 #### multiSet
 Java client有两种接口，提供写同一HashKey下的多行数据，这里封装的是：
 ```java
