@@ -802,7 +802,7 @@ USAGE:  multi_del_range        <hash_key> <start_sort_key> <stop_sort_key>
 ```
 
 说明：
-* `-i|--silent`参数：
+* `-i|--silent`参数：如果为`true`表示不打印删除时的日志
 * 其与参数，参见[multi_get_range-说明](shell工具#multi_get_range)
 
 示例：
@@ -1029,7 +1029,7 @@ USAGE:  clear_data             [-p|--partition num]
 说明：
 * `-p|--partition num`参数：指定删除的分片
 * `-b|--max_batch_count num`参数：指定一次性删除的最大数量
-* `-f|--force`参数：
+* `-f|--force`参数：如果为`true`，则表示删除，否则无法删除并打印再次确认信息“ERROR: be careful to clear data!!! Please specify --force if you are determined to do”
 * 其余参数均为过滤条件，参见[multi_get_range](Shell工具#multi_get_range)
 示例：
 ```
@@ -1037,7 +1037,7 @@ USAGE:  clear_data             [-p|--partition num]
 ```
 
 ### count_data
-统计一个表的数据条数，可加-z选项统计数据大小，可指定HashKey和SortKey和Value的过滤条件
+统计一个表的数据条数，可指定HashKey和SortKey和Value的过滤条件
 
 用法：
 ```
@@ -1054,10 +1054,10 @@ USAGE:  count_data             [-p|--partition num] [-b|--max_batch_count num] [
 说明：
 * `-p|--partition`参数：指定删除的分片
 * `-b|--max_batch_count`参数：指定一次性删除的最大数量
-* `-d|--diff_hash_key`参数：
-* `-n|--top_count`参数：
+* `-d|--diff_hash_key`参数：统计hashKey数量
+* `-n|--top_count`参数：仅展示指定数量的数据
 * `-a|--stat_size`参数：统计当前value的大小，单位字节
-* `-r|--run_seconds num`参数：
+* `-r|--run_seconds num`参数：仅运行指定时间进行统计
 * 其余参数均为过滤条件，参见[multi_get_range](Shell工具#multi_get_range)
 
 示例：
