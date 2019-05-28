@@ -845,7 +845,7 @@ USAGE:  check_and_set          <hash_key> [-c|--check_sort_key str]
 说明：
 * 对比交换，最初是表示一条CPU的原子指令，其作用是让CPU先进行比较两个值是否相等，然后原子地更新某个位置的值。参照[CAS操作](单行原子操作#cas操作)
 
-示例：
+示例：  
 该命令表征检查hashKey为“cloud”，且存在sortKey为“90”时，set sortKey-value为“91”-“91”
 ```
 >>> check_and_set cloud -c 90 -t exist match_anywhere bytes_less int_less  -s 91 -v 91 -r
@@ -950,6 +950,7 @@ USAGE:  hash_scan <hash_key> <start_sort_key> <stop_sort_key> [-a|--start_inclus
 * `-t|--timeout_ms num`参数：指定获取数据的超时时间
 * `-d|--detailed`参数：输出数据的详细存储信息，包括app_id,partition_index,server_ip
 * `-i|--no_value`参数：不获取value值，仅输出hash_key和sort_key
+
 示例：
 ```
 >>> hash_scan xiaomi cloud00 cloud01
@@ -974,8 +975,9 @@ USAGE: full_scan      [-h|--hash_key_filter_type anywhere|prefix|postfix]
                       [-i|--no_value]
 ```
 说明：
-* 参数说明参见[hash_scan](Shell工具#hashKey_scan)
-示例：
+* 参数说明参见[hash_scan](Shell工具#hashKey_scan) 
+ 
+实例：
 ```
 >>> full_scan 
 ```
@@ -1050,8 +1052,8 @@ USAGE:  count_data             [-p|--partition num] [-b|--max_batch_count num] [
 ```
 
 说明：
-* `-p|--partition num`参数：指定删除的分片
-* `-b|--max_batch_count num`参数：指定一次性删除的最大数量
+* `-p|--partition`参数：指定删除的分片
+* `-b|--max_batch_count`参数：指定一次性删除的最大数量
 * `-d|--diff_hash_key`参数：
 * `-n|--top_count`参数：
 * `-a|--stat_size`参数：统计当前value的大小，单位字节
