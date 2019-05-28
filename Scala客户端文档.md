@@ -56,7 +56,7 @@ sbt publish-m2
 <dependency>
     <groupId>com.xiaomi.infra</groupId>
     <artifactId>pegasus-scala-client</artifactId>
-    <version>1.11.4-0.0.5</version>
+    <version>1.11.4-1</version>
 </dependency>
 ```
 # 使用客户端
