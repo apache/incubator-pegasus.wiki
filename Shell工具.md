@@ -308,7 +308,7 @@ USAGE:  timeout                  [time_in_ms]
 ```
 
 说明：
-* 如果不指定[time_in_ms],则输出当前的超时时间。
+* 如果不指定[time_in_ms]，则输出当前的超时时间。
 
 示例：
 ```
@@ -476,7 +476,7 @@ USAGE:  app                      <app_name> [-d|--detailed] [-o|--output file_na
 ```
 
 ### app_stat
-获取表的读写和存储统计信息,如get、put、del等
+获取表的读写和存储统计信息，如get、put、del等。
 
 用法：
 ```
@@ -723,7 +723,7 @@ USAGE:  multi_get              <hash_key> [sort_key...]
 ```
 
 ### multi_get_range
-通过指定SortKey的查询范围和过滤条件，获取同一HashKey下的多条数据
+通过指定SortKey的查询范围和过滤条件，获取同一HashKey下的多条数据。
 
 用法：
 ```
@@ -751,7 +751,7 @@ USAGE:  multi_get_range        <hash_key> <start_sort_key> <stop_sort_key>
 ```
 
 ### multi_get_sortkeys
-获取同一HashKey下的所有SortKey
+获取同一HashKey下的所有SortKey。
 
 用法：
 ```
@@ -764,7 +764,7 @@ USAGE:  multi_get_sortkeys     <hash_key>
 ```
 
 ### del
-删除单条数据
+删除单条数据。
 
 用法：
 ```
@@ -777,7 +777,7 @@ USAGE:  del                    <hash_key> <sort_key>
 ```
 
 ### multi_del
-通过指定多个SortKey，删除同一HashKey下的多条数据
+通过指定多个SortKey，删除同一HashKey下的多条数据。
 
 用法：
 ```
@@ -790,7 +790,7 @@ USAGE:  multi_del              <hash_key> <sort_key> [sort_key...]
 ```
 
 ### multi_del_range
-通过指定SortKey的查询范围和过滤条件，删除同一HashKey下的多条数据
+通过指定SortKey的查询范围和过滤条件，删除同一HashKey下的多条数据。
 
 用法：
 ```
@@ -802,16 +802,17 @@ USAGE:  multi_del_range        <hash_key> <start_sort_key> <stop_sort_key>
 ```
 
 说明：
-* 参见[multi_get_range-说明](shell工具#multi_get_range)
+* `-i|--silent`参数：
+* 其与参数，参见[multi_get_range-说明](shell工具#multi_get_range)
 
 示例：
 ```
->>> multi_get_range xioami cloud0 cloud5 -a true -b true -s prefix -y str -n 100 -i false -r false
+>>> multi_del_range xioami cloud0 cloud5 -a true -b true -s prefix -y str -n 100 -i false -r false
 ```
 
 
 ### incr
-原子增减操作
+原子增减操作。
 
 用法：
 ```
@@ -828,7 +829,7 @@ USAGE:  incr                 <hash_key> <sort_key> [increment]
 
 
 ### check_and_set
-原子CAS操作
+原子CAS操作。
 
 用法：
 ```
@@ -844,7 +845,8 @@ USAGE:  check_and_set          <hash_key> [-c|--check_sort_key str]
 说明：
 * 对比交换，最初是表示一条CPU的原子指令，其作用是让CPU先进行比较两个值是否相等，然后原子地更新某个位置的值。参照[CAS操作](单行原子操作#cas操作)
 
-示例：该命令表征检查hashKey为“cloud”，且存在sortKey为“90”时，set sortKey-value为“91”-“91”
+示例：
+该命令表征检查hashKey为“cloud”，且存在sortKey为“90”时，set sortKey-value为“91”-“91”
 ```
 >>> check_and_set cloud -c 90 -t exist match_anywhere bytes_less int_less  -s 91 -v 91 -r
 ```
@@ -865,7 +867,7 @@ USAGE:  check_and_mutate       <hash_key> [-c|--check_sort_key str]
 
 
 ### exist
-查询某条数据是否存在
+查询某条数据是否存在。
 
 用法：
 ```
@@ -878,7 +880,7 @@ USAGE:  exist <hash_key> <sort_key>
 ```
 
 ### count
-获取同一HashKey下的SortKey的个数
+获取同一HashKey下的SortKey的个数。
 
 用法：
 ```
@@ -892,7 +894,7 @@ USAGE:  count <hash_key>
 
 
 ### ttl
-查询某条数据的TTL（Time To Live）时间，返回剩余的live时间，单位为秒；返回Infinite表示没有TTL限制
+查询某条数据的TTL（Time To Live）时间，返回剩余的live时间，单位为秒；返回Infinite表示没有TTL限制。
 
 用法：
 ```
@@ -906,7 +908,7 @@ USAGE:  ttl <hash_key> <sort_key>
 
 
 ### hash
-查询某条数据的TTL（Time To Live）时间，返回剩余的live时间，单位为秒；返回Infinite表示没有TTL限制
+查询某条数据的TTL（Time To Live）时间，返回剩余的live时间，单位为秒；返回Infinite表示没有TTL限制。
 
 用法：
 ```
@@ -919,7 +921,7 @@ USAGE:  hash <hash_key> <sort_key>
 ```
 
 ### hash_scan
-逐条扫描同一HashKey下的数据，可指定SortKey的查询范围和过滤条件，结果按照SortKey排序
+逐条扫描同一HashKey下的数据，可指定SortKey的查询范围和过滤条件，结果按照SortKey排序。
 
 用法：
 ```
@@ -971,14 +973,15 @@ USAGE: full_scan      [-h|--hash_key_filter_type anywhere|prefix|postfix]
                       [-d|--detailed] 
                       [-i|--no_value]
 ```
-
+说明：
+* 参数说明参见[hash_scan](Shell工具#hashKey_scan)
 示例：
 ```
 >>> full_scan 
 ```
 
 ### copy_data
-将一个表的数据逐条插入到另外一个表
+将一个表的数据逐条插入到另外一个表。
 
 用法：
 ```
@@ -1021,7 +1024,11 @@ USAGE:  clear_data             [-p|--partition num]
                                [-z|--value_filter_pattern str]
                                [-f|--force]
 ```
-
+说明：
+* `-p|--partition num`参数：指定删除的分片
+* `-b|--max_batch_count num`参数：指定一次性删除的最大数量
+* `-f|--force`参数：
+* 其余参数均为过滤条件，参见[multi_get_range](Shell工具#multi_get_range)
 示例：
 ```
 >>> clear_data
@@ -1043,10 +1050,13 @@ USAGE:  count_data             [-p|--partition num] [-b|--max_batch_count num] [
 ```
 
 说明：
+* `-p|--partition num`参数：指定删除的分片
+* `-b|--max_batch_count num`参数：指定一次性删除的最大数量
 * `-d|--diff_hash_key`参数：
 * `-n|--top_count`参数：
-* `-a|--stat_size`参数：
+* `-a|--stat_size`参数：统计当前value的大小，单位字节
 * `-r|--run_seconds num`参数：
+* 其余参数均为过滤条件，参见[multi_get_range](Shell工具#multi_get_range)
 
 示例：
 ```
