@@ -51,11 +51,27 @@ sbt publish-local
 ```bash
 sbt publish-m2
 ```
+项目默认使用scala-2.11进行构建，打包发布时时则同时发布2.11版本（pegasus-scala-client_2.11）和2.12版本（pegasus-scala-client_2.12），如果你的项目使用sbt构建，则可配置为：
+```xml
+//使用sbt仓库，不需要添加后缀，默认使用当前scala版本号，即使用2.12
+scalaVersion := "2.12.8"
+libraryDependencies ++= Seq(
+    "com.xiaomi.infra" %% "pegasus-scala-client" % "1.11.4-1-SNAPSHOT"
+)
+```
+或者配置为：
+```xml
+//使用maven仓库，需要添加后缀
+scalaVersion := "2.12.8"
+libraryDependencies ++= Seq(
+    "com.xiaomi.infra" % "pegasus-scala-client_2.11" % "1.11.4-1-SNAPSHOT"
+)
+```
 如果你的项目通过maven构建，则可通过maven配置在项目中使用，例如：
 ```xml
 <dependency>
     <groupId>com.xiaomi.infra</groupId>
-    <artifactId>pegasus-scala-client</artifactId>
+    <artifactId>pegasus-scala-client_2.11</artifactId>
     <version>1.11.4-1</version>
 </dependency>
 ```
