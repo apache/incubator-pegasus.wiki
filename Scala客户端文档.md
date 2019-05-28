@@ -125,7 +125,7 @@ implicit object Utf8String extends Serializer[String] {
 ```
 客户端在调用`ScalaPegasusClient`提供的方法时，当对第一个参数列表的泛型参数传入`String`类型变量的时候，将被自动转换为`Array[Byte]`类型变量，并传入`PegasusTableInterface`的对应方法中。请确保包含`Serializers._`，否则无法完成参数的类型转换，你可以使用：
 ```scala
-import Serializers._
+import com.xiaomi.infra.pegasus.scalaclient.Serializers._
 ```
 导入依赖，目前接受的自动类型转换包括`String`、`Boolean`、`Int`、`Long`、`Short`、`Double`，这些类型可自动转换为`Array[Byte]`。
 ### API功能
