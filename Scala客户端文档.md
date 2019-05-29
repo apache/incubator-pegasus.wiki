@@ -30,6 +30,8 @@
       - [batchMultiDel2](#batchmultidel2)
       - [ttl](#ttl)
       - [incr](#incr)
+  - [ScalaPegasusTable接口](#scalapegasustable接口)
+  - [ScalaPegasusAsyncTable](#scalapegasusasynctable)
 
 <!-- /TOC -->
 # 获取客户端  
@@ -367,3 +369,32 @@ sortKey：通常为`String`类型
 increment：增加值  
 ttl：值保留时间，默认为0，表示永久保留  
 return：操作成功后的新值
+## ScalaPegasusTable接口
+ScalaPegasusTable接口提供的方法均为同步API，`ScalaPegasusClient`接口即默认封装该接口，详细API信息参见[ScalaPegasusClient接口](#scalapegasusclient接口)
+## ScalaPegasusAsyncTable
+ScalaPegasusAsyncTable接口提供的方法均为异步API，封装了java client的异步接口。对应API功能可参考[ScalaPegasusClient接口](#scalapegasusclient接口)和[Java客户端文档#pegasusTableInterface](https://github.com/xiaomi/pegasus/wiki/Java%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%96%87%E6%A1%A3#pegasustableinterface%E6%8E%A5%E5%8F%A3)，接口封装形式如：
+```scala
+@throws[PException]
+    def multiGet[H, S](hashKey: H, sortKeys: Seq[S], maxFetchCount: Int = 100, maxFetchSize: Int = 1000000, timeout: Duration = 0 milli)
+            (implicit hSer: SER[H], sSer: SER[S]): Future[MultiGetResult[S, Array[Byte]]] = {
+        val result = table.asyncMultiGet(hashKey, sortKeys, maxFetchCount, maxFetchSize, timeout)
+        toScala(result)(convertMultiGetResult[S])
+    }
+```
+其中`table.asyncMultiGet(hashKey, sortKeys, maxFetchCount, maxFetchSize, timeout)`即Java client接口，参数传递原理参见[实现原理](#实现原理)，`toScala(result)(convertMultiGetResult[S])`的完整形式如下：
+```scala
+implicit private [scalaclient] def toScala[A, B](future: NFuture[A])(implicit f: A => B): Future[B] = {
+        val promise = Promise[B]()
+        future.addListener(new GenericFutureListener[NFuture[_ >: A]] {
+            override def operationComplete(future: NFuture[_ >: A]): Unit = {
+                if (future.isSuccess) {
+                    promise.success(f(future.get.asInstanceOf[A]))
+                } else {
+                    promise.failure(future.cause())
+                }
+            }
+        })
+        promise.future
+    }
+```
+使用`隐式转换`实现Java的异步编程到Scala的异步编程变换，该函数利用`io.netty.util.concurrent.{GenericFutureListener, Future => NFuture}`实现异步编程
