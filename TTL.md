@@ -17,8 +17,8 @@
 * [checkAndSet](Java%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%96%87%E6%A1%A3#checkandset)：在CheckAndSetOptions中提供了设置TTL的参数。
 
 Shell工具中：
-* [set](Shell%E5%B7%A5%E5%85%B7#set)和[multi_set](Shell%E5%B7%A5%E5%85%B7#multi_set)命令都提供了设置TTL的参数。
-* [ttl](Shell%E5%B7%A5%E5%85%B7#ttl)能够获取指定数据的TTL信息。
+* [set](Shell%E5%B7%A5%E5%85%B7#set)和[multi_set](Shell%E5%B7%A5%E5%85%B7#multi_set)命令：都提供了设置TTL的参数。
+* [ttl](Shell%E5%B7%A5%E5%85%B7#ttl)命令：能够获取指定数据的TTL信息。
 
 # 表级TTL
 从[1.11.2版本](https://github.com/XiaoMi/pegasus/releases/tag/v1.11.2)开始，Pegasus支持表级TTL功能。
