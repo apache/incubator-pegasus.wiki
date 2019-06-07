@@ -13,7 +13,7 @@ Pegasus支持TTL（Time-To-Live）功能，即在写入数据的时候，可以�
 
 Pegasus的TTL是通过在RocksDB中存储数据时记录数据的过期时间，然后在查询时对过期时间进行检查和过滤来实现的。如下图：
 
-![pegasus-data-model](https://github.com/XiaoMi/pegasus/blob/master/docs/media-img/pegasus-ttl.png)
+![pegasus-ttl](https://github.com/XiaoMi/pegasus/blob/master/docs/media-img/pegasus-ttl.png)
 
 写入过程：
 * 在写入数据时，用户在客户端通过`ttl_seconds`参数设置TTL时间，客户端先计算数据的过期时间`ExpireTime = CurrentTime + ttl_seconds`，然后通过RPC将数据和ExpireTime一起传给ReplicaServer端执行。
