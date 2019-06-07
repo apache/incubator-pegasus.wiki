@@ -11,7 +11,15 @@
 待补充
 
 # 表级TTL
-待补充
+从[1.11.2版本](https://github.com/XiaoMi/pegasus/releases/tag/v1.11.2)开始，Pegasus支持表级TTL功能。
+
+实现原理：
+* 用户在[Table环境变量](Table环境变量)中设置`default_ttl`环境变量。
+* MetaServer将环境变量异步地通知到各个ReplicaServer，使该表的每个replica都获取到该环境变量，这个过程大约有几秒到几十秒不等的延迟，但是不会超过一分钟。
+* replica获得环境变量后，解析获得default_ttl配置，并立即开始生效。生效之后：
+  * 用户新写入的数据，如果TTL=0（使用默认TTL=0或者显式设置TTL=0），则将数据的实际TTL设置为default_ttl。
+  * RocksDB在进行compaction的时候，如果compact输入文件的原数据没有TTL，则将compact新生成文件的数据的TTL设置为default_ttl。这个过程依赖于compaction的触发时机，所以时间点是不确定的。
+  * 如果执行了[Manual Compact](Manual-Compact%E5%8A%9F%E8%83%BD)，那么所有的文件都会经过compaction，所有原来没有TTL的数据都会设置TTL。业务如果在初期写入数据时没有设置TTL，后来改变需求，希望所有数据都加TTL，就可以通过`表级TTL`加上`Manual Compact`的功能实现这个目的。
 
 # 通过TTL计算数据写入时间
 如果数据写入时设置了TTL，就可以通过TTL计算出数据写入时间。依据的公式是：
