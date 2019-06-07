@@ -10,15 +10,16 @@
 # 接口
 我们在客户端和Shell工具都提供了设置和查询TTL的接口。
 
-譬如Pegasus Java Client，[ttl](Java%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%96%87%E6%A1%A3#ttl)接口可以获取指定数据的TTL信息，以下接口可以设置TTL：
+Pegasus Java Client中以下接口可以查询和设置TTL：
+* [ttl](Java%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%96%87%E6%A1%A3#ttl)：获取指定数据的TTL信息。
 * [set](Java%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%96%87%E6%A1%A3#set)和[batchSet](Java%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%96%87%E6%A1%A3#batchset)：都提供了设置TTL的参数，其中batchSet是在SetItem中设置的。
 * [multiSet](Java%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%96%87%E6%A1%A3#multiset)和[batchMultiSet](Java%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%96%87%E6%A1%A3#batchmultiset)：都提供了设置TTL的参数。
 * [incr](Java%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%96%87%E6%A1%A3#batchmultiset)：从[1.11.1版本](https://github.com/XiaoMi/pegasus/releases/tag/v1.11.1)开始，incr接口也提供了修改TTL的功能。
 * [checkAndSet](Java%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%96%87%E6%A1%A3#checkandset)：在CheckAndSetOptions中提供了设置TTL的参数。
 
-Shell工具中：
+Shell工具中以下命令可以查询和设置TTL：
+* [ttl](Shell%E5%B7%A5%E5%85%B7#ttl)命令：获取指定数据的TTL信息。
 * [set](Shell%E5%B7%A5%E5%85%B7#set)和[multi_set](Shell%E5%B7%A5%E5%85%B7#multi_set)命令：都提供了设置TTL的参数。
-* [ttl](Shell%E5%B7%A5%E5%85%B7#ttl)命令：能够获取指定数据的TTL信息。
 
 # 表级TTL
 从[1.11.2版本](https://github.com/XiaoMi/pegasus/releases/tag/v1.11.2)开始，Pegasus支持表级TTL功能。
