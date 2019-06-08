@@ -66,7 +66,7 @@ TTLExpireTime = InsertTime + TTLSeconds = now + TTLRemainingSeconds
 InsertTime = now + TTLRemainingSeconds - TTLSeconds
 ```
 其中：
-* TTLRemainingSeconds：通过[Shell的ttl命令](Shell%E5%B7%A5%E5%85%B7#%E6%95%B0%E6%8D%AE%E6%93%8D%E4%BD%9C#ttl)获取。
+* TTLRemainingSeconds：通过[Shell的ttl命令](Shell%E5%B7%A5%E5%85%B7#ttl)获取。
 * now：执行Shell ttl命令的时间。
 * TTLSeconds：用户知道数据写入时设置的TTL。
 
