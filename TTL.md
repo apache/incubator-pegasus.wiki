@@ -15,17 +15,17 @@ Pegasus的TTL是通过在RocksDB中存储数据时记录数据的过期时间，
 
 ![docs/media-img/pegasus-ttl.png](https://github.com/XiaoMi/pegasus/blob/master/docs/media-img/pegasus-ttl.png)
 
-写入过程：
+**写入过程：**
 * 在写入数据时，用户在客户端通过`ttl_seconds`参数设置TTL时间，客户端先计算数据的过期时间`ExpireTime = CurrentTime + ttl_seconds`，然后通过RPC将数据和ExpireTime一起传给ReplicaServer端执行。
 * ReplicaServer收到写请求后，经过各种处理（包括写日志、replication复制等），最后将数据存储到RocksDB中。在存储value的时候，会将ExpireTime放在value头部固定的4个字节中。
 
-读取过程：
+**读取过程：**
 * 用户通过客户端查询指定key对应的value数据。
 * ReplicaServer收到读请求后，先从RocksDB获取到key对应的value，然后从value头部提取出ExpireTime：
   * 如果ExpireTime == 0，表示数据没有设置TTL，是有效的。
   * 如果ExpireTime > 0，表示数据设置了TTL，则将ExpireTime与当前时间进行对比：如果没有过期，则数据是有效的；如果已经过期，则数据是无效的，返回NotFound。
 
-数据删除：
+**数据删除：**
 * 数据过期后，并不能立即从RocksDB中消失，而是通过compaction来进行删除的。我们定制了RocksDB的CompactionFilter，使其在compaction过程中检查数据value头部的ExpireTime，如果已经过期，则数据会被扔掉，不会出现在新生成的文件中。
 * 因为删除过程是异步的，与compaction的执行时机和频率有关，所以数据过期与数据删除通常不是同时发生的，唯一能保证的是数据删除肯定发生在数据过期之后。未删除的过期数据会占据磁盘空间，这点是需要考虑到的。
 
