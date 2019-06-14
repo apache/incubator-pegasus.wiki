@@ -1,3 +1,9 @@
+**Pegasus开通了Github Pages作为官方主页： https://pegasus-kv.github.io/ 。**
+
+**以前wiki的相关文档都已经迁移过去，以后文档更新都在Pages中，该wiki不再维护。**
+
+**欢迎大家移步新家，并提出反馈。**
+
 ## 概览
 
 Pegasus是小米云存储团队开发的一个分布式Key-Value存储系统，最初的动机是弥补HBase在可用性和性能上的不足。Pegasus系统的Server端完全采用C++语言开发，使用PacificA协议支持强一致性，使用RocksDB作为单机存储引擎。
