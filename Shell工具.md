@@ -1062,7 +1062,7 @@ USAGE:  count_data             [-p|--partition num] [-b|--max_batch_count num] [
 
 示例：
 ```
->>> count
+>>> count_data
 ```
 
 
