@@ -1052,8 +1052,8 @@ USAGE:  count_data             [-p|--partition num] [-b|--max_batch_count num] [
 ```
 
 说明：
-* `-p|--partition`参数：指定删除的分片
-* `-b|--max_batch_count`参数：指定一次性删除的最大数量
+* `-p|--partition`参数：指定统计的分片
+* `-b|--max_batch_count`参数：指定一次性统计的最大数量
 * `-d|--diff_hash_key`参数：统计hashKey数量
 * `-n|--top_count`参数：仅展示指定数量的数据
 * `-a|--stat_size`参数：统计当前value的大小，单位字节
